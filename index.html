@@ -5,889 +5,705 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#10101b">
-<title>ELIAS SPIRIT – Handlesungen & Tagesnachrichten</title>
-
+<title>ELIAS SPIRIT – Ein Ort für deine Gedanken</title>
 <style>
-:root {
-  --bg:#10101b;
-  --panel:#1b1b2b;
-  --panel2:#222238;
-  --gold:#d8b875;
-  --gold2:#f1dba8;
-  --text:#f4f0e8;
-  --muted:#b9b3c2;
-  --line:rgba(216,184,117,.25);
+:root{
+ --bg:#10101b;--panel:#1b1b2b;--panel2:#222238;
+ --gold:#d8b875;--gold2:#f0d9a2;--text:#f7f1e7;
+ --muted:#bdb5aa;--line:rgba(216,184,117,.25);
+ --shadow:0 18px 55px rgba(0,0,0,.3);
 }
 *{box-sizing:border-box}
 body{
-  margin:0;
-  background:var(--bg);
-  color:var(--text);
-  font-family:Georgia,"Times New Roman",serif;
-  min-height:100vh;
-  transition:background .6s;
+ margin:0;background:radial-gradient(ellipse at top,#29243a 0,#10101b 55%);
+ color:var(--text);font-family:Georgia,"Times New Roman",serif;
+ min-height:100vh;line-height:1.7;
 }
-body.theme-love{background:linear-gradient(140deg,#241522,#10101b 65%)}
-body.theme-work{background:linear-gradient(140deg,#17232d,#10101b 65%)}
-body.theme-family{background:linear-gradient(140deg,#292018,#10101b 65%)}
-body.theme-hope{background:linear-gradient(140deg,#25213b,#10101b 65%)}
-body.theme-calm{background:linear-gradient(140deg,#172a2a,#10101b 65%)}
+body.rtl{direction:rtl;font-family:Tahoma,Arial,sans-serif}
 button,input,select,textarea{font:inherit}
 button{cursor:pointer}
 .hidden{display:none!important}
-.gold{color:var(--gold)}
+.screen{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+.panel{
+ width:min(920px,100%);background:rgba(27,27,43,.94);
+ border:1px solid var(--line);border-radius:24px;padding:32px;
+ box-shadow:var(--shadow);backdrop-filter:blur(12px)
+}
+.center{text-align:center}
+.brand{color:var(--gold2);letter-spacing:5px;font-size:clamp(25px,5vw,43px);margin:0}
+.subtitle{color:var(--muted);letter-spacing:2px;font-size:12px;text-transform:uppercase}
+h1,h2,h3{line-height:1.3}
+h2{color:var(--gold2);font-size:clamp(24px,4vw,34px)}
+h3{color:var(--gold2)}
+p{color:#e8e0d4}
 .muted{color:var(--muted)}
-.small{font-size:.88rem;line-height:1.6}
-.container{width:min(1080px,92%);margin:auto}
-header{
-  position:sticky;top:0;z-index:10;
-  background:rgba(16,16,27,.94);
-  border-bottom:1px solid var(--line);
-  backdrop-filter:blur(14px);
+.gold{color:var(--gold2)}
+.btn{
+ border:1px solid var(--gold);background:linear-gradient(135deg,#d9ba7c,#a98243);
+ color:#17131a;padding:12px 22px;border-radius:30px;font-weight:bold;
+ transition:.2s;display:inline-block;margin:5px
 }
-.header-inner{
-  display:flex;align-items:center;justify-content:space-between;
-  padding:15px 4%;
-}
-.brand{font-size:1.25rem;letter-spacing:4px;color:var(--gold)}
-.brand small{display:block;font-size:.62rem;letter-spacing:3px;color:var(--muted);margin-top:4px}
-.menu-btn{
-  border:1px solid var(--line);background:var(--panel);
-  color:var(--gold);border-radius:10px;padding:10px 14px;font-size:1.2rem
-}
-nav{
-  display:none;padding:10px 4% 18px;
-  border-top:1px solid var(--line);
-}
-nav.open{display:flex;flex-wrap:wrap;gap:9px}
-nav button{
-  background:var(--panel);border:1px solid var(--line);
-  color:var(--text);padding:10px 13px;border-radius:20px
-}
-nav button:hover,.primary:hover{background:#b89555;color:#17131a}
-main{padding:30px 0 70px}
-section{scroll-margin-top:100px}
-.hero{text-align:center;padding:55px 10px 40px}
-.hero h1{font-size:clamp(2rem,5vw,3.8rem);font-weight:normal;color:var(--gold2);margin:0 0 16px}
-.hero p{max-width:700px;margin:12px auto;color:var(--muted);line-height:1.8}
-.eyebrow{letter-spacing:4px;text-transform:uppercase;color:var(--gold);font-size:.75rem}
-.card{
-  background:rgba(27,27,43,.94);
-  border:1px solid var(--line);
-  border-radius:18px;padding:25px;margin:20px 0;
-  box-shadow:0 14px 45px rgba(0,0,0,.16)
-}
-.card h2,.card h3{color:var(--gold2);font-weight:normal}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
-.field{margin:15px 0}
-label{display:block;margin-bottom:8px;color:var(--gold2)}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.btn.secondary{background:transparent;color:var(--gold2)}
+.btn.soft{background:#29283d;color:var(--text);border-color:var(--line)}
 input,select,textarea{
-  width:100%;padding:13px 14px;border-radius:10px;
-  border:1px solid var(--line);background:#11111e;color:var(--text);
-  outline:none;
+ width:100%;padding:13px;border-radius:12px;border:1px solid var(--line);
+ background:#12121f;color:var(--text);margin:7px 0 15px
 }
-input:focus,select:focus,textarea:focus{border-color:var(--gold)}
-input[type=file]{padding:10px}
-.primary{
-  background:var(--gold);color:#17131a;border:0;
-  padding:13px 22px;border-radius:25px;font-weight:bold;
-  transition:.2s
+label{display:block;color:var(--gold2);margin-top:12px}
+.small{font-size:13px;color:var(--muted)}
+.eyes{
+ display:flex;justify-content:center;align-items:center;gap:15px;
+ margin:25px auto;width:190px;height:80px
 }
-.secondary{
-  background:transparent;color:var(--gold2);
-  border:1px solid var(--line);padding:12px 18px;border-radius:25px
+.eye{
+ width:76px;height:46px;border:2px solid var(--gold);
+ border-radius:50% 50% 45% 45%;position:relative;overflow:hidden;
+ background:#eee4d2;animation:blink 5s infinite
 }
-.action-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.eye:before{
+ content:"";position:absolute;width:24px;height:24px;border-radius:50%;
+ background:#604a3d;left:50%;top:50%;transform:translate(-50%,-50%);
+ box-shadow:inset 0 0 0 6px #211b24
+}
+.eye:after{
+ content:"";position:absolute;inset:0;background:#1b1b2b;
+ animation:openEye 2.2s forwards
+}
+@keyframes openEye{
+ 0%,35%{transform:translateY(0)}
+ 65%,100%{transform:translateY(-110%)}
+}
+@keyframes blink{
+ 0%,46%,50%,100%{transform:scaleY(1)}
+ 48%{transform:scaleY(.08)}
+}
+.glow{animation:glow 2.5s infinite alternate}
+@keyframes glow{from{text-shadow:0 0 5px #d8b875}to{text-shadow:0 0 24px #d8b875}}
+header{
+ position:sticky;top:0;z-index:10;background:rgba(16,16,27,.94);
+ border-bottom:1px solid var(--line);backdrop-filter:blur(12px)
+}
+.topbar{
+ max-width:1200px;margin:auto;padding:12px 20px;display:flex;
+ align-items:center;justify-content:space-between;gap:12px
+}
+.topbrand{color:var(--gold2);letter-spacing:3px;font-size:20px}
+.menuBtn{background:transparent;border:1px solid var(--line);color:var(--gold2);
+ border-radius:10px;padding:8px 13px;font-size:20px}
+nav{
+ display:none;max-width:1200px;margin:auto;padding:10px 20px 18px;
+ flex-wrap:wrap;gap:8px
+}
+nav.show{display:flex}
+nav button{
+ color:var(--text);background:#242338;border:1px solid var(--line);
+ border-radius:20px;padding:8px 15px
+}
+main{max-width:1150px;margin:30px auto;padding:0 18px 60px}
+.section{display:none;animation:fade .5s}
+.section.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hero{
+ padding:50px 25px;text-align:center;border:1px solid var(--line);
+ border-radius:25px;background:linear-gradient(145deg,rgba(49,42,63,.9),rgba(22,22,36,.9));
+ margin-bottom:22px
+}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+.card{
+ background:linear-gradient(145deg,var(--panel2),var(--panel));
+ border:1px solid var(--line);border-radius:18px;padding:21px;
+ box-shadow:0 8px 25px rgba(0,0,0,.12)
+}
+.card button{margin-top:8px}
 .result{
-  background:#121220;border:1px solid var(--line);
-  padding:22px;border-radius:14px;line-height:1.9;margin-top:18px
+ background:#12121f;border:1px solid var(--line);border-radius:18px;
+ padding:25px;margin-top:20px;white-space:pre-line
 }
-.result p{line-height:1.9}
-hr{border:0;border-top:1px solid var(--line);margin:24px 0}
-#languageScreen,#ageScreen{
-  min-height:100vh;display:flex;align-items:center;justify-content:center;
-  padding:24px;background:radial-gradient(ellipse at top,#302843,#10101b 65%);
+.topic{font-size:12px;letter-spacing:2px;color:var(--gold)}
+hr{border:0;border-top:1px solid var(--line);margin:25px 0}
+#photoPreview{max-width:220px;max-height:220px;display:block;margin:12px auto;border-radius:15px}
+.breath{
+ width:150px;height:150px;margin:25px auto;border-radius:50%;
+ background:radial-gradient(circle,#f0d9a2,#80643c);
+ animation:breathe 8s infinite ease-in-out;box-shadow:0 0 35px #d8b87555
 }
-.gate-card{width:min(560px,100%);text-align:center}
-.language-choice{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:25px}
-.language-choice button{
-  background:var(--panel);color:var(--gold2);
-  border:1px solid var(--line);padding:22px;border-radius:15px;font-size:1.1rem
-}
-.notice{
-  border-left:3px solid var(--gold);padding:12px 15px;
-  background:rgba(216,184,117,.07);color:var(--muted);
-  line-height:1.7;margin:16px 0
-}
-#ageError{color:#ffaaa5;margin-top:12px}
-#readingWait{text-align:center;padding:35px 10px}
-.orbit{
-  width:100px;height:100px;margin:15px auto 25px;
-  border:2px solid var(--line);border-top-color:var(--gold);
-  border-radius:50%;animation:spin 2s linear infinite;
-  position:relative;
-}
-.orbit:after{
-  content:"✧";position:absolute;inset:0;display:grid;place-items:center;
-  color:var(--gold);font-size:2rem;animation:spin 4s linear infinite reverse
-}
-@keyframes spin{to{transform:rotate(360deg)}}
-#waitMessage{color:var(--gold2);font-size:1.15rem;min-height:30px}
-#countdown{color:var(--muted);margin-top:10px}
-.breath-circle{
-  width:155px;height:155px;border-radius:50%;
-  border:2px solid var(--gold);margin:25px auto;
-  display:grid;place-items:center;color:var(--gold2);
-  box-shadow:0 0 35px rgba(216,184,117,.15);
-}
-.breath-circle.active{animation:breathe 8s ease-in-out infinite}
-@keyframes breathe{0%,100%{transform:scale(.8)}50%{transform:scale(1.2)}}
-footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);text-align:center}
-.hand-preview{max-width:240px;max-height:240px;object-fit:contain;border-radius:12px;margin-top:12px}
-[dir="rtl"]{text-align:right}
-[dir="rtl"] .notice{border-left:0;border-right:3px solid var(--gold)}
-[dir="rtl"] .header-inner{flex-direction:row-reverse}
-[dir="rtl"] .action-row{flex-direction:row-reverse}
-[dir="rtl"] .brand{letter-spacing:1px}
+@keyframes breathe{0%,100%{transform:scale(.65);opacity:.65}50%{transform:scale(1.15);opacity:1}}
+footer{text-align:center;color:var(--muted);padding:30px 15px;font-size:12px}
+.notice{border-left:3px solid var(--gold);padding:12px 16px;background:#242338;border-radius:8px}
+body.rtl .notice{border-left:0;border-right:3px solid var(--gold)}
 @media(max-width:600px){
-  .card{padding:18px}
-  .hero{padding-top:35px}
-  .language-choice{grid-template-columns:1fr}
+ .panel{padding:22px 17px}.hero{padding:32px 18px}
+ .topbrand{font-size:16px;letter-spacing:2px}
 }
 </style>
 </head>
-
 <body>
 
-<!-- SPRACHAUSWAHL -->
-<div id="languageScreen">
-  <div class="card gate-card">
-    <div class="eyebrow">ELIAS SPIRIT</div>
-    <h1 class="gold">Willkommen</h1>
-    <p class="muted">Wähle deine Sprache, um deinen persönlichen Bereich zu öffnen.</p>
-    <div class="language-choice">
-      <button onclick="chooseLanguage('de')">🇩🇪 Deutsch</button>
-      <button onclick="chooseLanguage('ar')">🇱🇧 العربية اللبنانية</button>
-    </div>
-    <p class="small muted">Die gewählte Sprache bleibt für diesen Besuch eingestellt.</p>
-  </div>
-</div>
+<!-- ERSTE BEGRÜSSUNG -->
+<section id="languageScreen" class="screen">
+ <div class="panel center">
+  <p class="subtitle">A moment for you · لحظة إلك</p>
+  <h1 class="brand glow">ELIAS SPIRIT</h1>
+  <div class="eyes"><div class="eye"></div><div class="eye"></div></div>
+  <h2>Schön, dass du hier bist.</h2>
+  <p>Willkommen bei Elias Spirit. Hier findest du einen Ort für neue Gedanken, Inspiration und persönliche Impulse.</p>
+  <p class="gold">Wähle deine Sprache, um weiterzugehen.</p>
+  <button class="btn" onclick="chooseLanguage('de')">Deutsch</button>
+  <button class="btn secondary" onclick="chooseLanguage('ar')">العربية اللبنانية</button>
+  <p class="small">Du kannst deine Sprache hier auswählen. Danach bleibt dein Besuch in diesem Sprachbereich.</p>
+ </div>
+</section>
 
-<!-- ALTERSPRÜFUNG -->
-<div id="ageScreen" class="hidden">
-  <div class="card gate-card">
-    <div class="eyebrow">ELIAS SPIRIT</div>
-    <h1 id="gateTitle" class="gold">Willkommen bei Elias</h1>
-    <p id="gateIntro">Bitte gib deinen Namen und dein Geburtsjahr ein, bevor du die Angebote nutzen kannst.</p>
-    <div class="notice" id="adultNotice">
-      <strong>Nur für Erwachsene ab 18 Jahren.</strong><br>
-      Handlesungen und sämtliche Angebote dieser Website sind ausschließlich für Personen ab 18 Jahren bestimmt.
-    </div>
-    <div class="field">
-      <label id="nameLabel" for="visitorName">Dein Name</label>
-      <input id="visitorName" type="text" maxlength="60" autocomplete="name" placeholder="Vorname">
-    </div>
-    <div class="field">
-      <label id="yearLabel" for="birthYear">Dein Geburtsjahr</label>
-      <input id="birthYear" type="number" inputmode="numeric" min="1900" max="2007" placeholder="z. B. 1990">
-    </div>
-    <button class="primary" id="enterButton" onclick="enterSite()">Weiter zu Elias</button>
-    <p id="ageError" role="alert"></p>
-    <p class="small muted" id="yearExplanation">
-      Da nur das Geburtsjahr abgefragt wird, können Personen mit Geburtsjahr 2008 noch nicht zugelassen werden. Für eine taggenaue Prüfung wäre das vollständige Geburtsdatum erforderlich.
-    </p>
-  </div>
-</div>
+<!-- WILLKOMMEN NACH SPRACHWAHL -->
+<section id="welcomeScreen" class="screen hidden">
+ <div class="panel center">
+  <p class="subtitle">ELIAS SPIRIT</p>
+  <h1 class="brand glow" data-t="brand">ELIAS SPIRIT</h1>
+  <div class="eyes"><div class="eye"></div><div class="eye"></div></div>
+  <h2 data-t="welcomeTitle">Willkommen bei Elias</h2>
+  <p data-t="welcomeText">Schön, dass du hier bist. Nimm dir einen Moment für dich. Entdecke Handlesungen, Tagesnachrichten, Inspiration und kleine Pausen für deinen Alltag.</p>
+  <p class="gold" data-t="welcomeLine">Dein Weg beginnt mit einem kleinen Moment für dich.</p>
+  <label data-t="nicknameLabel" for="nickname">Wie dürfen wir dich nennen? (freiwillig)</label>
+  <input id="nickname" maxlength="30" data-ph="nicknamePlaceholder" placeholder="Dein Vorname oder Spitzname">
+  <label data-t="ageLabel" for="ageGroup">Wähle deinen Bereich</label>
+  <select id="ageGroup">
+   <option value="adult" data-t="adultOption">Erwachsenenbereich</option>
+   <option value="youth" data-t="youthOption">Jugendbereich</option>
+  </select>
+  <p class="small" data-t="ageInfo">Im Jugendbereich gibt es altersgerechte Inspiration und Tagesnachrichten. Persönliche Handfoto-Deutungen sind dort nicht verfügbar.</p>
+  <button class="btn" onclick="enterSite()" data-t="enter">Weiter zu Elias Spirit</button>
+ </div>
+</section>
 
-<!-- HAUPTSEITE -->
-<div id="site" class="hidden">
-
-<header>
-  <div class="header-inner">
-    <div class="brand">ELIAS SPIRIT<small id="brandSub">HANDLESUNGEN · TAGESNACHRICHTEN</small></div>
-    <button class="menu-btn" onclick="toggleMenu()" aria-label="Menü">☰</button>
-  </div>
-  <nav id="nav">
-    <button onclick="go('home')" data-de="Startseite" data-ar="الرئيسية">Startseite</button>
-    <button onclick="go('palm')" data-de="Handlesungen" data-ar="قراءة الكف">Handlesungen</button>
-    <button onclick="go('daily')" data-de="Tagesnachricht" data-ar="رسالة اليوم">Tagesnachricht</button>
-    <button onclick="go('inspiration')" data-de="Impulse" data-ar="إلهام">Impulse</button>
-    <button onclick="go('relax')" data-de="Entspannung" data-ar="استرخاء">Entspannung</button>
-    <button onclick="go('privacy')" data-de="Datenschutz" data-ar="الخصوصية">Datenschutz</button>
-  </nav>
+<header id="siteHeader" class="hidden">
+ <div class="topbar">
+  <div class="topbrand">ELIAS SPIRIT</div>
+  <button class="menuBtn" onclick="toggleMenu()" aria-label="Menü öffnen">☰</button>
+ </div>
+ <nav id="nav">
+  <button onclick="showSection('home')" data-t="navHome">Startseite</button>
+  <button id="palmNav" onclick="showSection('palm')" data-t="navPalm">Handlesungen</button>
+  <button onclick="showSection('daily')" data-t="navDaily">Deine Tagesnachricht</button>
+  <button onclick="showSection('inspiration')" data-t="navInspiration">Inspiration</button>
+  <button onclick="showSection('games')" data-t="navGames">Kleine Auszeit</button>
+  <button onclick="showSection('about')" data-t="navAbout">Über Elias</button>
+  <button onclick="showSection('privacy')" data-t="navPrivacy">Privatsphäre</button>
+ </nav>
 </header>
 
-<main class="container">
-
-<section id="home">
+<main id="siteMain" class="hidden">
+ <section id="home" class="section active">
   <div class="hero">
-    <div class="eyebrow" id="welcomeEyebrow">DEIN PERSÖNLICHER MOMENT</div>
-    <h1 id="welcomeTitle">Willkommen bei Elias</h1>
-    <p id="welcomeText">Manchmal genügt ein neuer Blick auf die eigene Lebensgeschichte, um Gedanken zu ordnen und neue Perspektiven zu entdecken.</p>
-    <p id="welcomePersonal" class="gold"></p>
-    <div class="action-row" style="justify-content:center">
-      <button class="primary" onclick="go('palm')" id="homePalm">Meine Handlesung beginnen</button>
-      <button class="secondary" onclick="go('daily')" id="homeDaily">Meine Tagesnachricht</button>
-    </div>
-  </div>
-
-  <div class="grid">
-    <div class="card">
-      <h3 id="homeCard1Title">✧ Handlesungen</h3>
-      <p class="muted" id="homeCard1Text">Entdecke die symbolische Bedeutung deiner Handlinien und Handmerkmale.</p>
-      <button class="secondary" onclick="go('palm')" id="homeCard1Button">Mehr erfahren</button>
-    </div>
-    <div class="card">
-      <h3 id="homeCard2Title">☼ Tagesnachrichten</h3>
-      <p class="muted" id="homeCard2Text">Ein persönlicher Gedanke und ein Impuls für deinen heutigen Tag.</p>
-      <button class="secondary" onclick="go('daily')" id="homeCard2Button">Nachricht lesen</button>
-    </div>
-    <div class="card">
-      <h3 id="homeCard3Title">✧ Kleine Auszeit</h3>
-      <p class="muted" id="homeCard3Text">Nimm dir einen Moment zum Durchatmen und zur Ruhe kommen.</p>
-      <button class="secondary" onclick="go('relax')" id="homeCard3Button">Auszeit nehmen</button>
-    </div>
-  </div>
-</section>
-
-<section id="palm" class="hidden">
-  <div class="hero">
-    <div class="eyebrow" id="palmEyebrow">DIE SPRACHE DEINER HÄNDE</div>
-    <h1 id="palmTitle">Deine persönliche Handlesung</h1>
-    <p id="palmIntro">Wähle die Bereiche aus, die dich beschäftigen. Elias erstellt daraus eine symbolische, persönliche Deutung.</p>
-  </div>
-
-  <div class="card">
-    <h2 id="palmFormTitle">Deine Angaben</h2>
-
-    <div class="field">
-      <label id="handLabel" for="handChoice">Welche Hand möchtest du betrachten?</label>
-      <select id="handChoice">
-        <option value="right" data-de="Rechte Hand" data-ar="اليد اليمين">Rechte Hand</option>
-        <option value="left" data-de="Linke Hand" data-ar="اليد الشمال">Linke Hand</option>
-        <option value="both" data-de="Beide Hände" data-ar="الإيدين التنين">Beide Hände</option>
-      </select>
-    </div>
-
-    <div class="field">
-      <label id="lineLabel" for="lineChoice">Welcher Bereich interessiert dich?</label>
-      <select id="lineChoice">
-        <option value="whole">Die ganze Hand</option>
-        <option value="heart">Herzlinie und Gefühle</option>
-        <option value="head">Kopflinie und Gedanken</option>
-        <option value="life">Lebenslinie und Lebensenergie</option>
-        <option value="fate">Schicksalslinie und Lebensweg</option>
-        <option value="fingers">Finger und Daumen</option>
-        <option value="shape">Handform und Persönlichkeit</option>
-      </select>
-    </div>
-
-    <div class="field">
-      <label id="topicLabel" for="topicChoice">Welches Lebensthema möchtest du betrachten?</label>
-      <select id="topicChoice">
-        <option value="general">Allgemeine Lebensdeutung</option>
-        <option value="love">Liebe und Gefühle</option>
-        <option value="partnership">Partnerschaft und Ehe</option>
-        <option value="separation">Trennung und Neuanfang</option>
-        <option value="family">Familie und Kinder</option>
-        <option value="work">Beruf und Karriere</option>
-        <option value="money">Geld und Sicherheit</option>
-        <option value="wellbeing">Wohlbefinden und innere Balance</option>
-        <option value="future">Lebensweg und Zukunft</option>
-        <option value="decision">Entscheidungen und Veränderungen</option>
-        <option value="friendship">Freundschaft und Vertrauen</option>
-        <option value="confidence">Selbstvertrauen und Entwicklung</option>
-        <option value="travel">Reisen und neue Erfahrungen</option>
-      </select>
-    </div>
-
-    <div class="field">
-      <label id="questionLabel" for="palmQuestion">Gibt es eine bestimmte Frage, die dich beschäftigt? (optional)</label>
-      <textarea id="palmQuestion" rows="3" maxlength="700" placeholder="Schreibe hier deine Frage ..."></textarea>
-    </div>
-
-    <div class="field">
-      <label id="photoLabel" for="handPhoto">Ein Foto deiner Hand hinzufügen (optional)</label>
-      <input id="handPhoto" type="file" accept="image/*" onchange="previewHand(event)">
-      <img id="photoPreview" class="hand-preview hidden" alt="Vorschau des ausgewählten Handfotos">
-      <p class="small muted" id="photoNote">Das Foto bleibt auf dieser Seite. Es wird hier nicht automatisch analysiert oder übertragen.</p>
-    </div>
-
-    <div class="notice" id="palmNotice">
-      Die Handlesung ist eine traditionelle, symbolische Deutung zur Selbstreflexion. Sie ist keine wissenschaftliche Methode und kann die Zukunft nicht sicher vorhersagen.
-    </div>
-
-    <button class="primary" onclick="startReading()" id="startReadingButton">✧ Elias beginnt die Handlesung</button>
-
-    <div id="readingWait" class="hidden">
-      <div class="orbit"></div>
-      <div id="waitMessage">Elias liest deine Hand ...</div>
-      <div id="countdown">20</div>
-    </div>
-
-    <div id="readingResult" class="result hidden" aria-live="polite"></div>
-  </div>
-</section>
-
-<section id="daily" class="hidden">
-  <div class="hero">
-    <div class="eyebrow" id="dailyEyebrow">EIN GEDANKE FÜR DICH</div>
-    <h1 id="dailyTitle">Deine Tagesnachricht</h1>
-    <p id="dailyIntro">Manchmal kann ein einziger Gedanke den Blick auf den Tag verändern.</p>
-  </div>
-  <div class="card">
-    <p class="muted" id="dailyGreeting"></p>
-    <div class="result" id="dailyResult">
-      <p id="dailyPlaceholder">Deine persönliche Nachricht wartet auf dich.</p>
-    </div>
-    <div class="action-row">
-      <button class="primary" onclick="newDaily()" id="dailyButton">✧ Elias, gib mir meine Nachricht</button>
-    </div>
-  </div>
-</section>
-
-<section id="inspiration" class="hidden">
-  <div class="hero">
-    <div class="eyebrow" id="inspirationEyebrow">KLEINE IMPULSE</div>
-    <h1 id="inspirationTitle">Gedanken, die stärken</h1>
-    <p id="inspirationIntro">Wähle ein Thema und erhalte einen Gedanken, der dich auf deinem Weg begleiten kann.</p>
-  </div>
-  <div class="card">
-    <div class="field">
-      <label id="inspirationLabel" for="inspirationTopic">Was brauchst du gerade?</label>
-      <select id="inspirationTopic">
-        <option value="hope">Hoffnung</option>
-        <option value="courage">Mut</option>
-        <option value="love">Liebe</option>
-        <option value="calm">Ruhe</option>
-        <option value="change">Neuanfang</option>
-        <option value="confidence">Selbstvertrauen</option>
-      </select>
-    </div>
-    <button class="primary" onclick="showInspiration()" id="inspirationButton">Meinen Impuls erhalten</button>
-    <div id="inspirationResult" class="result hidden" aria-live="polite"></div>
-  </div>
-</section>
-
-<section id="relax" class="hidden">
-  <div class="hero">
-    <div class="eyebrow" id="relaxEyebrow">EINE KLEINE AUSZEIT</div>
-    <h1 id="relaxTitle">Zeit für dich</h1>
-    <p id="relaxIntro">Du musst nicht jeden Gedanken sofort lösen. Manchmal darfst du einfach kurz innehalten.</p>
+   <p class="subtitle">A MOMENT FOR YOURSELF</p>
+   <h1 class="brand">ELIAS SPIRIT</h1>
+   <div class="eyes"><div class="eye"></div><div class="eye"></div></div>
+   <h2 data-t="homeTitle">Schön, dass du da bist<span id="helloName"></span>.</h2>
+   <p data-t="homeText">Entdecke deine Themen, finde einen Gedanken, der dich begleitet, und gönn dir einen Augenblick Ruhe.</p>
   </div>
   <div class="grid">
-    <div class="card">
-      <h3 id="breathTitle">◎ Atemübung</h3>
-      <p class="muted" id="breathText">Atme langsam ein und aus. Folge dem Kreis und gönne dir einen ruhigen Moment.</p>
-      <div class="breath-circle" id="breathCircle"><span id="breathWord">Atmen</span></div>
-      <button class="primary" id="breathButton" onclick="toggleBreathing()">Atemübung starten</button>
-    </div>
-    <div class="card">
-      <h3 id="thoughtTitle">✧ Gedankenpause</h3>
-      <p class="muted" id="thoughtText">Lege für einen Moment alles beiseite. Du darfst dir eine Pause erlauben.</p>
-      <button class="secondary" onclick="thoughtPause()" id="thoughtButton">Meine Gedankenpause</button>
-      <div id="thoughtResult" class="result hidden"></div>
-    </div>
-    <div class="card">
-      <h3 id="goodTitle">☼ Drei gute Dinge</h3>
-      <p class="muted" id="goodText">Notiere drei kleine Dinge, die heute angenehm waren oder dir Kraft gegeben haben.</p>
-      <textarea id="goodThings" rows="4" placeholder="1. ...&#10;2. ...&#10;3. ..."></textarea>
-      <button class="secondary" onclick="saveGoodThings()" id="goodButton">Meine Gedanken ansehen</button>
-      <div id="goodResult" class="result hidden"></div>
-    </div>
+   <article class="card">
+    <div class="topic" data-t="cardPalmTag">DEIN WEG</div>
+    <h3 data-t="cardPalmTitle">Handlesungen</h3>
+    <p data-t="cardPalmText">Symbolische Impulse zu Handlinien, Persönlichkeit und Lebensbereichen.</p>
+    <button class="btn" onclick="showSection('palm')" data-t="discover">Entdecken</button>
+   </article>
+   <article class="card">
+    <div class="topic" data-t="cardDailyTag">EIN GEDANKE FÜR HEUTE</div>
+    <h3 data-t="cardDailyTitle">Deine Nachricht von Elias</h3>
+    <p data-t="cardDailyText">Eine persönliche Tagesbotschaft wartet auf dich.</p>
+    <button class="btn" onclick="showSection('daily')" data-t="openMessage">Nachricht öffnen</button>
+   </article>
+   <article class="card">
+    <div class="topic" data-t="cardInspTag">NEUE KRAFT</div>
+    <h3 data-t="cardInspTitle">Inspiration</h3>
+    <p data-t="cardInspText">Kleine Gedanken, die Mut machen und dich stärken.</p>
+    <button class="btn" onclick="showSection('inspiration')" data-t="discover">Entdecken</button>
+   </article>
+   <article class="card">
+    <div class="topic" data-t="cardGameTag">EIN MOMENT PAUSE</div>
+    <h3 data-t="cardGameTitle">Kleine Auszeit</h3>
+    <p data-t="cardGameText">Atmen, lächeln, spielen und deine Gedanken kurz ausruhen lassen.</p>
+    <button class="btn" onclick="showSection('games')" data-t="discover">Auszeit nehmen</button>
+   </article>
   </div>
-</section>
+ </section>
 
-<section id="privacy" class="hidden">
-  <div class="hero">
-    <div class="eyebrow" id="privacyEyebrow">DEINE PRIVATSPHÄRE</div>
-    <h1 id="privacyTitle">Datenschutz</h1>
-    <p id="privacyIntro">Deine persönlichen Angaben verdienen einen sorgfältigen Umgang.</p>
+ <section id="palm" class="section">
+  <div class="panel">
+   <p class="topic" data-t="palmTag">DEINE HAND – DEINE GESCHICHTE</p>
+   <h2 data-t="palmTitle">Die symbolische Handlesung</h2>
+   <p data-t="palmIntro">Wähle einen Bereich aus, der dich gerade beschäftigt. Die Texte sind traditionelle, symbolische Deutungen und laden dich zur Selbstreflexion ein.</p>
+   <div id="adultPalm">
+    <label data-t="handLabel">Welche Hand möchtest du betrachten?</label>
+    <select id="handChoice">
+     <option value="right" data-t="rightHand">Rechte Hand</option>
+     <option value="left" data-t="leftHand">Linke Hand</option>
+     <option value="both" data-t="bothHands">Beide Hände</option>
+    </select>
+    <label data-t="lineLabel">Welcher Bereich interessiert dich?</label>
+    <select id="lineChoice">
+     <option value="whole" data-t="lineWhole">Die ganze Hand</option>
+     <option value="heart" data-t="lineHeart">Herzlinie und Gefühle</option>
+     <option value="head" data-t="lineHead">Kopflinie und Gedanken</option>
+     <option value="life" data-t="lineLife">Lebenslinie und Energie</option>
+     <option value="fate" data-t="lineFate">Schicksalslinie und Lebensweg</option>
+     <option value="fingers" data-t="lineFingers">Finger und Daumen</option>
+     <option value="shape" data-t="lineShape">Handform und Persönlichkeit</option>
+    </select>
+    <label data-t="topicLabel">Welches Lebensthema möchtest du betrachten?</label>
+    <select id="lifeTopic">
+     <option value="general" data-t="topicGeneral">Allgemeine Lebenssituation</option>
+     <option value="love" data-t="topicLove">Liebe und Gefühle</option>
+     <option value="partnership" data-t="topicPartner">Partnerschaft und Ehe</option>
+     <option value="separation" data-t="topicSeparation">Trennung und Loslassen</option>
+     <option value="family" data-t="topicFamily">Familie und Kinder</option>
+     <option value="work" data-t="topicWork">Arbeit und Karriere</option>
+     <option value="money" data-t="topicMoney">Geld und Sicherheit</option>
+     <option value="wellbeing" data-t="topicWellbeing">Wohlbefinden</option>
+     <option value="future" data-t="topicFuture">Zukunft und neue Wege</option>
+     <option value="decision" data-t="topicDecision">Entscheidungen</option>
+     <option value="friendship" data-t="topicFriendship">Freundschaft</option>
+     <option value="confidence" data-t="topicConfidence">Selbstvertrauen</option>
+     <option value="travel" data-t="topicTravel">Reisen und Veränderung</option>
+     <option value="new" data-t="topicNew">Neuanfang</option>
+    </select>
+    <label data-t="questionLabel">Gibt es eine Frage, die dich beschäftigt? (freiwillig)</label>
+    <textarea id="palmQuestion" rows="3" maxlength="500" data-ph="questionPlaceholder" placeholder="Schreibe nur, was du teilen möchtest."></textarea>
+    <label data-t="photoLabel">Handfoto hinzufügen (freiwillig)</label>
+    <input id="handPhoto" type="file" accept="image/*" onchange="previewPhoto(event)">
+    <img id="photoPreview" class="hidden" alt="Lokale Vorschau deines Handfotos">
+    <p class="small" data-t="photoInfo">Das Foto wird hier nur als Vorschau angezeigt. Es wird nicht automatisch analysiert oder übertragen.</p>
+    <button class="btn" onclick="startReading()" data-t="startReading">Meine Handlesung beginnen</button>
+   </div>
+   <div id="youthPalmNotice" class="notice hidden">
+    <h3 data-t="youthPalmTitle">Ein sicherer Raum für dich</h3>
+    <p data-t="youthPalmText">Im Jugendbereich findest du Gedanken über Freundschaft, Selbstvertrauen, Schule, Mut und deine Ziele. Persönliche Handfoto-Deutungen und Zukunftsvorhersagen bieten wir hier nicht an.</p>
+    <button class="btn" onclick="showSection('inspiration')" data-t="youthDiscover">Jugend-Inspiration entdecken</button>
+   </div>
+   <div id="readingWait" class="result hidden center">
+    <div class="eyes"><div class="eye"></div><div class="eye"></div></div>
+    <h3 data-t="readingWaitTitle">Elias liest ...</h3>
+    <p id="readingStatus"></p>
+    <div class="breath"></div>
+    <p id="readingCountdown" class="gold">20</p>
+   </div>
+   <div id="readingResult" class="result hidden"></div>
   </div>
-  <div class="card">
-    <h2 id="privacyHeading">Was diese Website macht</h2>
-    <p id="privacyText" class="muted">
-      Diese HTML-Version verarbeitet deine Auswahl lokal im Browser. Sie enthält keine Verbindung zu einem KI-Dienst und sendet deine Angaben nicht an einen Server. Das Handfoto wird lediglich als lokale Vorschau angezeigt. Es wird in dieser Version nicht gespeichert.
-    </p>
-    <hr>
-    <h3 id="privacyDataTitle">Deine Daten</h3>
-    <p class="muted" id="privacyDataText">Name und Geburtsjahr werden nur während dieses Seitenbesuchs im Arbeitsspeicher der Seite verwendet. Es wird kein Benutzerkonto erstellt und es werden keine Angaben in einem lokalen Speicher abgelegt.</p>
-    <button class="secondary" onclick="clearSession()" id="clearButton">Meine Angaben löschen und zurücksetzen</button>
-    <p class="small muted" id="privacyDisclaimer">Hinweis: Für einen tatsächlichen öffentlichen Betrieb müssen zusätzlich Hosting, Serverprotokolle, Cookies, externe Dienste und die geltenden Datenschutzpflichten geprüft werden.</p>
-  </div>
-</section>
+ </section>
 
+ <section id="daily" class="section">
+  <div class="panel center">
+   <p class="topic" data-t="dailyTag">EIN GEDANKE NUR FÜR DICH</p>
+   <h2 data-t="dailyTitle">Deine Tagesnachricht von Elias</h2>
+   <p data-t="dailyIntro">Manchmal reicht ein einziger guter Gedanke, um den Tag mit neuer Hoffnung zu beginnen.</p>
+   <div class="eyes"><div class="eye"></div><div class="eye"></div></div>
+   <button class="btn" onclick="openDaily()" data-t="dailyButton">Meine Nachricht ist da – öffnen</button>
+   <div id="dailyWait" class="result hidden">
+    <div class="eyes"><div class="eye"></div><div class="eye"></div></div>
+    <h3 data-t="dailyWaitTitle">Elias öffnet deine Nachricht ...</h3>
+    <p id="dailyStatus"></p>
+   </div>
+   <div id="dailyResult" class="result hidden"></div>
+  </div>
+ </section>
+
+ <section id="inspiration" class="section">
+  <div class="panel">
+   <p class="topic" data-t="inspirationTag">GEDANKEN, DIE STÄRKEN</p>
+   <h2 data-t="inspirationTitle">Ein kleiner Impuls für dich</h2>
+   <p data-t="inspirationIntro">Wähle das Thema, das gerade zu deinem Leben passt.</p>
+   <div class="grid" id="inspirationChoices"></div>
+   <div id="inspirationResult" class="result hidden"></div>
+  </div>
+ </section>
+
+ <section id="games" class="section">
+  <div class="panel">
+   <p class="topic" data-t="gamesTag">DEINE KLEINE AUSZEIT</p>
+   <h2 data-t="gamesTitle">Ein Moment nur für dich</h2>
+   <p data-t="gamesIntro">Vielleicht brauchst du gerade Ablenkung, einen ruhigen Atemzug oder einfach etwas Freundliches. Such dir aus, was dir guttut.</p>
+   <div class="grid">
+    <article class="card">
+     <h3 data-t="gameBreath">Atme mit Elias</h3>
+     <p data-t="gameBreathText">Folge dem Kreis und lass deinen Atem ganz ruhig werden.</p>
+     <button class="btn" onclick="openGame('breathing')" data-t="play">Starten</button>
+    </article>
+    <article class="card">
+     <h3 data-t="gamePause">Gedankenpause</h3>
+     <p data-t="gamePauseText">Ein freundlicher Satz für einen neuen Moment.</p>
+     <button class="btn" onclick="openGame('pause')" data-t="play">Öffnen</button>
+    </article>
+    <article class="card">
+     <h3 data-t="gameGood">Drei gute Dinge</h3>
+     <p data-t="gameGoodText">Entdecke kleine Dinge, die heute schön sein könnten.</p>
+     <button class="btn" onclick="openGame('good')" data-t="play">Spielen</button>
+    </article>
+    <article class="card">
+     <h3 data-t="gameWord">Das Mut-Wort</h3>
+     <p data-t="gameWordText">Zieh ein Wort, das dich heute begleiten darf.</p>
+     <button class="btn" onclick="openGame('word')" data-t="play">Wort ziehen</button>
+    </article>
+   </div>
+   <div id="gameResult" class="result hidden"></div>
+  </div>
+ </section>
+
+ <section id="about" class="section">
+  <div class="panel">
+   <h2 data-t="aboutTitle">Über Elias Spirit</h2>
+   <div class="eyes"><div class="eye"></div><div class="eye"></div></div>
+   <p data-t="aboutText">Elias Spirit ist ein digitaler Ort für symbolische Handlesungen, Gedanken, Inspiration und kleine Pausen im Alltag. Die Inhalte sollen dich zum Nachdenken anregen und dich dabei unterstützen, deine eigenen Entscheidungen bewusst zu treffen.</p>
+   <p class="notice" data-t="aboutNotice">Du bestimmst deinen Weg. Kein Text hier kann deine Zukunft sicher vorhersagen oder wichtige Entscheidungen für dich treffen.</p>
+  </div>
+ </section>
+
+ <section id="privacy" class="section">
+  <div class="panel">
+   <h2 data-t="privacyTitle">Deine Privatsphäre</h2>
+   <p data-t="privacyText">Diese Demo speichert deine Angaben nicht dauerhaft. Name, Fragen und Handfoto bleiben in dieser geöffneten Seite. Es gibt in diesem Code keine Verbindung zu einem Analyse- oder KI-Server. Die Vorschau eines Handfotos ist keine echte Bildanalyse.</p>
+   <p data-t="privacyHost">Wichtig: Bei einer Veröffentlichung im Internet kann der Hosting-Anbieter technische Zugriffsdaten verarbeiten. Prüfe vor dem Start die Datenschutzhinweise und die tatsächliche Serverkonfiguration.</p>
+   <button class="btn secondary" onclick="clearData()" data-t="clearData">Meine Angaben auf dieser Seite löschen</button>
+  </div>
+ </section>
 </main>
 
-<footer>
-  <div class="container">
-    <div class="gold">ELIAS SPIRIT</div>
-    <p id="footerText">Handlesungen · Tagesnachrichten · Persönliche Impulse</p>
-    <p class="small" id="footerAge">Ausschließlich für Erwachsene ab 18 Jahren.</p>
-  </div>
+<footer id="siteFooter" class="hidden">
+ ELIAS SPIRIT · <span data-t="footerText">Ein Ort für Gedanken, Inspiration und Selbstreflexion.</span>
 </footer>
 
-</div>
-
 <script>
-const translations = {
+const T={
 de:{
-  gateTitle:"Willkommen bei Elias",
-  gateIntro:"Bitte gib deinen Namen und dein Geburtsjahr ein, bevor du die Angebote nutzen kannst.",
-  adultNotice:"<strong>Nur für Erwachsene ab 18 Jahren.</strong><br>Handlesungen und sämtliche Angebote dieser Website sind ausschließlich für Personen ab 18 Jahren bestimmt.",
-  nameLabel:"Dein Name",yearLabel:"Dein Geburtsjahr",enterButton:"Weiter zu Elias",
-  yearExplanation:"Da nur das Geburtsjahr abgefragt wird, können Personen mit Geburtsjahr 2008 noch nicht zugelassen werden. Für eine taggenaue Prüfung wäre das vollständige Geburtsdatum erforderlich.",
-  ageError:"Bitte gib deinen Namen und ein gültiges Geburtsjahr ein. Dieses Angebot ist ausschließlich für Erwachsene ab 18 Jahren.",
-  brandSub:"HANDLESUNGEN · TAGESNACHRICHTEN",
-  welcomeEyebrow:"DEIN PERSÖNLICHER MOMENT",welcomeTitle:"Willkommen bei Elias",
-  welcomeText:"Manchmal genügt ein neuer Blick auf die eigene Lebensgeschichte, um Gedanken zu ordnen und neue Perspektiven zu entdecken.",
-  homePalm:"Meine Handlesung beginnen",homeDaily:"Meine Tagesnachricht",
-  homeCard1Title:"✧ Handlesungen",homeCard1Text:"Entdecke die symbolische Bedeutung deiner Handlinien und Handmerkmale.",homeCard1Button:"Mehr erfahren",
-  homeCard2Title:"☼ Tagesnachrichten",homeCard2Text:"Ein persönlicher Gedanke und ein Impuls für deinen heutigen Tag.",homeCard2Button:"Nachricht lesen",
-  homeCard3Title:"✧ Kleine Auszeit",homeCard3Text:"Nimm dir einen Moment zum Durchatmen und zur Ruhe kommen.",homeCard3Button:"Auszeit nehmen",
-  palmEyebrow:"DIE SPRACHE DEINER HÄNDE",palmTitle:"Deine persönliche Handlesung",
-  palmIntro:"Wähle die Bereiche aus, die dich beschäftigen. Elias erstellt daraus eine symbolische, persönliche Deutung.",
-  palmFormTitle:"Deine Angaben",handLabel:"Welche Hand möchtest du betrachten?",lineLabel:"Welcher Bereich interessiert dich?",
-  topicLabel:"Welches Lebensthema möchtest du betrachten?",
-  questionLabel:"Gibt es eine bestimmte Frage, die dich beschäftigt? (optional)",
-  photoLabel:"Ein Foto deiner Hand hinzufügen (optional)",photoNote:"Das Foto bleibt auf dieser Seite. Es wird hier nicht automatisch analysiert oder übertragen.",
-  palmNotice:"Die Handlesung ist eine traditionelle, symbolische Deutung zur Selbstreflexion. Sie ist keine wissenschaftliche Methode und kann die Zukunft nicht sicher vorhersagen.",
-  startReadingButton:"✧ Elias beginnt die Handlesung",readingWait:"Elias liest deine Hand ...",readingDone:"Elias hat deine symbolische Deutung vorbereitet.",
-  waitMessages:["Elias liest deine Hand ...","Elias betrachtet die Linien ...","Elias hat etwas Interessantes bemerkt ...","Elias ordnet die Eindrücke ...","Elias bereitet deine Deutung vor ..."],
-  dailyEyebrow:"EIN GEDANKE FÜR DICH",dailyTitle:"Deine Tagesnachricht",dailyIntro:"Manchmal kann ein einziger Gedanke den Blick auf den Tag verändern.",
-  dailyButton:"✧ Elias, gib mir meine Nachricht",dailyPlaceholder:"Deine persönliche Nachricht wartet auf dich.",
-  inspirationEyebrow:"KLEINE IMPULSE",inspirationTitle:"Gedanken, die stärken",inspirationIntro:"Wähle ein Thema und erhalte einen Gedanken, der dich auf deinem Weg begleiten kann.",
-  inspirationLabel:"Was brauchst du gerade?",inspirationButton:"Meinen Impuls erhalten",
-  relaxEyebrow:"EINE KLEINE AUSZEIT",relaxTitle:"Zeit für dich",relaxIntro:"Du musst nicht jeden Gedanken sofort lösen. Manchmal darfst du einfach kurz innehalten.",
-  breathTitle:"◎ Atemübung",breathText:"Atme langsam ein und aus. Folge dem Kreis und gönne dir einen ruhigen Moment.",
-  breathWord:"Atmen",breathStart:"Atemübung starten",breathStop:"Atemübung beenden",
-  thoughtTitle:"✧ Gedankenpause",thoughtText:"Lege für einen Moment alles beiseite. Du darfst dir eine Pause erlauben.",
-  thoughtButton:"Meine Gedankenpause",goodTitle:"☼ Drei gute Dinge",
-  goodText:"Notiere drei kleine Dinge, die heute angenehm waren oder dir Kraft gegeben haben.",
-  goodButton:"Meine Gedanken ansehen",
-  privacyEyebrow:"DEINE PRIVATSPHÄRE",privacyTitle:"Datenschutz",privacyIntro:"Deine persönlichen Angaben verdienen einen sorgfältigen Umgang.",
-  privacyHeading:"Was diese Website macht",
-  privacyText:"Diese HTML-Version verarbeitet deine Auswahl lokal im Browser. Sie enthält keine Verbindung zu einem KI-Dienst und sendet deine Angaben nicht an einen Server. Das Handfoto wird lediglich als lokale Vorschau angezeigt. Es wird in dieser Version nicht gespeichert.",
-  privacyDataTitle:"Deine Daten",privacyDataText:"Name und Geburtsjahr werden nur während dieses Seitenbesuchs im Arbeitsspeicher der Seite verwendet. Es wird kein Benutzerkonto erstellt und es werden keine Angaben in einem lokalen Speicher abgelegt.",
-  clearButton:"Meine Angaben löschen und zurücksetzen",
-  privacyDisclaimer:"Hinweis: Für einen tatsächlichen öffentlichen Betrieb müssen zusätzlich Hosting, Serverprotokolle, Cookies, externe Dienste und die geltenden Datenschutzpflichten geprüft werden.",
-  footerText:"Handlesungen · Tagesnachrichten · Persönliche Impulse",footerAge:"Ausschließlich für Erwachsene ab 18 Jahren.",
-  welcomeName:"Schön, dass du hier bist, ",
-  readingPrefix:"Eine symbolische Deutung für ",
-  readingQuestion:"Zu deiner Frage: ",
-  handNames:{right:"deine rechte Hand",left:"deine linke Hand",both:"beide Hände"},
-  lines:{whole:"die gesamte Hand",heart:"Herzlinie und Gefühle",head:"Kopflinie und Gedanken",life:"Lebenslinie und Lebensenergie",fate:"Schicksalslinie und Lebensweg",fingers:"Finger und Daumen",shape:"Handform und Persönlichkeit"},
-  topics:{general:"allgemeine Lebensdeutung",love:"Liebe und Gefühle",partnership:"Partnerschaft und Ehe",separation:"Trennung und Neuanfang",family:"Familie und Kinder",work:"Beruf und Karriere",money:"Geld und Sicherheit",wellbeing:"Wohlbefinden",future:"Lebensweg und Zukunft",decision:"Entscheidungen",friendship:"Freundschaft",confidence:"Selbstvertrauen",travel:"Reisen und neue Erfahrungen"},
-  lineText:{
-    whole:"In der traditionellen Handlesekunst wird die Hand als Zusammenspiel verschiedener Merkmale betrachtet. Dabei geht es nicht um eine einzelne Linie, sondern um das Gesamtbild. Deine Hand kann als Anlass dienen, über deine Stärken, deine Erfahrungen und deine nächsten Schritte nachzudenken.",
-    heart:"Die Herzlinie wird traditionell mit Gefühlen, Nähe und zwischenmenschlichen Beziehungen verbunden. Sie lädt dazu ein, darüber nachzudenken, wie du Zuneigung ausdrückst, Vertrauen aufbaust und deine eigenen emotionalen Bedürfnisse ernst nimmst.",
-    head:"Die Kopflinie steht in der traditionellen Deutung sinnbildlich für Denken, Wahrnehmung und Entscheidungen. Sie kann dich dazu anregen, deine Denkgewohnheiten zu betrachten und zu fragen, wann dir Klarheit hilft und wann du dir mehr Ruhe gönnen solltest.",
-    life:"Die Lebenslinie wird traditionell mit Lebenskraft und persönlicher Entwicklung in Verbindung gebracht. Sie sagt nicht voraus, wie lange ein Mensch lebt. Als Symbol kann sie dazu einladen, auf deine Energie, deine Erholung und deine persönlichen Ressourcen zu achten.",
-    fate:"Die Schicksalslinie wird traditionell als Symbol für Lebensweg, Verantwortung und berufliche Orientierung verstanden. Sie kann Anlass sein, deine Ziele zu überprüfen und zu überlegen, welche Entscheidungen wirklich zu deinen eigenen Werten passen.",
-    fingers:"Finger und Daumen werden in der Handlesekunst symbolisch mit Ausdruck, Willenskraft und Umgang mit der Welt verbunden. Sie können dich dazu anregen, deine Fähigkeiten und deine Art, Grenzen zu setzen, bewusster wahrzunehmen.",
-    shape:"Die Handform wird traditionell mit Temperament und persönlichen Neigungen verbunden. Eine solche Deutung ist keine feste Charakterdiagnose. Sie kann vielmehr ein Ausgangspunkt sein, um deine individuellen Eigenschaften wertschätzend zu betrachten."
-  },
-  topicText:{
-    general:"Dein Lebensweg besteht aus vielen kleinen Entscheidungen. Nicht alles muss heute geklärt werden. Es kann hilfreich sein, deine bisherigen Erfahrungen als Grundlage zu sehen und den nächsten Schritt bewusst auszuwählen.",
-    love:"In der Liebe spielen Offenheit, gegenseitiger Respekt und Vertrauen eine wichtige Rolle. Achte darauf, ob du dich in einer Verbindung gesehen und ernst genommen fühlst. Deine eigenen Wünsche verdienen ebenso viel Aufmerksamkeit wie die Gefühle eines anderen Menschen.",
-    partnership:"Eine Partnerschaft wächst durch ehrliche Gespräche, Verlässlichkeit und gegenseitige Rücksicht. Überlege, welche Bedürfnisse du klar aussprechen möchtest und welche gemeinsamen Schritte euch guttun könnten.",
-    separation:"Nach einer Trennung dürfen unterschiedliche Gefühle nebeneinander bestehen. Gib dir Zeit, Erlebtes einzuordnen. Ein Neuanfang muss nicht sofort groß sein: Manchmal beginnt er damit, wieder auf die eigenen Bedürfnisse zu hören.",
-    family:"Familie kann Halt geben und zugleich herausfordernd sein. Es ist wichtig, Nähe und persönliche Grenzen miteinander in Einklang zu bringen. Du darfst deine Bedürfnisse respektvoll ausdrücken.",
-    work:"Berufliche Entwicklung entsteht oft Schritt für Schritt. Überlege, welche Fähigkeiten du einsetzen möchtest und welche Veränderung realistisch zu deinen Werten und deiner aktuellen Lebenssituation passt.",
-    money:"Beim Thema Geld können Übersicht und Planung Sicherheit geben. Es kann hilfreich sein, Einnahmen, Ausgaben und Prioritäten in Ruhe zu ordnen und Entscheidungen nicht unter unnötigem Druck zu treffen.",
-    wellbeing:"Wohlbefinden braucht Aufmerksamkeit, Pausen und einen freundlichen Umgang mit dir selbst. Kleine, regelmäßige Schritte können helfen, wieder mehr Balance in den Alltag zu bringen.",
-    future:"Die Zukunft ist nicht fest in deiner Hand vorgezeichnet. Du kannst sie mit deinen Entscheidungen mitgestalten. Richte deinen Blick auf das, was du beeinflussen kannst, und erlaube dir, offen für neue Möglichkeiten zu bleiben.",
-    decision:"Wenn eine Entscheidung schwerfällt, kann es helfen, die Möglichkeiten aufzuschreiben und ihre Folgen in Ruhe abzuwägen. Du musst nicht aus Angst oder fremdem Druck heraus entscheiden.",
-    friendship:"Freundschaft lebt von gegenseitigem Interesse, Vertrauen und Respekt. Achte darauf, welche Menschen dir guttun und bei wem du dich nicht verstellen musst.",
-    confidence:"Selbstvertrauen wächst, wenn du deine Fähigkeiten wahrnimmst und dir erlaubst, Fehler als Teil des Lernens zu sehen. Vergleiche deinen Weg nicht ständig mit dem anderer Menschen.",
-    travel:"Neue Orte und Erfahrungen können den Blick erweitern. Überlege, welche Art von Veränderung du dir wünschst und wie du sie in deinem eigenen Tempo verwirklichen kannst."
-  },
-  closing:"Nimm diese Deutung als Einladung zur Selbstreflexion. Du selbst kennst deine Lebensgeschichte am besten und entscheidest, welche Gedanken für dich hilfreich sind.",
-  dailyMessages:[
-    "Du musst nicht alles auf einmal schaffen. Ein bewusster kleiner Schritt kann heute vollkommen ausreichen. Gib dir selbst die Zeit, die du auch einem Menschen geben würdest, der dir wichtig ist.",
-    "Manchmal zeigt sich Stärke darin, eine Pause einzulegen. Du darfst deine Kraft einteilen und musst nicht jedem Anspruch sofort gerecht werden.",
-    "Heute darfst du deinen Blick auch auf das richten, was bereits gelungen ist. Kleine Fortschritte verdienen Anerkennung.",
-    "Nicht jede offene Frage braucht sofort eine Antwort. Manches wird klarer, wenn du dir Raum zum Nachdenken gibst.",
-    "Begegne dir selbst mit etwas mehr Geduld. Du bist nicht verpflichtet, immer stark zu wirken."
-  ],
-  inspiration:{
-    hope:"Auch nach einer schwierigen Zeit können neue Möglichkeiten entstehen. Du musst sie nicht heute alle erkennen. Es genügt, offen für den nächsten guten Schritt zu bleiben.",
-    courage:"Mut bedeutet nicht, keine Angst zu haben. Mut kann bedeuten, trotz Unsicherheit einen kleinen Schritt in die Richtung zu gehen, die dir wichtig ist.",
-    love:"Liebe beginnt auch damit, sich selbst mit Achtung zu begegnen. Deine Gefühle und Bedürfnisse verdienen einen ehrlichen Platz.",
-    calm:"Du darfst kurz anhalten. Atme langsam und richte deine Aufmerksamkeit auf diesen einen Moment. Nicht alles muss jetzt gelöst werden.",
-    change:"Ein Neuanfang muss nicht laut sein. Manchmal beginnt Veränderung mit einer stillen Entscheidung, etwas anders zu machen als bisher.",
-    confidence:"Dein Wert hängt nicht davon ab, wie perfekt du bist. Erlaube dir, zu lernen, zu wachsen und deinen eigenen Weg zu gehen."
-  },
-  thought:"Für diesen Moment musst du nichts leisten. Lass deine Schultern locker, atme ruhig und erlaube dir, einfach da zu sein.",
-  goodPrompt:"Schön, dass du dir Zeit für die guten Momente nimmst. Bewahre diese Gedanken als kleine Erinnerung daran, dass auch unscheinbare Augenblicke Bedeutung haben können.",
-  breathIn:"Langsam einatmen",breathOut:"Langsam ausatmen",
-  noPhoto:"Bitte wähle zuerst ein gültiges Bild aus.",
-  photoTooLarge:"Das Bild ist zu groß. Bitte wähle eine Datei unter 8 MB.",
-  noName:"Bitte gib zuerst deinen Namen ein."
+brand:"ELIAS SPIRIT",welcomeTitle:"Willkommen bei Elias",
+welcomeText:"Schön, dass du hier bist. Nimm dir einen Moment für dich. Entdecke Handlesungen, Tagesnachrichten, Inspiration und kleine Pausen für deinen Alltag.",
+welcomeLine:"Dein Weg beginnt mit einem kleinen Moment für dich.",
+nicknameLabel:"Wie dürfen wir dich nennen? (freiwillig)",nicknamePlaceholder:"Dein Vorname oder Spitzname",
+ageLabel:"Wähle deinen Bereich",adultOption:"Erwachsenenbereich",youthOption:"Jugendbereich",
+ageInfo:"Im Jugendbereich gibt es altersgerechte Inspiration und Tagesnachrichten. Persönliche Handfoto-Deutungen sind dort nicht verfügbar.",
+enter:"Weiter zu Elias Spirit",homeTitle:"Schön, dass du da bist",homeText:"Entdecke deine Themen, finde einen Gedanken, der dich begleitet, und gönn dir einen Augenblick Ruhe.",
+navHome:"Startseite",navPalm:"Handlesungen",navDaily:"Deine Tagesnachricht",navInspiration:"Inspiration",navGames:"Kleine Auszeit",navAbout:"Über Elias",navPrivacy:"Privatsphäre",
+cardPalmTag:"DEIN WEG",cardPalmTitle:"Handlesungen",cardPalmText:"Symbolische Impulse zu Handlinien, Persönlichkeit und Lebensbereichen.",
+cardDailyTag:"EIN GEDANKE FÜR HEUTE",cardDailyTitle:"Deine Nachricht von Elias",cardDailyText:"Eine persönliche Tagesbotschaft wartet auf dich.",
+cardInspTag:"NEUE KRAFT",cardInspTitle:"Inspiration",cardInspText:"Kleine Gedanken, die Mut machen und dich stärken.",
+cardGameTag:"EIN MOMENT PAUSE",cardGameTitle:"Kleine Auszeit",cardGameText:"Atmen, lächeln, spielen und deine Gedanken kurz ausruhen lassen.",
+discover:"Entdecken",openMessage:"Nachricht öffnen",palmTag:"DEINE HAND – DEINE GESCHICHTE",palmTitle:"Die symbolische Handlesung",
+palmIntro:"Wähle einen Bereich aus, der dich gerade beschäftigt. Die Texte sind traditionelle, symbolische Deutungen und laden dich zur Selbstreflexion ein.",
+handLabel:"Welche Hand möchtest du betrachten?",rightHand:"Rechte Hand",leftHand:"Linke Hand",bothHands:"Beide Hände",
+lineLabel:"Welcher Bereich interessiert dich?",lineWhole:"Die ganze Hand",lineHeart:"Herzlinie und Gefühle",lineHead:"Kopflinie und Gedanken",lineLife:"Lebenslinie und Energie",lineFate:"Schicksalslinie und Lebensweg",lineFingers:"Finger und Daumen",lineShape:"Handform und Persönlichkeit",
+topicLabel:"Welches Lebensthema möchtest du betrachten?",topicGeneral:"Allgemeine Lebenssituation",topicLove:"Liebe und Gefühle",topicPartner:"Partnerschaft und Ehe",topicSeparation:"Trennung und Loslassen",topicFamily:"Familie und Kinder",topicWork:"Arbeit und Karriere",topicMoney:"Geld und Sicherheit",topicWellbeing:"Wohlbefinden",topicFuture:"Zukunft und neue Wege",topicDecision:"Entscheidungen",topicFriendship:"Freundschaft",topicConfidence:"Selbstvertrauen",topicTravel:"Reisen und Veränderung",topicNew:"Neuanfang",
+questionLabel:"Gibt es eine Frage, die dich beschäftigt? (freiwillig)",questionPlaceholder:"Schreibe nur, was du teilen möchtest.",photoLabel:"Handfoto hinzufügen (freiwillig)",photoInfo:"Das Foto wird hier nur als Vorschau angezeigt. Es wird nicht automatisch analysiert oder übertragen.",
+startReading:"Meine Handlesung beginnen",youthPalmTitle:"Ein sicherer Raum für dich",youthPalmText:"Im Jugendbereich findest du Gedanken über Freundschaft, Selbstvertrauen, Schule, Mut und deine Ziele. Persönliche Handfoto-Deutungen und Zukunftsvorhersagen bieten wir hier nicht an.",youthDiscover:"Jugend-Inspiration entdecken",
+readingWaitTitle:"Elias liest ...",dailyTag:"EIN GEDANKE NUR FÜR DICH",dailyTitle:"Deine Tagesnachricht von Elias",dailyIntro:"Manchmal reicht ein einziger guter Gedanke, um den Tag mit neuer Hoffnung zu beginnen.",dailyButton:"Meine Nachricht ist da – öffnen",dailyWaitTitle:"Elias öffnet deine Nachricht ...",
+inspirationTag:"GEDANKEN, DIE STÄRKEN",inspirationTitle:"Ein kleiner Impuls für dich",inspirationIntro:"Wähle das Thema, das gerade zu deinem Leben passt.",
+gamesTag:"DEINE KLEINE AUSZEIT",gamesTitle:"Ein Moment nur für dich",gamesIntro:"Vielleicht brauchst du gerade Ablenkung, einen ruhigen Atemzug oder einfach etwas Freundliches. Such dir aus, was dir guttut.",
+gameBreath:"Atme mit Elias",gameBreathText:"Folge dem Kreis und lass deinen Atem ganz ruhig werden.",gamePause:"Gedankenpause",gamePauseText:"Ein freundlicher Satz für einen neuen Moment.",gameGood:"Drei gute Dinge",gameGoodText:"Entdecke kleine Dinge, die heute schön sein könnten.",gameWord:"Das Mut-Wort",gameWordText:"Zieh ein Wort, das dich heute begleiten darf.",play:"Starten",
+aboutTitle:"Über Elias Spirit",aboutText:"Elias Spirit ist ein digitaler Ort für symbolische Handlesungen, Gedanken, Inspiration und kleine Pausen im Alltag. Die Inhalte sollen dich zum Nachdenken anregen und dich dabei unterstützen, deine eigenen Entscheidungen bewusst zu treffen.",aboutNotice:"Du bestimmst deinen Weg. Kein Text hier kann deine Zukunft sicher vorhersagen oder wichtige Entscheidungen für dich treffen.",
+privacyTitle:"Deine Privatsphäre",privacyText:"Diese Demo speichert deine Angaben nicht dauerhaft. Name, Fragen und Handfoto bleiben in dieser geöffneten Seite. Es gibt in diesem Code keine Verbindung zu einem Analyse- oder KI-Server. Die Vorschau eines Handfotos ist keine echte Bildanalyse.",privacyHost:"Wichtig: Bei einer Veröffentlichung im Internet kann der Hosting-Anbieter technische Zugriffsdaten verarbeiten. Prüfe vor dem Start die Datenschutzhinweise und die tatsächliche Serverkonfiguration.",clearData:"Meine Angaben auf dieser Seite löschen",footerText:"Ein Ort für Gedanken, Inspiration und Selbstreflexion.",
+readingStatuses:["Elias liest deine Auswahl ...","Ich betrachte die symbolischen Themen ...","Ich habe einen Gedanken für dich entdeckt ...","Dein Impuls wird vorbereitet ..."],
+dailyStatuses:["Elias öffnet deine Nachricht ...","Ein Gedanke für deinen heutigen Tag ...","Deine Botschaft wird sichtbar ..."],
+topics:["Selbstvertrauen","Freundschaft","Schule und Lernen","Mut und Ziele","Hoffnung","Familie","Kreativität","Neuanfang"],
+gameNeed:"Ich habe das Gefühl, dass du gerade eine kleine Ablenkung gebrauchen könntest. Deshalb wartet hier ein ruhiger Moment auf dich. Du musst nicht alles auf einmal schaffen. Such dir etwas aus, das dir jetzt guttut.",
+gamePauseText:"Du darfst kurz stehen bleiben. Du musst nicht immer stark sein. Ein neuer Versuch kann morgen beginnen – und ein kleiner Schritt zählt bereits heute.",
+goodThings:["Ein freundlicher Mensch","Ein Lied, das du magst","Ein Moment an der frischen Luft","Etwas, das du geschafft hast","Ein kleiner Grund zum Lächeln","Eine Pause ohne Druck"],
+words:["Mut","Hoffnung","Ruhe","Vertrauen","Neugier","Geduld","Kraft","Zuversicht"]
 },
-
 ar:{
-  gateTitle:"أهلاً وسهلاً مع إلياس",
-  gateIntro:"قبل ما تفوت، اكتب اسمك وسنة ولادتك.",
-  adultNotice:"<strong>للكبار فقط، من عمر 18 سنة وفوق.</strong><br>قراءة الكف وكل خدمات هالموقع مخصّصة للبالغين فقط.",
-  nameLabel:"اسمك",yearLabel:"سنة ولادتك",enterButton:"فوت لعند إلياس",
-  yearExplanation:"لأننا عم نسأل عن سنة الولادة بس، ما فينا نقبل مواليد 2008 بهالطريقة. للتأكد حسب اليوم والشهر، لازم تاريخ الولادة الكامل.",
-  ageError:"اكتب اسمك وسنة ولادة صحيحة. هالخدمة للكبار من عمر 18 سنة وفوق فقط.",
-  brandSub:"قراءة الكف · رسائل اليوم",
-  welcomeEyebrow:"لحظتك الخاصة",welcomeTitle:"أهلاً فيك مع إلياس",
-  welcomeText:"أوقات نظرة جديدة على حياتنا بتساعدنا نفهم أفكارنا ونشوف الأمور من زاوية مختلفة.",
-  homePalm:"بلّش قراءة كفّي",homeDaily:"رسالة اليوم",
-  homeCard1Title:"✧ قراءة الكف",homeCard1Text:"اكتشف المعاني الرمزية لخطوط إيدك وتفاصيلها.",homeCard1Button:"اكتشف أكتر",
-  homeCard2Title:"☼ رسائل اليوم",homeCard2Text:"فكرة حلوة وكلمة بترافقك بهالنهار.",homeCard2Button:"اقرأ الرسالة",
-  homeCard3Title:"✧ استراحة صغيرة",homeCard3Text:"خد نفس وخصص لحالك شوي وقت وراحة.",homeCard3Button:"خد استراحة",
-  palmEyebrow:"لغة إيديك",palmTitle:"قراءة كفّك الخاصة",
-  palmIntro:"اختار المواضيع اللي بتهمّك، وإلياس بيعطيك قراءة رمزية وشخصية.",
-  palmFormTitle:"معلوماتك",handLabel:"أي إيد بدك نقرأ؟",lineLabel:"أي خط أو تفصيل بهمّك؟",
-  topicLabel:"أي موضوع من حياتك بدك تتأمّل فيه؟",
-  questionLabel:"في سؤال معيّن ببالك؟ (اختياري)",
-  photoLabel:"ضيف صورة لإيدك (اختياري)",photoNote:"الصورة بتضل بهالصفحة. ما عم تنحلّل تلقائياً وما عم تنبعت لأي مكان.",
-  palmNotice:"قراءة الكف هون قراءة رمزية وتقليدية للتأمّل بالنفس. مش علم مثبت، وما بتحدّد المستقبل بشكل أكيد.",
-  startReadingButton:"✧ إلياس بلّش قراءة الكف",readingWait:"إلياس عم يقرأ إيدك ...",readingDone:"إلياس حضّرلك القراءة الرمزية.",
-  waitMessages:["إلياس عم يقرأ إيدك ...","إلياس عم يتأمّل بالخطوط ...","إلياس لاحظ شغلة مميّزة ...","إلياس عم يرتّب الأفكار ...","إلياس عم يحضّر القراءة ..."],
-  dailyEyebrow:"فكرة إلك",dailyTitle:"رسالة اليوم",dailyIntro:"أوقات فكرة صغيرة بتغيّر نظرتنا لنهار كامل.",
-  dailyButton:"✧ إلياس، عطيني رسالة اليوم",dailyPlaceholder:"رسالتك الخاصة ناطرتك.",
-  inspirationEyebrow:"أفكار صغيرة",inspirationTitle:"كلمات بتقوّيك",inspirationIntro:"اختار الموضوع اللي بتحسّه قريب منك اليوم.",
-  inspirationLabel:"شو بتحتاج بهالوقت؟",inspirationButton:"عطيني فكرتي",
-  relaxEyebrow:"استراحة صغيرة",relaxTitle:"هالوقت إلك",relaxIntro:"مش ضروري تحلّ كل شي هلّق. أوقات أحلى شي إنك توقف شوي وتاخد نفس.",
-  breathTitle:"◎ تمرين تنفّس",breathText:"خد نفس بهدوء وطلّعو شوي شوي. اتبع الدائرة وخد لحظة راحة.",
-  breathWord:"تنفّس",breathStart:"بلّش التمرين",breathStop:"وقّف التمرين",
-  thoughtTitle:"✧ استراحة للأفكار",thoughtText:"حطّ كل شي عجنب للحظة. إلك حق ترتاح شوي.",
-  thoughtButton:"خد استراحة",goodTitle:"☼ تلات شغلات حلوة",
-  goodText:"اكتب تلات شغلات حلوة صارت معك اليوم أو عطتك طاقة.",
-  goodButton:"شوف أفكاري",
-  privacyEyebrow:"خصوصيتك",privacyTitle:"الخصوصية",privacyIntro:"معلوماتك الشخصية بتستاهل التعامل معها باهتمام.",
-  privacyHeading:"كيف بيشتغل هالموقع",
-  privacyText:"هالنسخة من الموقع بتعالج اختياراتك محلياً بالمتصفّح. ما فيها اتصال بخدمة ذكاء اصطناعي وما بتبعت معلوماتك لسيرفر. صورة الإيد بتنعرض كمعاينة بس، وما بتنحفظ بهالنسخة.",
-  privacyDataTitle:"معلوماتك",privacyDataText:"اسمك وسنة ولادتك بيضلّوا بذاكرة الصفحة خلال هالزيارة بس. ما في حساب مستخدم وما عم نخزّن معلوماتك بالتخزين المحلي.",
-  clearButton:"امسح معلوماتي وارجع من الأول",
-  privacyDisclaimer:"ملاحظة: قبل نشر الموقع بشكل رسمي، لازم مراجعة الاستضافة وسجلات السيرفر والكوكيز والخدمات الخارجية ومتطلبات الخصوصية القانونية.",
-  footerText:"قراءة الكف · رسائل اليوم · أفكار شخصية",footerAge:"للكبار من عمر 18 سنة وفوق فقط.",
-  welcomeName:"أهلاً فيك، ",
-  readingPrefix:"قراءة رمزية لـ ",
-  readingQuestion:"وبالنسبة لسؤالك: ",
-  handNames:{right:"إيدك اليمين",left:"إيدك الشمال",both:"الإيدين التنين"},
-  lines:{whole:"الإيد كلها",heart:"خط القلب والمشاعر",head:"خط العقل والأفكار",life:"خط الحياة والطاقة",fate:"خط القدر وطريق الحياة",fingers:"الأصابع والإبهام",shape:"شكل الإيد والشخصية"},
-  topics:{general:"قراءة عامة للحياة",love:"الحب والمشاعر",partnership:"العلاقة والزواج",separation:"الفراق والبداية الجديدة",family:"العيلة والأولاد",work:"الشغل والمهنة",money:"المصاري والأمان",wellbeing:"الراحة والتوازن الداخلي",future:"طريق الحياة والمستقبل",decision:"القرارات والتغيير",friendship:"الصداقة والثقة",confidence:"الثقة بالنفس والتطوّر",travel:"السفر والتجارب الجديدة"},
-  lineText:{
-    whole:"بقراءة الكف التقليدية، منطلع على الإيد كصورة كاملة، مش على خط واحد بس. هالقراءة ممكن تكون فرصة تتأمّل بقوّتك وتجاربك والخطوة الجاية اللي بدك تاخدها.",
-    heart:"خط القلب بيرتبط بالقراءة التقليدية بالمشاعر والقرب والعلاقات. ممكن يخلّيك تفكّر كيف بتعبّر عن محبتك، وكيف بتبني الثقة، وقدّيش بتعطي احتياجاتك العاطفية حقّها.",
-    head:"خط العقل بيرمز بالتفسير التقليدي للتفكير والإدراك والقرارات. فيك تعتبره دعوة لتفكّر بطريقة تعاملك مع الأمور، وإمتى بتحتاج وضوح وإمتى بتحتاج تهدّي بالك.",
-    life:"خط الحياة بيرتبط رمزياً بالطاقة والتطوّر الشخصي. ما بيحدّد عمر الإنسان ولا مدّة حياته. ممكن يكون تذكير تهتمّ براحتك وطاقتك وتوازن يومك.",
-    fate:"خط القدر بيرتبط رمزياً بطريق الحياة والمسؤولية والتوجّه المهني. ممكن يساعدك تفكّر بأهدافك وبالقرارات اللي بتشبه قيمك الحقيقية.",
-    fingers:"الأصابع والإبهام بيرتبطوا رمزياً بطريقة التعبير والإرادة والتعامل مع العالم. هالشي ممكن يفتحلك مجال تفكّر بقدراتك وبطريقة وضع حدودك.",
-    shape:"شكل الإيد بيرتبط بالتفسير التقليدي بالطباع والميول الشخصية. هيدا مش تشخيص ثابت للشخصية، بس ممكن يكون بداية لتفكّر بصفاتك بطريقة إيجابية."
-  },
-  topicText:{
-    general:"طريق حياتك بيتكوّن من قرارات صغيرة كتيرة. مش ضروري كل شي ينحلّ اليوم. فيك تستفيد من تجاربك وتختار الخطوة الجاية بوعي وراحة.",
-    love:"بالحب، الصراحة والاحترام والثقة إلهم أهمية كبيرة. انتبه إذا العلاقة بتخلّيك تحسّ إنك مفهوم ومقدّر. مشاعرك واحتياجاتك مهمّة متل مشاعر الطرف التاني.",
-    partnership:"العلاقة بتقوى بالحكي الصريح والاهتمام المتبادل والاحترام. فكّر شو بدك تعبّر عنه بوضوح، وشو الخطوات اللي ممكن تقرّب بينكن.",
-    separation:"بعد الفراق، طبيعي تحسّ بمشاعر مختلفة. عطِ حالك وقت تفهم اللي صار. البداية الجديدة مش ضروري تكون كبيرة؛ أوقات بتبلّش لما ترجع تسمع احتياجاتك.",
-    family:"العيلة ممكن تكون مصدر دعم، وأوقات كمان فيها تحدّيات. مهم تلاقي توازن بين القرب وحدودك الشخصية، وتحكي عن احتياجاتك باحترام.",
-    work:"التطوّر بالشغل بيصير خطوة خطوة. فكّر بالقدرات اللي بتحب تستعملها وبالتغيير اللي بيناسب قيمك وظروفك الحالية.",
-    money:"بموضوع المصاري، التنظيم والتخطيط بيعطوا وضوح أكتر. فيك ترتّب دخلك ومصاريفك وأولوياتك بهدوء، من دون قرارات تحت الضغط.",
-    wellbeing:"راحتك بدها اهتمام ووقت ورفق بحالك. خطوات صغيرة ومنتظمة ممكن تساعدك ترجع تلاقي توازن أحسن بيومك.",
-    future:"المستقبل مش مرسوم بطريقة ثابتة. قراراتك بتساعدك تشارك بصناعته. ركّز على الأمور اللي فيك تأثّر فيها وخليك منفتح على فرص جديدة.",
-    decision:"إذا القرار صعب، جرّب تكتب الخيارات والنتائج الممكنة لكل خيار. مش ضروري تقرّر من الخوف أو تحت ضغط الناس.",
-    friendship:"الصداقة بتعيش بالثقة والاهتمام والاحترام. انتبه لمين بتحسّ معه بالراحة ومين بتقدر تكون معه على طبيعتك.",
-    confidence:"الثقة بالنفس بتكبر لما تلاحظ قدراتك وتسمح لحالك تتعلّم من أخطائك. ما تقارن طريقك دايماً بطريق غيرك.",
-    travel:"الأماكن والتجارب الجديدة ممكن توسّع نظرتك للحياة. فكّر شو نوع التغيير اللي بتتمناه وكيف ممكن تحقّقه على مهلك."
-  },
-  closing:"خد هالقراءة كدعوة للتأمّل بحياتك. إنت بتعرف قصتك أكتر من أي حدا، وإنت بتقرّر أي أفكار بتفيدك.",
-  dailyMessages:[
-    "مش ضروري تعمل كل شي دفعة وحدة. خطوة صغيرة وواعية اليوم ممكن تكون كافية. عامل حالك بنفس الصبر اللي بتعامل فيه شخص غالي عليك.",
-    "أوقات القوّة بتكون إنك ترتاح شوي. إلك حق توزّع طاقتك وما تجاوب على كل طلب فوراً.",
-    "اليوم جرّب تنتبه كمان للأشياء اللي نجحت فيها. حتى التقدّم الصغير بيستاهل تقدير.",
-    "مش كل سؤال لازم يلاقي جواب هلّق. في أمور بتوضح أكتر لما تعطي حالك وقت.",
-    "كون أحنّ على حالك. مش مطلوب منك تكون قوي طول الوقت."
-  ],
-  inspiration:{
-    hope:"حتى بعد فترة صعبة، ممكن تفتح فرص جديدة. مش ضروري تشوفها كلها اليوم. بكفي تضلّ منفتح على الخطوة الحلوة الجاية.",
-    courage:"الشجاعة مش معناها ما تخاف. أوقات الشجاعة إنك تاخد خطوة صغيرة رغم التردّد، باتجاه الشي اللي بهمّك.",
-    love:"المحبة بتبلّش كمان من احترامك لحالك. مشاعرك واحتياجاتك إلها مكان وبتستاهل تنسمع.",
-    calm:"فيك توقف شوي. خد نفس بهدوء وركّز بهاللحظة. مش ضروري تحلّ كل شي هلّق.",
-    change:"البداية الجديدة مش ضروري تكون كبيرة. أوقات التغيير بيبلّش بقرار هادي إنك تعمل شغلة بطريقة مختلفة.",
-    confidence:"قيمتك مش مرتبطة بالكمال. اسمح لحالك تتعلّم وتتطوّر وتمشي بطريقك الخاص."
-  },
-  thought:"بهاللحظة مش مطلوب منك تعمل شي. ريّح كتافك، خد نفس بهدوء، واسمح لحالك تكون هون وبس.",
-  goodPrompt:"حلو إنك خصّصت وقت للأشياء الحلوة. خلّي هالأفكار تذكّرك إنو حتى اللحظات الصغيرة إلها قيمة.",
-  breathIn:"شهيق على مهلك",breathOut:"زفير على مهلك",
-  noPhoto:"اختار صورة صحيحة بالأول.",
-  photoTooLarge:"الصورة حجمها كبير. اختار صورة أصغر من 8 ميغابايت.",
-  noName:"اكتب اسمك بالأول."
+brand:"إلياس سبيريت",welcomeTitle:"أهلا وسهلا فيك مع إلياس",
+welcomeText:"مبسوطين إنك هون. خُد لحظة لإلك، واكتشف رسائل اليوم، الإلهام، والأفكار اللي ممكن ترافقك بحياتك.",
+welcomeLine:"كل طريق بيبلّش بخطوة صغيرة.",
+nicknameLabel:"شو بتحب نناديك؟ (اختياري)",nicknamePlaceholder:"اسمك أو لقبك",
+ageLabel:"اختار المساحة اللي بتناسبك",adultOption:"مساحة الكبار",youthOption:"مساحة الشباب",
+ageInfo:"مساحة الشباب فيها رسائل وأفكار مناسبة للعمر. قراءة صور الإيد الشخصية مش متاحة بهالقسم.",
+enter:"كمّل مع إلياس سبيريت",homeTitle:"أهلا فيك، منوّر",homeText:"اختار الموضوع اللي بيلمسك، وخُد فكرة حلوة أو لحظة راحة لإلك.",
+navHome:"الرئيسية",navPalm:"قراءة الكف",navDaily:"رسالتك اليومية",navInspiration:"إلهام",navGames:"استراحة صغيرة",navAbout:"عن إلياس",navPrivacy:"الخصوصية",
+cardPalmTag:"طريقك",cardPalmTitle:"قراءة الكف",cardPalmText:"تأمّلات رمزية عن خطوط الإيد وشكلها ومواضيع الحياة.",
+cardDailyTag:"فكرة لليوم",cardDailyTitle:"رسالتك من إلياس",cardDailyText:"في رسالة لطيفة ناطرتك اليوم.",
+cardInspTag:"قوة جديدة",cardInspTitle:"إلهام",cardInspText:"أفكار صغيرة بتشجّعك وبتقوّيك.",
+cardGameTag:"لحظة راحة",cardGameTitle:"استراحة صغيرة",cardGameText:"تنفّس، ابتسم، والعب شوي وخفّف عن بالك.",
+discover:"اكتشف",openMessage:"افتح الرسالة",palmTag:"إيدك – قصتك",palmTitle:"قراءة كف رمزية",
+palmIntro:"اختار الموضوع اللي شاغل بالك. هالنصوص رمزية وتقليدية، وهدفها تساعدك تتأمّل بحياتك.",
+handLabel:"أي إيد بتحب تختار؟",rightHand:"الإيد اليمين",leftHand:"الإيد الشمال",bothHands:"الإيدين سوا",
+lineLabel:"أي جزء بهمّك؟",lineWhole:"الإيد كلها",lineHeart:"خط القلب والمشاعر",lineHead:"خط العقل والأفكار",lineLife:"خط الحياة والطاقة",lineFate:"خط القدر وطريق الحياة",lineFingers:"الأصابع والإبهام",lineShape:"شكل الإيد والشخصية",
+topicLabel:"أي موضوع من حياتك بدك تتأمّل فيه؟",topicGeneral:"وضعك بشكل عام",topicLove:"الحب والمشاعر",topicPartner:"العلاقة والزواج",topicSeparation:"الفراق والتخلّي",topicFamily:"العيلة والأولاد",topicWork:"الشغل والمستقبل المهني",topicMoney:"المصاري والأمان",topicWellbeing:"الراحة والعافية",topicFuture:"المستقبل والطرق الجديدة",topicDecision:"القرارات",topicFriendship:"الصداقة",topicConfidence:"الثقة بالنفس",topicTravel:"السفر والتغيير",topicNew:"بداية جديدة",
+questionLabel:"في سؤال شاغل بالك؟ (اختياري)",questionPlaceholder:"اكتب بس الشي اللي بترتاح تشاركه.",photoLabel:"ضيف صورة لإيدك (اختياري)",photoInfo:"الصورة بتظهر هون كمعاينة بس. ما في تحليل تلقائي ولا إرسال للصورة.",
+startReading:"بلّش قراءة الكف",youthPalmTitle:"مساحة آمنة إلك",youthPalmText:"بمساحة الشباب في أفكار عن الصداقة، الثقة بالنفس، المدرسة، الشجاعة والأهداف. ما منقدّم قراءة صور الإيد أو تنبؤات شخصية بهالقسم.",youthDiscover:"اكتشف إلهام الشباب",
+readingWaitTitle:"إلياس عم يقرأ ...",dailyTag:"فكرة إلك وحدك",dailyTitle:"رسالتك اليومية من إلياس",dailyIntro:"مرات فكرة حلوة وحدة بتكفي لتبلّش نهارك بأمل جديد.",dailyButton:"رسالتك وصلت – افتحها",dailyWaitTitle:"إلياس عم يفتح رسالتك ...",
+inspirationTag:"أفكار بتقوّيك",inspirationTitle:"دفعة صغيرة لإلك",inspirationIntro:"اختار الموضوع اللي قريب من قلبك اليوم.",
+gamesTag:"استراحتك الصغيرة",gamesTitle:"لحظة إلك وحدك",gamesIntro:"يمكن محتاج تغيّر جو، تاخد نفس هادي، أو تسمع كلمة حلوة. اختار الشي اللي بيريّحك.",
+gameBreath:"تنفّس مع إلياس",gameBreathText:"تابع الدائرة وخلي نفسك يهدى شوي شوي.",gamePause:"استراحة للأفكار",gamePauseText:"كلمة لطيفة لبداية لحظة جديدة.",gameGood:"تلات شغلات حلوة",gameGoodText:"تذكّر شغلات صغيرة ممكن تفرّحك اليوم.",gameWord:"كلمة شجاعة",gameWordText:"اختار كلمة ترافقك بهالنهار.",play:"بلّش",
+aboutTitle:"عن إلياس سبيريت",aboutText:"إلياس سبيريت مساحة رقمية للتأمّل الرمزي، والأفكار، والإلهام، والاستراحات الصغيرة. الهدف إنك تفكّر بحياتك وتاخد قراراتك بوعي وعلى راحتك.",aboutNotice:"إنت بتختار طريقك. ما في نص بيقدر يتنبّأ بالمستقبل بشكل أكيد أو يقرّر عنك.",
+privacyTitle:"خصوصيتك",privacyText:"هالنسخة التجريبية ما بتحفظ معلوماتك بشكل دائم. الاسم والأسئلة وصورة الإيد بيضلّوا ضمن الصفحة المفتوحة. ما في اتصال بخادم ذكاء اصطناعي أو تحليل صور. معاينة الصورة مش تحليل حقيقي.",privacyHost:"مهم: لما تنشر الموقع على الإنترنت، شركة الاستضافة ممكن تعالج بيانات تقنية عن الزيارة. لازم تراجع سياسة الخصوصية وإعدادات الخادم قبل الإطلاق.",clearData:"امسح معلوماتي من هالصفحة",footerText:"مساحة للأفكار والإلهام والتأمّل.",
+readingStatuses:["إلياس عم يقرأ اختيارك ...","عم نتأمّل بالمواضيع الرمزية ...","لقيت فكرة ممكن تفيدك ...","عم حضّرلك هالرسالة ..."],
+dailyStatuses:["إلياس عم يفتح رسالتك ...","فكرة حلوة لنهارك ...","رسالتك صارت جاهزة ..."],
+topics:["الثقة بالنفس","الصداقة","المدرسة والتعلّم","الشجاعة والأهداف","الأمل","العيلة","الإبداع","بداية جديدة"],
+gameNeed:"حاسس إنك يمكن محتاج تغيّر جو شوي. كرمال هيك، في هالمساحة لحظة هدوء إلك. مش ضروري تعمل كل شي مرة وحدة. اختار شي بيريّحك هلّق.",
+gamePauseText:"مسموح توقف شوي وتاخد نفس. مش مطلوب منك تكون قوي طول الوقت. فيك تجرّب من جديد بكرا، وخطوة صغيرة اليوم إلها قيمة.",
+goodThings:["شخص لطيف بحياتك","أغنية بتحبها","لحظة هوا نضيف","شي قدرت تعمله","سبب صغير للابتسامة","استراحة بلا ضغط"],
+words:["شجاعة","أمل","هدوء","ثقة","فضول","صبر","قوة","تفاؤل"]
 }
 };
 
-let lang="de";
-let visitor="";
-let readingTimer=null;
-let breathing=false;
-let breathTimer=null;
-
-function chooseLanguage(language){
-  lang=language;
-  document.documentElement.lang=lang;
-  document.documentElement.dir=lang==="ar"?"rtl":"ltr";
-  document.getElementById("languageScreen").classList.add("hidden");
-  document.getElementById("ageScreen").classList.remove("hidden");
-  applyTranslations();
+let lang="de",ageMode="adult",visitorName="";
+const $=id=>document.getElementById(id);
+function tr(key){return T[lang][key]||T.de[key]||key}
+function chooseLanguage(code){
+ lang=code;document.documentElement.lang=code==="ar"?"ar":"de";
+ document.body.classList.toggle("rtl",code==="ar");
+ $("languageScreen").classList.add("hidden");
+ $("welcomeScreen").classList.remove("hidden");
+ applyTranslations();
 }
-
 function applyTranslations(){
-  const t=translations[lang];
-  Object.keys(t).forEach(key=>{
-    const el=document.getElementById(key);
-    if(el && typeof t[key]==="string") el.innerHTML=t[key];
-  });
-  document.querySelectorAll("nav button").forEach(button=>{
-    button.textContent=button.dataset[lang];
-  });
-  document.querySelectorAll("#handChoice option").forEach(option=>{
-    const words={
-      right:{de:"Rechte Hand",ar:"اليد اليمين"},
-      left:{de:"Linke Hand",ar:"اليد الشمال"},
-      both:{de:"Beide Hände",ar:"الإيدين التنين"}
-    };
-    option.textContent=words[option.value][lang];
-  });
-  const lineNames={
-    whole:{de:"Die ganze Hand",ar:"الإيد كلها"},
-    heart:{de:"Herzlinie und Gefühle",ar:"خط القلب والمشاعر"},
-    head:{de:"Kopflinie und Gedanken",ar:"خط العقل والأفكار"},
-    life:{de:"Lebenslinie und Lebensenergie",ar:"خط الحياة والطاقة"},
-    fate:{de:"Schicksalslinie und Lebensweg",ar:"خط القدر وطريق الحياة"},
-    fingers:{de:"Finger und Daumen",ar:"الأصابع والإبهام"},
-    shape:{de:"Handform und Persönlichkeit",ar:"شكل الإيد والشخصية"}
-  };
-  document.querySelectorAll("#lineChoice option").forEach(o=>o.textContent=lineNames[o.value][lang]);
-  document.querySelectorAll("#topicChoice option").forEach(o=>o.textContent=t.topics[o.value]);
-  const inspirationNames={
-    hope:{de:"Hoffnung",ar:"أمل"},courage:{de:"Mut",ar:"شجاعة"},
-    love:{de:"Liebe",ar:"حب"},calm:{de:"Ruhe",ar:"راحة"},
-    change:{de:"Neuanfang",ar:"بداية جديدة"},confidence:{de:"Selbstvertrauen",ar:"ثقة بالنفس"}
-  };
-  document.querySelectorAll("#inspirationTopic option").forEach(o=>o.textContent=inspirationNames[o.value][lang]);
-  document.getElementById("palmQuestion").placeholder=lang==="de"?"Schreibe hier deine Frage ...":"اكتب سؤالك هون ...";
-  document.getElementById("goodThings").placeholder=lang==="de"?"1. ...\n2. ...\n3. ...":"1. ...\n2. ...\n3. ...";
+ document.querySelectorAll("[data-t]").forEach(el=>{
+  const k=el.dataset.t;if(T[lang][k])el.textContent=T[lang][k];
+ });
+ document.querySelectorAll("[data-ph]").forEach(el=>{
+  const k=el.dataset.ph;if(T[lang][k])el.placeholder=T[lang][k];
+ });
 }
-
 function enterSite(){
-  const t=translations[lang];
-  const name=document.getElementById("visitorName").value.trim();
-  const year=Number(document.getElementById("birthYear").value);
-  const currentYear=new Date().getFullYear();
-  const error=document.getElementById("ageError");
-
-  if(!name || !Number.isInteger(year) || year<1900 || year>currentYear-19){
-    error.textContent=t.ageError;
-    return;
-  }
-  visitor=name;
-  document.getElementById("ageScreen").classList.add("hidden");
-  document.getElementById("site").classList.remove("hidden");
-  document.getElementById("welcomePersonal").textContent=t.welcomeName+visitor;
-  document.getElementById("dailyGreeting").textContent=t.welcomeName+visitor;
-  go("home");
+ visitorName=$("nickname").value.trim().slice(0,30);
+ ageMode=$("ageGroup").value;
+ $("welcomeScreen").classList.add("hidden");
+ $("siteHeader").classList.remove("hidden");
+ $("siteMain").classList.remove("hidden");
+ $("siteFooter").classList.remove("hidden");
+ $("helloName").textContent=visitorName?(lang==="de"?", "+visitorName:"، "+visitorName):"";
+ if(ageMode==="youth"){
+  $("adultPalm").classList.add("hidden");
+  $("youthPalmNotice").classList.remove("hidden");
+  $("palmNav").classList.add("hidden");
+ }else{
+  $("adultPalm").classList.remove("hidden");
+  $("youthPalmNotice").classList.add("hidden");
+  $("palmNav").classList.remove("hidden");
+ }
+ buildInspiration();
+ showSection("home");
+}
+function toggleMenu(){$("nav").classList.toggle("show")}
+function showSection(id){
+ if(id==="palm"&&ageMode==="youth")id="inspiration";
+ document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
+ $(id).classList.add("active");
+ $("nav").classList.remove("show");
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+function pick(arr){return arr[Math.floor(Math.random()*arr.length)]}
+function previewPhoto(e){
+ const file=e.target.files[0];if(!file)return;
+ if(!file.type.startsWith("image/")){alert(lang==="de"?"Bitte eine Bilddatei auswählen.":"اختار صورة من فضلك.");return}
+ if(file.size>5*1024*1024){alert(lang==="de"?"Das Bild darf höchstens 5 MB groß sein.":"حجم الصورة لازم يكون أقل من ٥ ميغابايت.");e.target.value="";return}
+ const reader=new FileReader();
+ reader.onload=()=>{$("photoPreview").src=reader.result;$("photoPreview").classList.remove("hidden")};
+ reader.readAsDataURL(file);
 }
 
-function toggleMenu(){
-  document.getElementById("nav").classList.toggle("open");
+/* 150 kombinierte Handlesungs-Texte je Sprache */
+const readingParts={
+de:{
+open:[
+"Die ausgewählte Hand wird in der traditionellen Handlesung als symbolisches Bild deiner persönlichen Erfahrungen betrachtet.",
+"Bei diesem Thema geht es um deine innere Haltung, deine Wünsche und die Möglichkeiten, die du bewusst gestalten kannst.",
+"Eine Handlesung kann ein Anlass sein, innezuhalten und die eigenen Gedanken aus einem anderen Blickwinkel zu betrachten.",
+"Die Linien und Formen der Hand werden in der Handlesung seit langer Zeit mit unterschiedlichen Lebensthemen verbunden."
+],
+line:{
+whole:"Die ganze Hand steht in dieser symbolischen Betrachtung für das Zusammenspiel deiner Eigenschaften, Erfahrungen und Entscheidungen.",
+heart:"Die Herzlinie wird traditionell mit Gefühlen, Nähe, Zuneigung und dem Umgang mit Beziehungen verbunden.",
+head:"Die Kopflinie wird traditionell mit Denken, Konzentration, Lernen und der Art verbunden, wie du Entscheidungen abwägst.",
+life:"Die Lebenslinie wird in der Handlesung symbolisch mit Lebenskraft, Veränderung und persönlicher Entwicklung in Verbindung gebracht. Sie sagt keine Lebensdauer voraus.",
+fate:"Die Schicksalslinie wird traditionell als Sinnbild für Ziele, Verantwortung und den eigenen Lebensweg betrachtet. Sie legt dein Schicksal nicht fest.",
+fingers:"Finger und Daumen werden symbolisch mit Ausdruck, Willenskraft, Kommunikation und persönlichem Stil verbunden.",
+shape:"Die Handform wird in traditionellen Deutungen als Bild für Temperament, Gewohnheiten und die Art betrachtet, wie du deiner Umwelt begegnest."
+},
+topic:{
+general:"Vielleicht ist gerade eine Phase, in der mehrere Gedanken gleichzeitig Raum einnehmen. Du darfst sortieren, was wirklich wichtig ist.",
+love:"In der Liebe lohnt es sich, auf gegenseitigen Respekt, ehrliche Worte und emotionale Sicherheit zu achten. Deine Bedürfnisse verdienen Beachtung.",
+partnership:"Eine Partnerschaft wächst durch Zuhören, Verlässlichkeit und die Bereitschaft, Unterschiede respektvoll anzusprechen.",
+separation:"Loslassen braucht Zeit. Du musst nicht heute alles verstehen oder abschließen. Kleine Schritte können helfen, wieder bei dir anzukommen.",
+family:"Familie kann Halt geben und zugleich herausfordernd sein. Grenzen und offene Gespräche dürfen nebeneinander bestehen.",
+work:"Berufliche Entwicklung entsteht oft aus vielen kleinen Entscheidungen. Erkenne deine Fähigkeiten und prüfe, welcher nächste Schritt realistisch ist.",
+money:"Beim Thema Geld helfen Übersicht, Planung und ruhige Entscheidungen. Vermeide Entscheidungen aus Angst oder unter Druck.",
+wellbeing:"Dein Wohlbefinden verdient Aufmerksamkeit. Pausen, Unterstützung und ein freundlicher Umgang mit dir selbst sind keine Schwäche.",
+future:"Die Zukunft ist nicht festgeschrieben. Du kannst Möglichkeiten erkunden und Schritt für Schritt herausfinden, was zu dir passt.",
+decision:"Wenn eine Entscheidung schwerfällt, trenne Fakten, Gefühle und Erwartungen. Du darfst dir Zeit nehmen und Rat einholen.",
+friendship:"Gute Freundschaften beruhen auf Vertrauen, Respekt und gegenseitigem Interesse. Du darfst Beziehungen wählen, in denen du dich sicher fühlst.",
+confidence:"Selbstvertrauen wächst auch dann, wenn du kleine Versprechen an dich selbst hältst und deine Fortschritte wahrnimmst.",
+travel:"Veränderung und neue Orte können den Blick erweitern. Plane bewusst und lass Raum für Erfahrungen, die du noch nicht kennst.",
+new:"Ein Neuanfang muss nicht laut sein. Manchmal beginnt er mit einer klaren Grenze, einem ehrlichen Gespräch oder einer kleinen neuen Gewohnheit."
+},
+close:[
+"Als Impuls für dich: Frage dich, welcher kleine Schritt in den nächsten Tagen wirklich machbar ist.",
+"Nimm diese Deutung als Einladung, deine eigenen Wünsche ernst zu nehmen und deine Entscheidungen selbst zu gestalten.",
+"Du musst nicht alles auf einmal lösen. Ein klarer nächster Schritt ist oft wertvoller als ein perfekter Plan.",
+"Behalte im Blick, was dir guttut. Du darfst Hilfe annehmen und deinen Weg in deinem Tempo gehen."
+]
+},
+ar:{
+open:[
+"بقراءة الكف الرمزية، منطلع على الإيد كصورة بتذكّرنا بتجاربك وصفاتك وطريقة تعاملك مع الحياة.",
+"هالموضوع بيدعوك تتأمّل بأفكارك ورغباتك والخيارات اللي فيك تصنعها بوعيك.",
+"قراءة الكف ممكن تكون فرصة توقف شوي وتشوف أفكارك من زاوية مختلفة.",
+"بالتقاليد الرمزية، خطوط الإيد وشكلها ارتبطوا بمواضيع مختلفة من الحياة."
+],
+line:{
+whole:"الإيد كلها بهالتأمّل بترمز لتداخل صفاتك وتجاربك والقرارات اللي بتاخدها.",
+heart:"خط القلب بالتقاليد الرمزية مرتبط بالمشاعر، القرب، المحبة وطريقة التعامل مع العلاقات.",
+head:"خط العقل بيرمز للتفكير والتركيز والتعلّم والطريقة اللي بتوازن فيها قراراتك.",
+life:"خط الحياة بينربط رمزياً بالطاقة والتغيير والتطوّر الشخصي. ما بيحدّد عمر الإنسان ولا مدة حياته.",
+fate:"خط القدر بينفهم رمزياً كصورة للأهداف والمسؤولية وطريق الإنسان. ما بيقرّر مصيرك.",
+fingers:"الأصابع والإبهام بيرمزوا للتعبير والإرادة والتواصل والطابع الشخصي.",
+shape:"شكل الإيد بالتفسيرات التقليدية ممكن يرمز للمزاج والعادات وطريقة تعاملك مع اللي حواليك."
+},
+topic:{
+general:"يمكن عم تمرّ بمرحلة فيها أفكار كتيرة بنفس الوقت. فيك ترتّبها وتحدّد شو الأهم بالنسبة إلك.",
+love:"بالحب مهم يكون في احترام متبادل، كلام صريح وأمان عاطفي. مشاعرك واحتياجاتك إلها قيمة.",
+partnership:"العلاقة بتكبر بالاستماع والثقة والقدرة نحكي عن الاختلاف باحترام.",
+separation:"التخلّي بده وقت. مش ضروري تفهم كل شي أو تسكّر كل الأبواب اليوم. خطوة صغيرة بتساعدك ترجع لذاتك.",
+family:"العيلة ممكن تكون مصدر دعم وممكن يكون في تحديات. الحدود الواضحة والحوار الصريح فيهم يمشوا سوا.",
+work:"التطوّر بالشغل بيجي من قرارات صغيرة. شوف نقاط قوتك وفكّر بالخطوة الجاية اللي بتقدر تعملها.",
+money:"بموضوع المصاري، التنظيم والتخطيط والهدوء بيساعدوا. ما تاخد قرار كبير من الخوف أو تحت الضغط.",
+wellbeing:"راحتك مهمة. الاستراحة وطلب الدعم والتعامل بلطف مع حالك مش ضعف.",
+future:"المستقبل مش مكتوب بالتفصيل. فيك تكتشف خيارات جديدة وتعرف شوي شوي شو بناسبك.",
+decision:"إذا القرار صعب، فرّق بين الحقائق والمشاعر وتوقّعات الناس. مسموح تاخد وقتك وتسأل شخص بتثق فيه.",
+friendship:"الصداقة الحلوة فيها ثقة واحترام واهتمام من الطرفين. من حقك تكون بعلاقات بتحس فيها بالأمان.",
+confidence:"الثقة بالنفس بتكبر لما تلتزم بخطوات صغيرة تجاه حالك وتلاحظ التقدّم اللي عم تعمله.",
+travel:"السفر والتغيير ممكن يفتحوا نظرتك على تجارب جديدة. خطّط بهدوء وخلي مجال لاكتشاف أشياء مختلفة.",
+new:"البداية الجديدة مش ضروري تكون كبيرة. مرات بتبلّش بحدود واضحة أو حكي صريح أو عادة صغيرة جديدة."
+},
+close:[
+"خد هالفكرة معك: شو الخطوة الصغيرة اللي فيك تعملها بهالأيام؟",
+"اعتبر هالقراءة دعوة تسمع لرغباتك وتختار طريقك بإرادتك.",
+"مش مطلوب تحلّ كل شي مرة وحدة. خطوة واضحة أحسن من خطة مثالية ما بتبلّش.",
+"انتبه للشي اللي بيريّحك. مسموح تطلب مساعدة وتمشي بطريقتك وبوقتك."
+]
 }
-function go(id){
-  document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));
-  document.getElementById(id).classList.remove("hidden");
-  document.getElementById("nav").classList.remove("open");
-  window.scrollTo({top:0,behavior:"smooth"});
-}
-function setTheme(topic){
-  document.body.className="";
-  if(["love","partnership","separation"].includes(topic))document.body.classList.add("theme-love");
-  else if(["work","money"].includes(topic))document.body.classList.add("theme-work");
-  else if(["family","friendship"].includes(topic))document.body.classList.add("theme-family");
-  else if(["hope","future","confidence","decision"].includes(topic))document.body.classList.add("theme-hope");
-  else if(["wellbeing","general"].includes(topic))document.body.classList.add("theme-calm");
-}
-
-function previewHand(event){
-  const file=event.target.files[0];
-  const preview=document.getElementById("photoPreview");
-  const t=translations[lang];
-  if(!file){preview.classList.add("hidden");return;}
-  if(!file.type.startsWith("image/")){
-    alert(t.noPhoto);event.target.value="";return;
-  }
-  if(file.size>8*1024*1024){
-    alert(t.photoTooLarge);event.target.value="";return;
-  }
-  const reader=new FileReader();
-  reader.onload=()=>{
-    preview.src=reader.result;
-    preview.classList.remove("hidden");
-  };
-  reader.readAsDataURL(file);
-}
-
+};
 function startReading(){
-  if(!visitor){alert(translations[lang].noName);return;}
-  clearInterval(readingTimer);
-  const t=translations[lang];
-  const wait=document.getElementById("readingWait");
-  const result=document.getElementById("readingResult");
-  const button=document.getElementById("startReadingButton");
-  const message=document.getElementById("waitMessage");
-  const countdown=document.getElementById("countdown");
-  const topic=document.getElementById("topicChoice").value;
-  setTheme(topic);
-  result.classList.add("hidden");
-  wait.classList.remove("hidden");
-  button.disabled=true;
-  button.style.opacity=".5";
-  let seconds=20;
-  let phrase=0;
-  message.textContent=t.waitMessages[0];
-  countdown.textContent=seconds;
-
-  readingTimer=setInterval(()=>{
-    seconds--;
-    countdown.textContent=seconds;
-    if(seconds%4===0){
-      phrase=(phrase+1)%t.waitMessages.length;
-      message.textContent=t.waitMessages[phrase];
-    }
-    if(seconds<=0){
-      clearInterval(readingTimer);
-      wait.classList.add("hidden");
-      button.disabled=false;
-      button.style.opacity="1";
-      createReading();
-    }
-  },1000);
-}
-
-function createReading(){
-  const t=translations[lang];
-  const hand=document.getElementById("handChoice").value;
-  const line=document.getElementById("lineChoice").value;
-  const topic=document.getElementById("topicChoice").value;
-  const question=document.getElementById("palmQuestion").value.trim();
-  const output=document.getElementById("readingResult");
-
-  const title=lang==="de"?"Deine Handlesung":"قراءة كفّك";
-  const handText=t.handNames[hand];
-  const lineText=t.lines[line];
-  const topicText=t.topics[topic];
-
-  output.innerHTML=`
-    <h2 class="gold">${title}</h2>
-    <p>${t.readingPrefix}${escapeHTML(visitor)} – ${handText}.</p>
-    <hr>
-    <h3>${lineText}</h3>
-    <p>${t.lineText[line]}</p>
-    <h3>${topicText}</h3>
-    <p>${t.topicText[topic]}</p>
-    ${question?`<h3>${lang==="de"?"Deine persönliche Frage":"سؤالك الخاص"}</h3><p>${t.readingQuestion}${escapeHTML(question)}</p><p>${lang==="de"?"Nimm dir Zeit, deine Frage aus verschiedenen Blickwinkeln zu betrachten. Welche Antwort passt zu deinen Werten und deiner Lebenssituation?":"خد وقتك وشوف سؤالك من أكتر من زاوية. أي جواب بيناسب قيمك وظروف حياتك؟"}</p>`:""}
-    <hr>
-    <p>${t.closing}</p>
-    <p class="small muted">${t.readingDone}</p>
-  `;
-  output.classList.remove("hidden");
-  output.scrollIntoView({behavior:"smooth",block:"start"});
-}
-
-function escapeHTML(value){
-  return value.replace(/[&<>"']/g,char=>({
-    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
-  })[char]);
-}
-
-function newDaily(){
-  const t=translations[lang];
-  const messages=t.dailyMessages;
-  const message=messages[Math.floor(Math.random()*messages.length)];
-  document.getElementById("dailyResult").innerHTML=
-    `<h2 class="gold">${lang==="de"?"Eine Nachricht von Elias":"رسالة من إلياس"}</h2><p>${message}</p><hr><p class="small muted">${lang==="de"?"Ein Gedanke für deinen heutigen Weg.":"فكرة صغيرة لطريقك اليوم."}</p>`;
-  setTheme("hope");
-}
-
-function showInspiration(){
-  const topic=document.getElementById("inspirationTopic").value;
-  const t=translations[lang];
-  const result=document.getElementById("inspirationResult");
-  result.innerHTML=`<h2 class="gold">${lang==="de"?"Ein Impuls von Elias":"فكرة من إلياس"}</h2><p>${t.inspiration[topic]}</p>`;
-  result.classList.remove("hidden");
-  setTheme(topic);
-}
-
-function thoughtPause(){
-  const result=document.getElementById("thoughtResult");
-  result.textContent=translations[lang].thought;
-  result.classList.remove("hidden");
-  setTheme("calm");
-}
-
-function saveGoodThings(){
-  const text=document.getElementById("goodThings").value.trim();
-  const result=document.getElementById("goodResult");
-  if(!text){
-    result.textContent=lang==="de"?"Schreibe zuerst einen Gedanken auf.":"اكتب فكرة بالأول.";
-  }else{
-    result.textContent=translations[lang].goodPrompt;
+ if(ageMode!=="adult")return;
+ $("readingResult").classList.add("hidden");
+ $("readingWait").classList.remove("hidden");
+ let n=20;$("readingCountdown").textContent=n;
+ const statuses=tr("readingStatuses");let si=0;
+ $("readingStatus").textContent=statuses[0];
+ const statusTimer=setInterval(()=>{$("readingStatus").textContent=statuses[++si%statuses.length]},2500);
+ const timer=setInterval(()=>{
+  n--;$("readingCountdown").textContent=n;
+  if(n<=0){
+   clearInterval(timer);clearInterval(statusTimer);
+   $("readingWait").classList.add("hidden");makeReading();
   }
-  result.classList.remove("hidden");
-  setTheme("hope");
+ },1000);
 }
+function makeReading(){
+ const d=readingParts[lang],line=$("lineChoice").value,topic=$("lifeTopic").value;
+ const hand=$("handChoice").value;
+ const handText=lang==="de"?
+ (hand==="right"?"Du hast die rechte Hand gewählt.":hand==="left"?"Du hast die linke Hand gewählt.":"Du hast beide Hände gewählt."):
+ (hand==="right"?"إنت اخترت الإيد اليمين.":hand==="left"?"إنت اخترت الإيد الشمال.":"إنت اخترت الإيدين سوا.");
+ const q=$("palmQuestion").value.trim();
+ const text=pick(d.open)+"\n\n"+d.line[line]+"\n\n"+d.topic[topic]+"\n\n"+pick(d.close);
+ const heading=lang==="de"?"Dein symbolischer Impuls":"التأمّل الرمزي إلك";
+ $("readingResult").innerHTML="<h3>"+heading+"</h3><p>"+handText+"</p><p>"+text.replace(/\n\n/g,"</p><p>")+"</p>"+
+ (q?"<hr><p><strong>"+(lang==="de"?"Deine Frage":"سؤالك")+"</strong><br>"+escapeHTML(q)+"</p>":"")+
+ "<p class='small'>"+(lang==="de"?"Diese Deutung ist ein symbolischer Reflexionsimpuls und keine wissenschaftliche Analyse oder sichere Vorhersage.":"هالتأمّل رمزي، مش تحليل علمي ولا تنبّؤ أكيد بالمستقبل.")+"</p>";
+ $("readingResult").classList.remove("hidden");
+}
+function escapeHTML(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 
-function toggleBreathing(){
-  const circle=document.getElementById("breathCircle");
-  const button=document.getElementById("breathButton");
-  const word=document.getElementById("breathWord");
-  const t=translations[lang];
-  breathing=!breathing;
-  if(breathing){
-    circle.classList.add("active");
-    button.textContent=t.breathStop;
-    word.textContent=t.breathIn;
-    let inhale=true;
-    breathTimer=setInterval(()=>{
-      inhale=!inhale;
-      word.textContent=inhale?t.breathIn:t.breathOut;
-    },4000);
-  }else{
-    circle.classList.remove("active");
-    button.textContent=t.breathStart;
-    word.textContent=t.breathWord;
-    clearInterval(breathTimer);
+/* Tagesnachrichten: 150 kombinierte Jugendbotschaften je Sprache */
+const youthDaily={
+de:{
+start:["Du musst nicht perfekt sein, um wertvoll zu sein.","Deine Entwicklung braucht keinen Vergleich.","Ein kleiner Schritt ist auch ein Fortschritt.","Du darfst Fragen stellen und Neues lernen.","Deine Stimme und deine Gedanken zählen.","Heute ist eine neue Gelegenheit, etwas auszuprobieren.","Du bist mehr als eine Note oder eine Meinung anderer.","Mut bedeutet manchmal, trotzdem weiterzumachen."],
+middle:["Gib dir Zeit, deine Stärken zu entdecken.","Bitte um Hilfe, wenn etwas zu schwer wird.","Umgib dich mit Menschen, die dich respektieren.","Fehler sind Erfahrungen, keine Definition deiner Person.","Feiere auch kleine Erfolge.","Du darfst Nein sagen, wenn sich etwas nicht richtig anfühlt.","Konzentriere dich auf deinen nächsten machbaren Schritt.","Vergleiche deinen Weg nicht ständig mit anderen."],
+end:["Dein heutiger Gedanke: Ich darf wachsen, ohne mich zu hetzen.","Nimm dir vor, heute freundlich mit dir selbst zu sprechen.","Du musst nicht alles wissen. Bleib neugierig.","Hoffnung beginnt oft mit einer kleinen Handlung.","Deine Zukunft entsteht Schritt für Schritt.","Du verdienst Respekt – auch von dir selbst.","Atme durch. Du kannst es in deinem Tempo versuchen.","Denk daran: Du musst schwierige Dinge nicht allein tragen."]
+},
+ar:{
+start:["مش لازم تكون كامل كرمال تكون إلك قيمة.","تطوّرك مش بحاجة تقارنه بحدا.","الخطوة الصغيرة كمان تقدّم.","مسموح تسأل وتتعلّم أشياء جديدة.","صوتك وأفكارك إلهم قيمة.","اليوم فرصة جديدة تجرّب شي مختلف.","إنت أكبر من علامة أو رأي أي شخص.","الشجاعة مرات إنك تكمّل رغم الصعوبة."],
+middle:["اعطي حالك وقت تكتشف نقاط قوتك.","اطلب مساعدة إذا حسّيت إنو الموضوع تقيل عليك.","قرّب من الناس اللي بيحترموك.","الغلط تجربة، مش تعريف لشخصيتك.","فرح بالإنجازات الصغيرة كمان.","مسموح تقول لأ إذا الشي مش مريحك.","ركّز على الخطوة الجاية اللي بتقدر تعملها.","ما تقارن طريقك كل الوقت بالآخرين."],
+end:["فكرتك لليوم: فيني أتطوّر من دون ما استعجل حالي.","جرّب تحكي مع حالك بلطف اليوم.","مش ضروري تعرف كل الأجوبة. ضلّ فضولي.","الأمل مرات بيبلّش بخطوة صغيرة.","مستقبلك بيتكوّن خطوة خطوة.","إنت بتستاهل الاحترام، حتى من حالك.","خد نفس. فيك تجرّب على مهلك.","تذكّر إنك مش مضطر تواجه الصعب لحالك."]
+}
+};
+let dailyIndex=0;
+function makeDailyLibrary(){
+ const d=youthDaily[lang],arr=[];
+ for(let i=0;i<150;i++){
+  arr.push(d.start[i%d.start.length]+" "+d.middle[(i*3+Math.floor(i/8))%d.middle.length]+" "+d.end[(i*5+Math.floor(i/11))%d.end.length]);
+ }
+ return arr;
+}
+function openDaily(){
+ $("dailyResult").classList.add("hidden");$("dailyWait").classList.remove("hidden");
+ let n=4;const statuses=tr("dailyStatuses");let i=0;
+ $("dailyStatus").textContent=statuses[0];
+ const st=setInterval(()=>{$("dailyStatus").textContent=statuses[++i%statuses.length]},900);
+ const tm=setInterval(()=>{
+  n--;
+  if(n<=0){
+   clearInterval(tm);clearInterval(st);$("dailyWait").classList.add("hidden");
+   const library=makeDailyLibrary();
+   dailyIndex=(dailyIndex+1)%library.length;
+   const title=lang==="de"?"Deine Nachricht für heute":"رسالتك لليوم";
+   const tip=lang==="de"?"Dein kleiner Tipp":"نصيحة صغيرة إلك";
+   $("dailyResult").innerHTML="<h3>"+title+"</h3><p>"+library[dailyIndex]+"</p><hr><h3>"+tip+"</h3><p>"+(lang==="de"?"Wähle heute eine Sache, die dir wichtig ist, und widme ihr zehn ruhige Minuten.":"اختار اليوم شغلة مهمة إلك، وخصّصلها عشر دقايق بهدوء.")+"</p>";
+   $("dailyResult").classList.remove("hidden");
   }
-  setTheme("calm");
+ },1000);
 }
-
-function clearSession(){
-  clearInterval(readingTimer);
-  clearInterval(breathTimer);
-  visitor="";
-  breathing=false;
-  document.getElementById("visitorName").value="";
-  document.getElementById("birthYear").value="";
-  document.getElementById("palmQuestion").value="";
-  document.getElementById("handPhoto").value="";
-  document.getElementById("photoPreview").src="";
-  document.getElementById("photoPreview").classList.add("hidden");
-  document.getElementById("readingResult").classList.add("hidden");
-  document.getElementById("readingWait").classList.add("hidden");
-  document.getElementById("dailyResult").innerHTML=`<p>${translations[lang].dailyPlaceholder}</p>`;
-  document.getElementById("inspirationResult").classList.add("hidden");
-  document.getElementById("thoughtResult").classList.add("hidden");
-  document.getElementById("goodThings").value="";
-  document.getElementById("goodResult").classList.add("hidden");
-  document.getElementById("breathCircle").classList.remove("active");
-  document.getElementById("site").classList.add("hidden");
-  document.getElementById("ageScreen").classList.remove("hidden");
-  document.body.className="";
-  window.scrollTo(0,0);
+function buildInspiration(){
+ const box=$("inspirationChoices");box.innerHTML="";
+ const choices=lang==="de"?[
+ ["Selbstvertrauen","Du musst nicht alles können. Fang mit dem an, was du heute lernen kannst."],
+ ["Hoffnung","Auch wenn du den ganzen Weg noch nicht siehst, kannst du den nächsten Schritt finden."],
+ ["Freundschaft","Menschen, bei denen du du selbst sein kannst, sind wertvoll."],
+ ["Schule und Ziele","Ein Lernschritt nach dem anderen. Pausen gehören zum Lernen dazu."],
+ ["Mut","Mut ist nicht, keine Angst zu haben. Mut ist, dir Unterstützung zu holen und weiterzugehen."],
+ ["Neuanfang","Du darfst deine Meinung ändern und einen neuen Versuch starten."],
+ ["Familie","Du darfst deine Gefühle ausdrücken und respektvolle Grenzen haben."],
+ ["Kreativität","Gib deinen Ideen Raum. Nicht alles muss sofort perfekt sein."]
+ ]:[
+ ["الثقة بالنفس","مش لازم تعرف تعمل كل شي. بلّش بالشي اللي فيك تتعلّمه اليوم."],
+ ["الأمل","حتى لو الطريق كله مش واضح، فيك تلاقي الخطوة الجاية."],
+ ["الصداقة","الناس اللي بتقدر تكون على طبيعتك حدّن ناس مهمّين."],
+ ["المدرسة والأهداف","خطوة تعلّم ورا خطوة. والاستراحة جزء من التعلّم."],
+ ["الشجاعة","الشجاعة مش إنك ما تخاف. الشجاعة إنك تطلب دعم وتكمّل."],
+ ["بداية جديدة","مسموح تغيّر رأيك وتعطي حالك فرصة جديدة."],
+ ["العيلة","مسموح تعبّر عن مشاعرك وتحط حدود باحترام."],
+ ["الإبداع","اعطي أفكارك مجال. مش ضروري كل شي يكون كامل من أول مرة."]
+ ];
+ choices.forEach(([title,body])=>{
+  const card=document.createElement("article");card.className="card";
+  const h=document.createElement("h3");h.textContent=title;
+  const p=document.createElement("p");p.textContent=body;
+  const b=document.createElement("button");b.className="btn";b.textContent=lang==="de"?"Diesen Impuls öffnen":"افتح هالفكرة";
+  b.onclick=()=>{$("inspirationResult").innerHTML="<h3>"+escapeHTML(title)+"</h3><p>"+escapeHTML(body)+"</p>";$("inspirationResult").classList.remove("hidden")};
+  card.append(h,p,b);box.append(card);
+ });
+}
+function openGame(type){
+ const result=$("gameResult");result.classList.remove("hidden");
+ let html="";
+ if(type==="breathing"){
+  html="<h3>"+tr("gameBreath")+"</h3><div class='breath'></div><p>"+(lang==="de"?"Atme sanft ein, wenn der Kreis größer wird, und ruhig aus, wenn er kleiner wird. Wenn dir schwindelig wird, atme normal weiter.":"خد نفس بلطف لما الدائرة تكبر، وطلّع النفس بهدوء لما تصغر. إذا حسّيت بدوخة، تنفّس بشكل طبيعي.")+"</p>";
+ }else if(type==="pause"){
+  html="<h3>"+(lang==="de"?"Eine Nachricht für dich":"رسالة إلك")+"</h3><p>"+tr("gameNeed")+"</p><p>"+tr("gamePauseText")+"</p>";
+ }else if(type==="good"){
+  const things=T[lang].goodThings.sort(()=>Math.random()-.5).slice(0,3);
+  html="<h3>"+(lang==="de"?"Drei gute Dinge":"تلات شغلات حلوة")+"</h3><ol>"+things.map(x=>"<li>"+escapeHTML(x)+"</li>").join("")+"</ol><p>"+(lang==="de"?"Welche kleine Sache davon kannst du heute erleben?":"أي شغلة صغيرة من هول فيك تعيشها اليوم؟")+"</p>";
+ }else{
+  html="<h3>"+(lang==="de"?"Dein Wort für heute":"كلمتك لليوم")+"</h3><p class='gold' style='font-size:30px;text-align:center'>"+pick(T[lang].words)+"</p><p>"+(lang==="de"?"Nimm dieses Wort als freundliche Erinnerung mit in deinen Tag.":"خلي هالكلمة تذكير لطيف يرافقك اليوم.")+"</p>";
+ }
+ result.innerHTML=html;result.scrollIntoView({behavior:"smooth",block:"center"});
+}
+function clearData(){
+ $("nickname").value="";$("palmQuestion").value="";$("handPhoto").value="";
+ $("photoPreview").src="";$("photoPreview").classList.add("hidden");
+ $("readingResult").classList.add("hidden");$("dailyResult").classList.add("hidden");
+ $("gameResult").classList.add("hidden");$("inspirationResult").classList.add("hidden");
+ visitorName="";
+ alert(lang==="de"?"Die Angaben auf dieser Seite wurden zurückgesetzt.":"تم مسح المعلومات من هالصفحة.");
 }
 </script>
 </body>
