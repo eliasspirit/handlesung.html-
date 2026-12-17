@@ -3,965 +3,664 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#09080e">
-<title>ELIAS SPIRIT – Persönliche Handlesungen</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090807">
+<title>ELIAS SPIRIT – Deine persönliche spirituelle Lesung</title>
 <style>
 :root{
- --gold:#d8b46b;--gold2:#f5dfa8;--cream:#f5efe5;
- --muted:#bcb2a4;--panel:rgba(15,13,21,.94);
- --border:rgba(216,180,107,.3);
+ --gold:#d8b56b;--gold2:#f3dda5;--bg:#090807;
+ --panel:rgba(22,19,15,.94);--muted:#b9ad98;
+ --line:rgba(216,181,107,.25);--white:#f8f2e7;
 }
 *{box-sizing:border-box}
 body{
- margin:0;background:#09080e;color:var(--cream);
+ margin:0;background:var(--bg);color:var(--white);
  font-family:Georgia,"Times New Roman",serif;
- min-height:100vh;
+ min-height:100vh;overflow-x:hidden;
+}
+body:before{
+ content:"";position:fixed;inset:0;z-index:-2;
+ background:
+ radial-gradient(ellipse at 15% 15%,rgba(113,72,29,.23),transparent 42%),
+ radial-gradient(ellipse at 85% 75%,rgba(91,61,34,.18),transparent 45%),
+ linear-gradient(140deg,#080706,#17110b,#080706);
+}
+body:after{
+ content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+ opacity:.18;
+ background-image:radial-gradient(#d8b56b 1px,transparent 1px);
+ background-size:49px 49px;
 }
 button,input,textarea,select{font:inherit}
 button{cursor:pointer}
-.bg{
- position:fixed;inset:0;z-index:-1;
- background:
- radial-gradient(ellipse at 18% 15%,#62426e66,transparent 45%),
- radial-gradient(ellipse at 85% 75%,#9a713c33,transparent 45%),
- linear-gradient(140deg,#09080e,#1b1420,#09080e);
- transition:background 1s;
-}
 header{
  position:sticky;top:0;z-index:20;
- display:flex;justify-content:space-between;align-items:center;
- padding:15px 5%;background:#09080eee;
- border-bottom:1px solid var(--border);
- backdrop-filter:blur(16px);
+ display:flex;align-items:center;justify-content:space-between;
+ padding:13px 5%;background:rgba(8,7,6,.94);
+ border-bottom:1px solid var(--line);backdrop-filter:blur(15px);
 }
-.logo{font-size:21px;letter-spacing:5px;color:var(--gold2);font-weight:bold}
-.header-actions{display:flex;gap:8px;align-items:center}
-.lang{
- border:1px solid var(--border);border-radius:25px;
- padding:9px 16px;color:var(--gold2);background:transparent;
+.logo{color:var(--gold2);font-size:23px;letter-spacing:5px}
+.logo small{display:block;font-size:9px;letter-spacing:4px;text-align:center;margin-top:5px}
+.headright{display:flex;align-items:center;gap:12px}
+.lang button,.menuBtn{
+ background:transparent;color:var(--gold);border:1px solid var(--line);
+ padding:9px 13px;border-radius:7px;
 }
-.lang.active{background:linear-gradient(135deg,#a77b3c,#f4d796);color:#17120a}
-main{max-width:1150px;margin:auto;padding:28px 18px 65px}
-.hero{text-align:center;padding:35px 10px 28px}
-.eyebrow{font-size:12px;letter-spacing:4px;color:var(--gold);text-transform:uppercase}
-h1{font-size:clamp(35px,6vw,65px);font-weight:normal;color:var(--gold2);margin:18px 0}
-.hero p{max-width:760px;margin:auto;line-height:1.9;color:var(--muted)}
-h2{font-size:27px;font-weight:normal;color:var(--gold2);margin:0 0 12px}
-h3{font-weight:normal;color:var(--gold2)}
+.menuBtn{font-size:20px}
+nav{
+ display:none;position:absolute;right:5%;top:70px;width:min(320px,90vw);
+ background:#15110c;border:1px solid var(--line);border-radius:12px;
+ padding:12px;box-shadow:0 20px 60px #000;
+ max-height:80vh;overflow:auto;
+}
+nav.open{display:block}
+nav button{
+ display:block;width:100%;text-align:left;background:transparent;
+ border:0;border-bottom:1px solid #342a1c;color:var(--white);
+ padding:13px 10px;
+}
+nav button:hover{color:var(--gold2);background:#241b10}
+main{width:min(1080px,92%);margin:auto;padding:35px 0 80px}
+.view{display:none;animation:fade .5s ease}
+.view.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.hero{text-align:center;padding:65px 15px 50px}
+.eyebrow{color:var(--gold);letter-spacing:5px;font-size:11px}
+h1{font-size:clamp(34px,6vw,65px);font-weight:normal;color:var(--gold2);margin:18px 0}
+h2{font-size:clamp(25px,4vw,37px);font-weight:normal;color:var(--gold2)}
+h3{color:var(--gold2);font-weight:normal}
+p{line-height:1.85;color:#e0d5c2}
+.subtitle{max-width:680px;margin:20px auto;color:var(--muted);font-size:17px}
+.goldline{width:90px;height:1px;background:var(--gold);margin:25px auto}
+.btn{
+ background:linear-gradient(120deg,#a77b37,#f0d99d,#a77b37);
+ color:#171006;border:0;border-radius:5px;padding:14px 23px;
+ font-weight:bold;letter-spacing:1px;margin:7px;
+}
+.btn.secondary{background:transparent;color:var(--gold2);border:1px solid var(--gold)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.card{
+ background:linear-gradient(145deg,rgba(36,29,20,.96),rgba(14,12,10,.96));
+ border:1px solid var(--line);border-radius:12px;padding:22px;
+ transition:.25s;min-height:145px;
+}
+.card:hover{transform:translateY(-4px);border-color:var(--gold)}
+.card .symbol{font-size:27px;color:var(--gold);margin-bottom:10px}
+.card h3{margin:5px 0 10px}
+.card p{font-size:14px;color:var(--muted)}
 .panel{
- background:var(--panel);border:1px solid var(--border);
- border-radius:20px;padding:24px;
- box-shadow:0 20px 70px #0007;margin:20px 0;
+ background:var(--panel);border:1px solid var(--line);
+ border-radius:14px;padding:clamp(18px,4vw,35px);margin:20px 0;
 }
-.panel p{line-height:1.9;color:var(--muted)}
-.section{margin:32px 0}
-.section-intro{color:var(--muted);line-height:1.8}
-.grid{
- display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
- gap:14px;margin:20px 0;
-}
-.option{
- display:block;width:100%;text-align:start;
- min-height:145px;padding:19px;
- color:var(--cream);background:rgba(22,18,29,.92);
- border:1px solid var(--border);border-radius:16px;
- transition:.25s;
-}
-.option:hover,.option.active{
- transform:translateY(-3px);border-color:var(--gold);
- background:rgba(80,58,77,.55);
-}
-.option .symbol{font-size:28px;display:block;margin-bottom:12px}
-.option strong{color:var(--gold2);font-size:17px}
-.option small{display:block;color:var(--muted);line-height:1.6;margin-top:8px}
-.field{margin:18px 0}
-label{display:block;color:var(--gold2);margin-bottom:9px}
+label{display:block;color:var(--gold2);margin:17px 0 8px}
 input,textarea,select{
- width:100%;padding:14px;color:var(--cream);
- background:#0b0a10;border:1px solid var(--border);
- border-radius:10px;outline:none;
+ width:100%;padding:13px;background:#0b0907;color:var(--white);
+ border:1px solid #57452b;border-radius:6px;outline:none;
 }
-textarea{min-height:110px;resize:vertical;line-height:1.7}
+textarea{min-height:110px;resize:vertical}
 input:focus,textarea:focus,select:focus{border-color:var(--gold)}
-.primary{
- padding:14px 25px;border:0;border-radius:30px;
- background:linear-gradient(135deg,#a77b3c,#f4d796);
- color:#17120a;font-weight:bold;
-}
-.secondary{
- padding:12px 21px;border:1px solid var(--border);
- border-radius:30px;background:transparent;color:var(--gold2);
-}
-.primary:hover,.secondary:hover{filter:brightness(1.12)}
-.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
-.center{text-align:center;margin:28px 0}
+select option{background:#17120c}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.note{font-size:12px;color:var(--muted)}
+.result{white-space:pre-line;line-height:2;font-size:16px}
+#photoPreview{max-width:100%;max-height:300px;display:none;margin:15px auto;border-radius:10px;border:1px solid var(--gold)}
+.progress{height:5px;background:#302719;border-radius:8px;overflow:hidden;margin:22px 0}
+.progress div{height:100%;width:0;background:var(--gold);transition:width 1s linear}
+#countdown{text-align:center;font-size:52px;color:var(--gold2)}
+#readingStatus{text-align:center;color:var(--muted);min-height:30px}
+.chatlog{display:flex;flex-direction:column;gap:13px;margin:20px 0}
+.bubble{padding:15px 18px;border-radius:12px;max-width:88%;line-height:1.8;white-space:pre-line}
+.elias{align-self:flex-start;background:#241c11;border:1px solid var(--line)}
+.visitor{align-self:flex-end;background:#49371d;color:#fff0d0}
+.bubble strong{color:var(--gold2);display:block;margin-bottom:5px}
+.typing{color:var(--gold);font-style:italic}
+footer{text-align:center;padding:30px 15px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
 .hidden{display:none!important}
-.upload{
- border:1px dashed #d8b46b88;border-radius:15px;
- padding:22px;text-align:center;background:#ffffff05;
-}
-.upload input{margin-top:12px}
-.preview{
- display:block;max-width:100%;max-height:300px;
- margin:18px auto 0;border-radius:12px;
- border:1px solid var(--border);
-}
-.note{font-size:13px;color:var(--muted);line-height:1.7}
-.reading-wrap{max-width:900px;margin:20px auto}
-.wait{text-align:center;padding:42px 22px}
-.orb{
- width:105px;height:105px;border:1px solid var(--gold);
- border-radius:50%;display:grid;place-items:center;
- margin:0 auto 25px;font-size:40px;color:var(--gold2);
- box-shadow:0 0 40px #d8b46b55,inset 0 0 25px #d8b46b22;
- animation:pulse 2s infinite;
-}
-@keyframes pulse{50%{transform:scale(1.08);box-shadow:0 0 55px #d8b46b99}}
-.wait-message{min-height:58px;color:var(--gold2);font-size:20px;line-height:1.7}
-.progress{max-width:440px;height:5px;margin:24px auto;background:#ffffff19;border-radius:20px;overflow:hidden}
-.bar{height:100%;width:0;background:var(--gold);transition:width 1s}
-.reading-result{padding:26px}
-.reading-result h2{margin-bottom:20px}
-.reading-block{
- border-bottom:1px solid #ffffff15;padding:18px 0;
- line-height:1.95;color:#e8dfd1;
-}
-.reading-block:last-child{border:0}
-.reading-block h3{margin:0 0 9px;font-size:20px}
-.card-symbol{
- display:inline-grid;place-items:center;width:75px;height:100px;
- margin:7px;border:1px solid var(--gold);border-radius:9px;
- color:var(--gold2);background:linear-gradient(145deg,#292034,#111019);
- font-size:29px;box-shadow:0 7px 20px #0006;
-}
-.chat{padding:0;overflow:hidden}
-.chat-head{
- padding:18px 22px;display:flex;justify-content:space-between;
- border-bottom:1px solid var(--border);background:#ffffff06;
-}
-.chat-name{color:var(--gold2);font-size:20px}
-.online{font-size:12px;color:#a8d7a8}
-.chat-log{
- padding:22px;min-height:260px;max-height:55vh;
- overflow-y:auto;display:flex;flex-direction:column;gap:15px;
-}
-.message{
- max-width:88%;padding:15px 17px;border-radius:15px;
- line-height:1.9;white-space:pre-wrap;
- animation:appear .3s;
-}
-@keyframes appear{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
-.message.elias{align-self:flex-start;background:#28202e;border:1px solid #d8b46b44;border-bottom-left-radius:4px}
-.message.visitor{align-self:flex-end;background:#4b3b29;border:1px solid #d8b46b55;border-bottom-right-radius:4px}
-.sender{display:block;font-size:11px;letter-spacing:1px;color:var(--gold2);margin-bottom:6px}
-.typing{padding:0 22px 14px;color:var(--gold2);font-style:italic}
-.chat-input{padding:17px;border-top:1px solid var(--border)}
-.chat-input textarea{min-height:90px}
-.chat-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
-.chat-actions button{flex:1}
-.status{color:var(--muted);font-size:13px;line-height:1.8}
-footer{
- text-align:center;padding:27px 15px;border-top:1px solid #ffffff15;
- color:#a59a89;font-size:13px;line-height:2;
-}
-[dir=rtl] body{font-family:Tahoma,Arial,sans-serif}
-[dir=rtl] .logo{letter-spacing:1px}
-[dir=rtl] .option{text-align:right}
-[dir=rtl] .message.elias{border-radius:15px 4px 15px 15px}
-[dir=rtl] .message.visitor{border-radius:4px 15px 15px 15px}
-[dir=rtl] .chat-head{direction:rtl}
-[dir=rtl] .sender{letter-spacing:0}
+.ar{direction:rtl;text-align:right;font-family:Tahoma,Arial,sans-serif}
+.ar nav button{text-align:right}
+.ar .bubble{direction:rtl}
 @media(max-width:600px){
- header{padding:13px 4%}.logo{font-size:16px;letter-spacing:3px}
- main{padding:20px 12px 50px}.panel{padding:17px}
- .message{max-width:96%}.chat-log{padding:13px}
+ header{padding:12px 4%}.logo{font-size:18px;letter-spacing:3px}
+ .hero{padding:45px 5px 30px}.row2{grid-template-columns:1fr}
+ main{width:94%}.bubble{max-width:96%}
 }
 </style>
 </head>
 <body>
-<div class="bg" id="background"></div>
 
 <header>
- <div class="logo">ELIAS SPIRIT</div>
- <div class="header-actions">
-  <button class="lang active" id="deButton" onclick="setLanguage('de')">DE</button>
-  <button class="lang" id="arButton" onclick="setLanguage('ar')">AR</button>
+ <div class="logo">ELIAS SPIRIT<small id="brandSub">DIE SPRACHE DER INTUITION</small></div>
+ <div class="headright">
+  <div class="lang">
+   <button onclick="setLang('de')">DE</button>
+   <button onclick="setLang('ar')">AR</button>
+  </div>
+  <button class="menuBtn" onclick="toggleMenu()" aria-label="Menü">☰</button>
  </div>
+ <nav id="menu">
+  <button onclick="showView('home')" data-de="Startseite" data-ar="الصفحة الرئيسية">Startseite</button>
+  <button onclick="showView('readings')" data-de="Alle Lesungen" data-ar="كل القراءات">Alle Lesungen</button>
+  <button onclick="showView('topics')" data-de="Lebensbereiche" data-ar="مواضيع الحياة">Lebensbereiche</button>
+  <button onclick="showView('about')" data-de="Über Elias" data-ar="عن إلياس">Über Elias</button>
+  <button onclick="showView('privacy')" data-de="Datenschutz" data-ar="الخصوصية">Datenschutz</button>
+ </nav>
 </header>
 
-<main>
-<section id="home">
+<main id="app">
+
+<section id="home" class="view active">
  <div class="hero">
-  <div class="eyebrow" data-i="eyebrow">DEIN PERSÖNLICHER MOMENT</div>
-  <h1 data-i="title">ELIAS SPIRIT</h1>
-  <p data-i="subtitle">Entdecke verschiedene Handlesungen, symbolische Deutungen und neue Perspektiven. Wähle deine Lesung und lass uns gemeinsam beginnen.</p>
+  <div class="eyebrow" data-de="EIN MOMENT NUR FÜR DICH" data-ar="لحظة خاصة إلك">EIN MOMENT NUR FÜR DICH</div>
+  <h1>ELIAS SPIRIT</h1>
+  <div class="goldline"></div>
+  <p class="subtitle" data-de="Deine Fragen. Deine Geschichte. Neue Perspektiven. Entdecke eine persönliche Reise durch Karten, Symbole und die Themen, die dich bewegen."
+  data-ar="أسئلتك، قصتك، ونظرة جديدة على حياتك. اكتشف رحلة خاصة من خلال الرموز والبطاقات والمواضيع اللي بتشغل بالك.">
+  Deine Fragen. Deine Geschichte. Neue Perspektiven. Entdecke eine persönliche Reise durch Karten, Symbole und die Themen, die dich bewegen.</p>
+  <button class="btn" onclick="showView('readings')" data-de="MEINE LESUNG BEGINNEN" data-ar="بلّش قراءتك">MEINE LESUNG BEGINNEN</button>
+  <button class="btn secondary" onclick="showView('topics')" data-de="THEMEN ENTDECKEN" data-ar="اكتشف المواضيع">THEMEN ENTDECKEN</button>
  </div>
+ <div class="grid">
+  <div class="card"><div class="symbol">✧</div><h3 data-de="Deine Geschichte" data-ar="قصتك">Deine Geschichte</h3><p data-de="Bringe deine Gedanken und Fragen in den Mittelpunkt." data-ar="خلّي أفكارك وأسئلتك تكون محور القراءة.">Bringe deine Gedanken und Fragen in den Mittelpunkt.</p></div>
+  <div class="card"><div class="symbol">♢</div><h3 data-de="Verschiedene Wege" data-ar="طرق مختلفة">Verschiedene Wege</h3><p data-de="Karten, Handlinien, Liebe, Lebensweg und mehr." data-ar="بطاقات، خطوط الكف، الحب، طريق الحياة وأكثر.">Karten, Handlinien, Liebe, Lebensweg und mehr.</p></div>
+  <div class="card"><div class="symbol">☾</div><h3 data-de="Im Gespräch" data-ar="بالحوار">Im Gespräch</h3><p data-de="Vertiefe deine Lesung Schritt für Schritt mit Elias." data-ar="كمّل قراءتك خطوة خطوة بالحوار مع إلياس.">Vertiefe deine Lesung Schritt für Schritt mit Elias.</p></div>
+ </div>
+</section>
 
+<section id="readings" class="view">
+ <div class="eyebrow" data-de="WÄHLE DEINEN WEG" data-ar="اختار طريقك">WÄHLE DEINEN WEG</div>
+ <h2 data-de="Welche Lesung ruft dich?" data-ar="أي قراءة بتحسّها قريبة منك؟">Welche Lesung ruft dich?</h2>
+ <p data-de="Jede Lesung beginnt mit deinem Anliegen. Wähle die Form, die am besten zu deiner Frage passt."
+ data-ar="كل قراءة بتبلّش من سؤالك. اختار النوع اللي بتحسّه الأنسب إلك.">Jede Lesung beginnt mit deinem Anliegen. Wähle die Form, die am besten zu deiner Frage passt.</p>
+ <div class="grid" id="readingCards"></div>
+</section>
+
+<section id="topics" class="view">
+ <div class="eyebrow" data-de="DEIN LEBEN IN SEINEN FACETTEN" data-ar="حياتك بكل جوانبها">DEIN LEBEN IN SEINEN FACETTEN</div>
+ <h2 data-de="Welches Thema beschäftigt dich?" data-ar="أي موضوع شاغل بالك؟">Welches Thema beschäftigt dich?</h2>
+ <p data-de="Du kannst ein Thema auswählen oder deine eigene Frage formulieren."
+ data-ar="فِيك تختار موضوع أو تكتب سؤالك بطريقتك.">Du kannst ein Thema auswählen oder deine eigene Frage formulieren.</p>
+ <div class="grid" id="topicCards"></div>
+</section>
+
+<section id="formView" class="view">
+ <div class="eyebrow" data-de="DEIN PERSÖNLICHER MOMENT" data-ar="لحظتك الخاصة">DEIN PERSÖNLICHER MOMENT</div>
+ <h2 id="formTitle">Deine persönliche Lesung</h2>
  <div class="panel">
-  <h2 data-i="welcomeTitle">Willkommen bei Elias</h2>
-  <p data-i="welcomeText">Jeder Mensch hat Fragen, Wünsche und Gedanken, die ihn begleiten. Wähle die Art der Lesung, die dich interessiert. Anschließend kannst du dein Thema auswählen und deine persönliche Lesung beginnen.</p>
-  <div class="field">
-   <label data-i="nameLabel" for="visitorName">Wie darf Elias dich nennen? (freiwillig)</label>
-   <input id="visitorName" maxlength="35" data-ph="namePlaceholder" placeholder="Dein Name oder Spitzname">
+  <div class="row2">
+   <div><label data-de="Wie dürfen wir dich nennen?" data-ar="شو منناديك؟">Wie dürfen wir dich nennen?</label><input id="visitorName" maxlength="50" placeholder="Name"></div>
+   <div><label data-de="Geburtsdatum (freiwillig)" data-ar="تاريخ الميلاد (اختياري)">Geburtsdatum (freiwillig)</label><input id="birthDate" type="date"></div>
   </div>
-  <div class="field">
-   <label data-i="questionLabel" for="mainQuestion">Was möchtest du Elias mitteilen? (freiwillig)</label>
-   <textarea id="mainQuestion" maxlength="1200" data-ph="questionPlaceholder" placeholder="Schreibe deine Frage oder Gedanken ..."></textarea>
+  <label data-de="Dein Lebensbereich" data-ar="موضوع حياتك">Dein Lebensbereich</label>
+  <select id="topicSelect"></select>
+  <label data-de="Was möchtest du wissen?" data-ar="شو حابب تعرف؟">Was möchtest du wissen؟</label>
+  <textarea id="question" maxlength="1200" placeholder="Schreibe deine Frage hier ..."></textarea>
+  <label data-de="Worauf sollen wir besonders achten?" data-ar="على شو بدك نركّز أكتر؟">Worauf sollen wir besonders achten?</label>
+  <select id="focusSelect"></select>
+  <div id="handUpload" class="hidden">
+   <label data-de="Foto deiner Hand hochladen" data-ar="حمّل صورة إيدك">Foto deiner Hand hochladen</label>
+   <input type="file" id="handPhoto" accept="image/*">
+   <img id="photoPreview" alt="Vorschau des Handfotos">
+   <p class="note" data-de="Das Bild bleibt auf deinem Gerät. Diese kostenlose Version kann Handlinien nicht automatisch erkennen."
+   data-ar="الصورة بتضل على جهازك. هالنسخة المجانية ما بتحلّل خطوط الكف تلقائياً.">Das Bild bleibt auf deinem Gerät. Diese kostenlose Version kann Handlinien nicht automatisch erkennen.</p>
   </div>
- </div>
-
- <section class="section">
-  <h2 data-i="readingTypesTitle">1. Wähle deine Handlesung</h2>
-  <p class="section-intro" data-i="readingTypesText">Welche Art der spirituellen Deutung möchtest du erleben?</p>
-  <div class="grid" id="typeGrid"></div>
- </section>
-
- <section class="section">
-  <h2 data-i="lifeTitle">2. Wähle deinen Lebensbereich</h2>
-  <p class="section-intro" data-i="lifeText">Worauf soll sich deine Lesung konzentrieren?</p>
-  <div class="grid" id="lifeGrid"></div>
- </section>
-
- <section class="section">
-  <h2 data-i="detailsTitle">3. Deine persönlichen Angaben</h2>
-  <div class="panel">
-   <div id="handUpload" class="hidden">
-    <h3 data-i="handTitle">Dein Handfoto</h3>
-    <p data-i="handText">Du kannst ein Foto deiner Hand auswählen. Fotografiere deine Hand möglichst deutlich bei gutem Licht.</p>
-    <div class="upload">
-     <span data-i="uploadText">Wähle ein Handfoto aus deinem Gerät</span>
-     <input type="file" id="handPhoto" accept="image/*">
-     <img id="handPreview" class="preview hidden" alt="Vorschau des ausgewählten Handfotos">
-    </div>
-    <p class="note" data-i="handNote">Das Foto bleibt in dieser HTML-Version auf deinem Gerät. Es wird nicht hochgeladen. Die Seite kann die Handlinien nicht automatisch medizinisch oder technisch analysieren; die symbolische Deutung wird durch deine Angaben ergänzt.</p>
-    <div class="field">
-     <label data-i="handFeaturesLabel" for="handFeatures">Welche Linien möchtest du betrachten?</label>
-     <select id="handFeatures">
-      <option value="all" data-i="handAll">Alle Linien</option>
-      <option value="heart" data-i="heartLine">Herzlinie</option>
-      <option value="head" data-i="headLine">Kopflinie</option>
-      <option value="life" data-i="lifeLine">Lebenslinie</option>
-      <option value="fate" data-i="fateLine">Schicksalslinie</option>
-     </select>
-    </div>
-   </div>
-   <div class="field">
-    <label data-i="focusLabel" for="focus">Was ist dir bei dieser Lesung besonders wichtig?</label>
-    <textarea id="focus" maxlength="1000" data-ph="focusPlaceholder" placeholder="Erzähle Elias, was du genauer betrachten möchtest ..."></textarea>
-   </div>
-   <div class="field">
-    <label data-i="birthLabel" for="birth">Geburtsdatum (freiwillig)</label>
-    <input id="birth" type="date">
-   </div>
-   <p class="note" data-i="optionalNote">Du kannst alle freiwilligen Angaben leer lassen. Gib nur Informationen ein, die du teilen möchtest.</p>
-  </div>
- </section>
-
- <div class="center">
-  <button class="primary" onclick="startSession()" data-i="beginButton">Meine persönliche Lesung beginnen ✦</button>
+  <p class="note" data-de="Deine Eingaben werden in dieser Version nicht an einen Server übertragen."
+  data-ar="المعلومات اللي بتكتبها ما بتنرسل لأي سيرفر بهالنسخة.">Deine Eingaben werden in dieser Version nicht an einen Server übertragen.</p>
+  <button class="btn" onclick="beginReading()" data-de="MEINE LESUNG ÖFFNEN" data-ar="افتح قراءتي">MEINE LESUNG ÖFFNEN</button>
+  <button class="btn secondary" onclick="showView('readings')" data-de="ZURÜCK" data-ar="رجوع">ZURÜCK</button>
  </div>
 </section>
 
-<section id="session" class="reading-wrap hidden">
- <div class="panel wait" id="waiting">
-  <div class="orb">✧</div>
+<section id="waiting" class="view">
+ <div class="hero">
   <div class="eyebrow">ELIAS SPIRIT</div>
-  <h2 data-i="waitTitle">Elias liest für dich</h2>
-  <p class="status" data-i="waitText">Einen Augenblick bitte. Elias bereitet deine persönliche Lesung vor.</p>
-  <div class="wait-message" id="waitMessage"></div>
-  <div class="progress"><div class="bar" id="progressBar"></div></div>
-  <div class="status" id="countdown"></div>
+  <h2 id="waitTitle">Elias nimmt sich einen Moment für dich …</h2>
+  <div id="countdown">20</div>
+  <div class="progress"><div id="progressBar"></div></div>
+  <p id="readingStatus">Ich ordne deine Frage und die gewählte Symbolik …</p>
+  <p class="note" id="waitHint">Atme ruhig. Dieser Augenblick gehört dir.</p>
  </div>
+</section>
 
- <div class="panel reading-result hidden" id="result">
-  <div class="eyebrow" data-i="yourReading">DEINE PERSÖNLICHE LESUNG</div>
-  <h2 id="resultTitle"></h2>
-  <div id="resultContent"></div>
-  <div class="actions">
-   <button class="primary" onclick="openConversation()" data-i="talkButton">Mit Elias darüber sprechen</button>
-   <button class="secondary" onclick="finishSession()" data-i="finishButton">Lesung beenden</button>
-  </div>
+<section id="resultView" class="view">
+ <div class="eyebrow" data-de="DEINE PERSÖNLICHE DEUTUNG" data-ar="قراءتك الخاصة">DEINE PERSÖNLICHE DEUTUNG</div>
+ <h2 id="resultHeading">Was sich zeigen könnte</h2>
+ <div class="panel">
+  <div id="readingResult" class="result"></div>
+  <p class="note" data-de="Diese Lesung ist eine symbolische, kreative Reflexion und keine sichere Vorhersage."
+  data-ar="هالقراءة تأمل رمزي وإبداعي، مش تنبؤ أكيد بالمستقبل.">Diese Lesung ist eine symbolische, kreative Reflexion und keine sichere Vorhersage.</p>
+  <button class="btn" onclick="openChat()" data-de="MIT ELIAS WEITERSPRECHEN" data-ar="كمّل الحديث مع إلياس">MIT ELIAS WEITERSPRECHEN</button>
+  <button class="btn secondary" onclick="newReading()" data-de="NEUE LESUNG" data-ar="قراءة جديدة">NEUE LESUNG</button>
  </div>
+</section>
 
- <div class="panel chat hidden" id="chat">
-  <div class="chat-head">
-   <div>
-    <div class="chat-name">✦ ELIAS</div>
-    <div class="status" id="chatTopic"></div>
-   </div>
-   <span class="online" data-i="online">● Gespräch aktiv</span>
+<section id="chatView" class="view">
+ <div class="eyebrow">ELIAS SPIRIT · DIALOG</div>
+ <h2 data-de="Dein Gespräch mit Elias" data-ar="حديثك مع إلياس">Dein Gespräch mit Elias</h2>
+ <p id="chatIntro" data-de="Nimm dir Zeit. Du kannst erzählen, nachfragen und deine Gedanken sortieren."
+ data-ar="خد وقتك. فيك تحكي وتسأل وترتّب أفكارك.">Nimm dir Zeit. Du kannst erzählen, nachfragen und deine Gedanken sortieren.</p>
+ <div class="panel">
+  <div id="chatLog" class="chatlog"></div>
+  <div id="typing" class="typing hidden">Elias schreibt …</div>
+  <div id="chatControls">
+   <textarea id="chatInput" maxlength="1000" placeholder="Deine Antwort ..."></textarea>
+   <button class="btn" onclick="sendChat()" data-de="ANTWORT SENDEN" data-ar="إبعت جوابك">ANTWORT SENDEN</button>
   </div>
-  <div class="chat-log" id="chatLog" aria-live="polite"></div>
-  <div class="typing hidden" id="typing" data-i="typing">Elias schreibt ...</div>
-  <div class="chat-input" id="chatInput">
-   <div class="status" data-i="replyLabel">Deine Antwort an Elias</div>
-   <textarea id="reply" maxlength="1500" data-ph="replyPlaceholder" placeholder="Schreibe deine Gedanken ..."></textarea>
-   <div class="chat-actions">
-    <button class="primary" onclick="sendReply()" data-i="sendButton">Antwort senden</button>
-    <button class="secondary" onclick="finishSession()" data-i="finishButton">Lesung beenden</button>
-   </div>
-  </div>
-  <div class="chat-input hidden" id="nextStep">
-   <p id="nextPrompt"></p>
-   <div class="chat-actions">
-    <button class="primary" onclick="continueConversation()" data-i="continueButton">Weiter mit Elias</button>
-    <button class="secondary" onclick="finishSession()" data-i="finishButton">Lesung beenden</button>
-   </div>
+  <div id="chatNext" class="hidden">
+   <button class="btn" onclick="continueChat()" data-de="GESPRÄCH FORTSETZEN" data-ar="كمّل الحديث">GESPRÄCH FORTSETZEN</button>
+   <button class="btn secondary" onclick="finishChat()" data-de="LESUNG BEENDEN" data-ar="إنهاء القراءة">LESUNG BEENDEN</button>
   </div>
  </div>
 </section>
 
-<section id="privacy" class="panel hidden">
- <h2 data-i="privacyTitle">Datenschutz</h2>
- <p data-i="privacyText">Diese HTML-Version verarbeitet deine Eingaben lokal in deinem Browser. Deine Texte und dein Handfoto werden nicht an einen Chatserver übertragen oder dauerhaft gespeichert. Beim Schließen oder Neuladen der Seite wird die Sitzung verworfen. Dein Hosting-Anbieter kann unabhängig davon technische Verbindungsdaten verarbeiten.</p>
- <button class="secondary" onclick="goHome()" data-i="backButton">Zurück</button>
+<section id="about" class="view">
+ <div class="eyebrow">ELIAS SPIRIT</div>
+ <h2 data-de="Ein Raum für neue Perspektiven" data-ar="مساحة لنظرة جديدة">Ein Raum für neue Perspektiven</h2>
+ <div class="panel">
+  <p data-de="ELIAS SPIRIT verbindet symbolische Lesungen mit persönlichen Fragen und einem ruhigen Dialog. Die Karten und Symbole dienen als Anlass, über Wünsche, Möglichkeiten, Beziehungen und Entscheidungen nachzudenken."
+  data-ar="ELIAS SPIRIT بيجمع القراءات الرمزية مع أسئلتك الشخصية وحوار هادي. البطاقات والرموز بتساعدك تفكّر برغباتك، خياراتك، علاقاتك وقراراتك.">ELIAS SPIRIT verbindet symbolische Lesungen mit persönlichen Fragen und einem ruhigen Dialog. Die Karten und Symbole dienen als Anlass, über Wünsche, Möglichkeiten, Beziehungen und Entscheidungen nachzudenken.</p>
+  <p data-de="Du bestimmst selbst, welche Themen du teilen möchtest. Du kannst jederzeit eine Lesung beenden."
+  data-ar="إنت بتقرّر شو بتحب تشارك. وفِيك توقف القراءة بأي وقت.">Du bestimmst selbst, welche Themen du teilen möchtest. Du kannst jederzeit eine Lesung beenden.</p>
+ </div>
 </section>
+
+<section id="privacy" class="view">
+ <div class="eyebrow" data-de="DEINE PRIVATSPHÄRE" data-ar="خصوصيتك">DEINE PRIVATSPHÄRE</div>
+ <h2 data-de="Datenschutz und Transparenz" data-ar="الخصوصية والوضوح">Datenschutz und Transparenz</h2>
+ <div class="panel">
+  <p data-de="Diese HTML-Version verarbeitet deine Eingaben direkt im Browser. Es gibt in diesem Code keine Funktion, die Namen, Geburtsdaten, Fragen oder Handfotos an einen Server sendet. Das Handfoto wird nur als lokale Vorschau angezeigt."
+  data-ar="هالنسخة بتعالج المعلومات مباشرة بالمتصفح. ما في بهالكود وظيفة بتبعت الاسم أو تاريخ الميلاد أو الأسئلة أو صورة الإيد لسيرفر. صورة الإيد بتظهر كمعاينة محلية بس.">Diese HTML-Version verarbeitet deine Eingaben direkt im Browser. Es gibt in diesem Code keine Funktion, die Namen, Geburtsdaten, Fragen oder Handfotos an einen Server sendet. Das Handfoto wird nur als lokale Vorschau angezeigt.</p>
+  <p data-de="Die Antworten des Gesprächs werden aus vorbereiteten Textbausteinen zusammengesetzt. Es handelt sich nicht um eine echte KI und nicht um eine automatische Bildanalyse."
+  data-ar="أجوبة الحوار بتتركّب من نصوص محضّرة مسبقاً. هيدي مش ذكاء اصطناعي حقيقي ومش تحليل تلقائي للصورة.">Die Antworten des Gesprächs werden aus vorbereiteten Textbausteinen zusammengesetzt. Es handelt sich nicht um eine echte KI und nicht um eine automatische Bildanalyse.</p>
+  <button class="btn secondary" onclick="clearData()" data-de="MEINE EINGABEN LÖSCHEN" data-ar="امسح معلوماتي">MEINE EINGABEN LÖSCHEN</button>
+ </div>
+</section>
+
 </main>
 
 <footer>
- <div>ELIAS SPIRIT</div>
- <div data-i="footerText">Ein Raum für Symbole, Gedanken und neue Perspektiven.</div>
- <div data-i="disclaimer">Die Deutungen sind symbolische Impulse zur Selbstreflexion und keine medizinische, rechtliche oder finanzielle Beratung.</div>
- <button class="secondary" onclick="showPrivacy()" data-i="privacyButton">Datenschutz</button>
+ <div>ELIAS SPIRIT ✧</div>
+ <p data-de="Eine symbolische Reise zu neuen Gedanken und Perspektiven."
+ data-ar="رحلة رمزية لأفكار ونظرات جديدة.">Eine symbolische Reise zu neuen Gedanken und Perspektiven.</p>
 </footer>
 
 <script>
-const data={
-de:{
- eyebrow:"DEIN PERSÖNLICHER MOMENT",
- title:"ELIAS SPIRIT",
- subtitle:"Entdecke verschiedene Handlesungen, symbolische Deutungen und neue Perspektiven. Wähle deine Lesung und lass uns gemeinsam beginnen.",
- welcomeTitle:"Willkommen bei Elias",
- welcomeText:"Jeder Mensch hat Fragen, Wünsche und Gedanken, die ihn begleiten. Wähle die Art der Lesung, die dich interessiert. Anschließend kannst du dein Thema auswählen und deine persönliche Lesung beginnen.",
- nameLabel:"Wie darf Elias dich nennen? (freiwillig)",
- questionLabel:"Was möchtest du Elias mitteilen? (freiwillig)",
- namePlaceholder:"Dein Name oder Spitzname",
- questionPlaceholder:"Schreibe deine Frage oder Gedanken ...",
- readingTypesTitle:"1. Wähle deine Handlesung",
- readingTypesText:"Welche Art der spirituellen Deutung möchtest du erleben?",
- lifeTitle:"2. Wähle deinen Lebensbereich",
- lifeText:"Worauf soll sich deine Lesung konzentrieren?",
- detailsTitle:"3. Deine persönlichen Angaben",
- handTitle:"Dein Handfoto",
- handText:"Du kannst ein Foto deiner Hand auswählen. Fotografiere deine Hand möglichst deutlich bei gutem Licht.",
- uploadText:"Wähle ein Handfoto aus deinem Gerät",
- handNote:"Das Foto bleibt in dieser HTML-Version auf deinem Gerät. Es wird nicht hochgeladen. Die Seite kann die Handlinien nicht automatisch analysieren; die symbolische Deutung wird durch deine Angaben ergänzt.",
- handFeaturesLabel:"Welche Linien möchtest du betrachten?",
- handAll:"Alle Linien",heartLine:"Herzlinie",headLine:"Kopflinie",lifeLine:"Lebenslinie",fateLine:"Schicksalslinie",
- focusLabel:"Was ist dir bei dieser Lesung besonders wichtig?",
- focusPlaceholder:"Erzähle Elias, was du genauer betrachten möchtest ...",
- birthLabel:"Geburtsdatum (freiwillig)",optionalNote:"Du kannst alle freiwilligen Angaben leer lassen. Gib nur Informationen ein, die du teilen möchtest.",
- beginButton:"Meine persönliche Lesung beginnen ✦",
- waitTitle:"Elias liest für dich",waitText:"Einen Augenblick bitte. Elias bereitet deine persönliche Lesung vor.",
- yourReading:"DEINE PERSÖNLICHE LESUNG",talkButton:"Mit Elias darüber sprechen",finishButton:"Lesung beenden",
- online:"● Gespräch aktiv",typing:"Elias schreibt ...",replyLabel:"Deine Antwort an Elias",
- replyPlaceholder:"Schreibe deine Gedanken ...",sendButton:"Antwort senden",continueButton:"Weiter mit Elias",
- privacyTitle:"Datenschutz",privacyText:"Diese HTML-Version verarbeitet deine Eingaben lokal in deinem Browser. Deine Texte und dein Handfoto werden nicht an einen Chatserver übertragen oder dauerhaft gespeichert. Beim Schließen oder Neuladen der Seite wird die Sitzung verworfen. Dein Hosting-Anbieter kann unabhängig davon technische Verbindungsdaten verarbeiten.",
- backButton:"Zurück",footerText:"Ein Raum für Symbole, Gedanken und neue Perspektiven.",
- disclaimer:"Die Deutungen sind symbolische Impulse zur Selbstreflexion und keine medizinische, rechtliche oder finanzielle Beratung.",
- privacyButton:"Datenschutz",
- types:[
-  ["tarot","♜","Tarotkartenlegung","Mehrere Karten, ihre Symbole und ihre Zusammenhänge."],
-  ["palm","✋","Handlesen","Handlinien und ihre traditionelle symbolische Bedeutung."],
-  ["oracle","✧","Orakelkarten","Symbolische Botschaften und persönliche Impulse."],
-  ["love","♡","Liebeslegung","Gefühle, Nähe, Vertrauen und Beziehungen."],
-  ["three","☷","Vergangenheit, Gegenwart und Zukunft","Drei Perspektiven auf deinen persönlichen Weg."],
-  ["life","☀","Lebensweg-Legung","Wünsche, Entscheidungen und persönliche Entwicklung."]
- ],
- lives:[
-  ["love","♡","Liebe & Gefühle","Herzensfragen, Nähe und Sehnsucht."],
-  ["partner","❦","Partnerschaft","Vertrauen, Kommunikation und gemeinsame Wege."],
-  ["marriage","♛","Ehe & Zusammenleben","Gemeinsame Pläne und Erwartungen."],
-  ["separation","☾","Trennung & Loslassen","Abschied, Verarbeitung und neue Kraft."],
-  ["family","⌂","Familie","Zusammenhalt und Verständnis."],
-  ["career","✧","Beruf & Karriere","Entwicklung und Veränderungen."],
-  ["money","◇","Geld & Sicherheit","Planung und persönliche Werte."],
-  ["wellbeing","☼","Wohlbefinden","Ruhe, Kraft und Balance."],
-  ["future","☆","Zukunft & Möglichkeiten","Neue Perspektiven und Hoffnungen."],
-  ["decision","⚖","Entscheidungen","Klarheit und Abwägung."],
-  ["newstart","✦","Neuanfang","Mut und Veränderung."],
-  ["growth","❋","Persönliche Entwicklung","Selbstvertrauen und Grenzen."],
-  ["travel","✈","Reisen & Veränderung","Neue Orte und Erfahrungen."],
-  ["luck","☘","Glück & Chancen","Offenheit und Möglichkeiten."],
-  ["friendship","❀","Freundschaft","Nähe, Loyalität und Vertrauen."],
-  ["purpose","☀","Lebensweg & Sinn","Wünsche, Ziele und Werte."]
- ],
- wait:[
-  "Elias stimmt sich auf dein Thema ein ...",
-  "Die ersten Symbole werden betrachtet ...",
-  "Elias verbindet die Hinweise miteinander ...",
-  "Ein neuer Blickwinkel zeichnet sich ab ...",
-  "Die Bedeutung deiner Legung nimmt Gestalt an ...",
-  "Elias ordnet die Gedanken und Eindrücke ...",
-  "Die persönliche Deutung wird vorbereitet ...",
-  "Elias bereitet deine erste Frage vor ..."
- ],
- greetings:[
-  "Schön, dass du dir diesen Augenblick nimmst. Wir schauen gemeinsam auf dein Thema.",
-  "Willkommen. Jede Frage verdient einen ruhigen und aufmerksamen Blick.",
-  "Ich freue mich, dich durch diese symbolische Lesung zu begleiten.",
-  "Lass uns ohne Eile beginnen. Deine Gedanken stehen heute im Mittelpunkt."
- ],
- cardNames:["Der Stern","Die Hohepriesterin","Der Eremit","Die Sonne","Die Kraft","Der Wagen","Die Welt","Der Mond","Die Liebenden","Die Mäßigkeit","Der Magier","Das Rad des Lebens"],
- cardMeanings:[
-  "Dieses Symbol steht für Hoffnung, Orientierung und die Möglichkeit, wieder Vertrauen in den eigenen Weg zu entwickeln.",
-  "Diese Karte lädt dich ein, auf deine innere Stimme zu achten und nicht jede Antwort ausschließlich im Außen zu suchen.",
-  "Der Eremit erinnert an die Bedeutung von Ruhe, Abstand und ehrlicher Selbstbefragung.",
-  "Die Sonne steht symbolisch für Offenheit, Lebensfreude und den Wunsch, Dinge klarer zu sehen.",
-  "Die Kraft erinnert daran, dass Geduld und Selbstachtung oft nachhaltiger wirken als Druck.",
-  "Der Wagen symbolisiert Bewegung, Zielorientierung und die Frage, wohin du deine Energie lenken möchtest.",
-  "Die Welt steht für einen Abschluss, eine Erfahrung und die Möglichkeit eines neuen Abschnitts.",
-  "Der Mond lädt dazu ein, Gefühle und Vermutungen von überprüfbaren Tatsachen zu unterscheiden.",
-  "Die Liebenden stehen für Verbindung, Werte und bewusste Entscheidungen.",
-  "Die Mäßigkeit erinnert an Ausgleich, Geduld und das Zusammenspiel verschiedener Bedürfnisse.",
-  "Der Magier steht für Fähigkeiten, Initiative und die Möglichkeiten, die du selbst gestalten kannst.",
-  "Das Rad des Lebens symbolisiert Veränderungen und unterschiedliche Phasen des persönlichen Weges."
- ],
- oracleNames:["Der Schlüssel","Die Brücke","Das Fenster","Der Garten","Der Kompass","Das Licht","Der Fluss","Der Baum","Der Morgen","Der Weg"],
- oracleMeanings:[
-  "Ein Schlüssel kann für eine neue Frage stehen, die dir hilft, eine Situation anders zu betrachten.",
-  "Eine Brücke erinnert an Verbindung, Kommunikation und kleine Schritte aufeinander zu.",
-  "Ein Fenster steht für einen anderen Blickwinkel und die Bereitschaft, neue Möglichkeiten wahrzunehmen.",
-  "Ein Garten symbolisiert Geduld, Pflege und Entwicklungen, die Zeit benötigen.",
-  "Ein Kompass erinnert dich an deine eigenen Werte und Prioritäten.",
-  "Ein Licht steht für Orientierung, Hoffnung und einen Gedanken, der dir Klarheit geben kann.",
-  "Ein Fluss symbolisiert Bewegung und die Fähigkeit, Veränderungen bewusst zu begleiten.",
-  "Ein Baum erinnert an Stabilität, Wurzeln und persönliche Entwicklung.",
-  "Der Morgen steht für einen frischen Blick und einen möglichen Neubeginn.",
-  "Ein Weg symbolisiert Entscheidungen und die vielen kleinen Schritte, aus denen ein Lebensabschnitt entsteht."
- ],
- general:[
-  "Vielleicht trägst du mehr Gedanken mit dir herum, als du anderen zeigst. Es kann hilfreich sein, diese Gedanken in Ruhe zu sortieren.",
-  "Deine Bedürfnisse verdienen Aufmerksamkeit. Du darfst sie ernst nehmen, ohne dich dafür rechtfertigen zu müssen.",
-  "Eine Situation kann mehrere Seiten haben. Versuche, Beobachtungen, Hoffnungen und Befürchtungen voneinander zu unterscheiden.",
-  "Nicht jede Veränderung muss sofort geschehen. Ein überschaubarer Schritt kann ein guter Anfang sein.",
-  "Es lohnt sich, auf wiederkehrende Muster zu achten und zu überlegen, welche davon du verändern möchtest.",
-  "Du darfst offen für andere Menschen bleiben und gleichzeitig deine persönlichen Grenzen achten.",
-  "Manchmal entsteht Klarheit durch ein ehrliches Gespräch, manchmal durch eine bewusste Pause.",
-  "Deine bisherige Erfahrung kann dir helfen, zukünftige Entscheidungen bewusster zu treffen.",
-  "Du musst nicht jede Erwartung erfüllen. Es ist wichtig, dass deine Entscheidungen auch zu deinen Werten passen.",
-  "Eine neue Perspektive bedeutet nicht, dass du deine Vergangenheit abwerten musst."
- ],
- advice:[
-  "Schreibe auf, was du wirklich weißt und welche Fragen noch offen sind.",
-  "Überlege, welcher kleine Schritt in den nächsten Tagen realistisch wäre.",
-  "Achte darauf, ob du aus eigener Überzeugung oder aus äußerem Druck handelst.",
-  "Sprich deine Bedürfnisse ruhig und konkret aus.",
-  "Gib dir Zeit, bevor du eine wichtige Entscheidung triffst.",
-  "Suche das Gespräch mit einer Person, der du vertraust.",
-  "Überlege, welche Grenze dir helfen würde, dich wohler zu fühlen.",
-  "Notiere, welche Möglichkeiten du selbst beeinflussen kannst."
- ],
- closings:[
-  "Nimm dir aus dieser Lesung die Gedanken mit, die sich für dich sinnvoll anfühlen. Du bestimmst deinen eigenen Weg.",
-  "Du musst heute nicht alle Antworten finden. Manchmal genügt eine gute Frage, um einen neuen Gedanken anzustoßen.",
-  "Deine Geschichte bleibt offen für neue Erfahrungen, Entscheidungen und Veränderungen.",
-  "Begegne dir selbst mit Geduld. Auch kleine Schritte können Bedeutung haben."
- ],
- questions:{
-  love:["Was wünschst du dir gerade am meisten: Nähe, Klarheit, Vertrauen oder einen Neuanfang?","Gibt es eine Person, an die du besonders oft denken musst?","Was bedeutet eine erfüllende Verbindung für dich?"],
-  partner:["Was fehlt dir in deiner Partnerschaft momentan am meisten?","Welches Gespräch wäre zwischen euch wichtig?","Wann fühlst du dich in der Beziehung wirklich verstanden?"],
-  marriage:["Welche gemeinsame Zukunft wünschst du dir?","Welche Erwartungen möchtet ihr vielleicht noch offen besprechen?"],
-  separation:["Was fällt dir beim Loslassen am schwersten?","Welche Frage ist für dich noch offen?"],
-  family:["Welche Situation in deiner Familie beschäftigt dich besonders?","Wo wünschst du dir mehr Verständnis?"],
-  career:["Was ist dir beruflich momentan am wichtigsten?","Welche Veränderung würdest du gern prüfen?"],
-  money:["Was bedeutet finanzielle Sicherheit für dich?","Was würde dir helfen, mehr Überblick zu gewinnen?"],
-  wellbeing:["Was kostet dich gerade besonders viel Energie?","Was könnte dir im Alltag etwas Ruhe geben?"],
-  future:["Worauf hoffst du in der nächsten Zeit besonders?","Welche Möglichkeit möchtest du näher betrachten?"],
-  decision:["Zwischen welchen Möglichkeiten schwankst du?","Welche Information fehlt dir noch?"],
-  newstart:["Was möchtest du hinter dir lassen?","Was soll in deinem neuen Abschnitt unbedingt Platz haben?"],
-  growth:["Welche Seite an dir möchtest du besser kennenlernen?","Welche Grenze möchtest du künftig deutlicher setzen?"],
-  travel:["Sehnst du dich nach Erholung oder nach einem neuen Abenteuer?","Was möchtest du durch eine Reise erleben?"],
-  luck:["Welche Möglichkeit würdest du gern mutiger ergreifen?","Was kannst du selbst tun, um offen für Neues zu sein?"],
-  friendship:["Bei wem kannst du ganz du selbst sein?","Welche Freundschaft möchtest du wieder mehr pflegen?"],
-  purpose:["Was gibt deinem Alltag Bedeutung?","Welchen Wunsch möchtest du nicht länger aufschieben?"]
+const translations={
+ de:{
+  brand:"DIE SPRACHE DER INTUITION",
+  readings:[
+   ["Tarot-Lesung","✧","Ein Blick auf Symbole, innere Fragen und mögliche Wege."],
+   ["Handlesung","☽","Eine symbolische Beschäftigung mit den Linien deiner Hand."],
+   ["Orakelkarten","◇","Impulse, die dich zum Nachdenken einladen."],
+   ["Liebeslegung","♡","Gefühle, Nähe, Vertrauen und Herzensfragen."],
+   ["Vergangenheit · Gegenwart · Zukunft","⌛","Drei Perspektiven auf deinen Lebensweg."],
+   ["Lebensweg","☀","Werte, Wünsche, Entwicklung und neue Richtungen."],
+   ["Seelenbotschaft","✦","Ein ruhiger Moment für deine innere Stimme."],
+   ["Entscheidungslegung","⚖","Möglichkeiten, Zweifel und nächste Schritte."]
+  ],
+  topics:["Liebe","Partnerschaft","Ehe und Hochzeit","Trennung und Loslassen","Familie","Freundschaft","Beruf und Karriere","Geld und Finanzen","Wohlbefinden","Reisen und Veränderung","Glück und Chancen","Neuanfang","Persönliches Wachstum","Lebensaufgabe","Zukunft","Schwierige Entscheidungen"],
+  focus:["Was gerade wichtig ist","Was ich noch nicht sehe","Meine nächsten Schritte","Gefühle und Bedürfnisse","Chancen und Möglichkeiten","Was ich loslassen möchte"],
+  wait:["Ich nehme deine Frage in den Blick …","Die gewählten Symbole bekommen ihren Platz …","Ich betrachte verschiedene Perspektiven …","Ein neuer Gedanke zeichnet sich ab …","Ich ordne die Eindrücke für deine Lesung …"],
+  opening:["Willkommen zu deinem persönlichen Moment. Deine Frage steht im Mittelpunkt dieser Lesung.","Manchmal hilft es, einen Schritt zurückzutreten und die eigene Situation aus einer anderen Perspektive zu betrachten.","Lass uns deine Frage in Ruhe entfalten. Nicht jede Antwort muss sofort feststehen."],
+  insights:[
+   "Ein wichtiges Motiv deiner Frage ist die Balance zwischen dem, was du dir wünschst, und dem, was du im Alltag tatsächlich brauchst.",
+   "Es könnte hilfreich sein, genauer hinzusehen: Welche Erwartungen stammen wirklich von dir und welche hast du im Laufe der Zeit übernommen?",
+   "Ein Thema scheint mit Vertrauen verbunden zu sein. Vertrauen bedeutet nicht, alle Zweifel auszuschalten, sondern bewusst zu prüfen, worauf du bauen kannst.",
+   "Eine Veränderung muss nicht laut beginnen. Manchmal zeigt sie sich zuerst in einem Gedanken, einer Grenze oder einer kleinen Entscheidung.",
+   "Deine Situation verdient mehr als eine schnelle Antwort. Es lohnt sich, die verschiedenen Seiten deiner Frage nebeneinander zu betrachten.",
+   "Vielleicht liegt ein Teil der Klarheit darin, zwischen dem zu unterscheiden, was du beeinflussen kannst, und dem, was nicht in deiner Hand liegt.",
+   "Ein Wunsch kann wichtig sein, auch wenn der Weg dorthin noch nicht vollständig sichtbar ist. Kleine Schritte können dir mehr Orientierung geben.",
+   "Achte darauf, ob deine Entscheidungen aus echter Überzeugung entstehen oder vor allem aus der Angst, jemanden zu enttäuschen."
+  ],
+  love:[
+   "In Herzensangelegenheiten geht es nicht nur um starke Gefühle, sondern auch um Verlässlichkeit, Respekt und ehrliche Kommunikation.",
+   "Wenn du auf eine andere Person wartest, darfst du zugleich fragen, was du selbst brauchst, um dich gesehen und ernst genommen zu fühlen.",
+   "Nähe und Freiheit müssen keine Gegensätze sein. Eine gute Verbindung lässt Raum für beide Menschen.",
+   "Wenn etwas unausgesprochen bleibt, kann ein ruhiges und klares Gespräch mehr bewirken als viele Vermutungen."
+  ],
+  work:[
+   "Beruflich kann es sinnvoll sein, deine Fähigkeiten und deine tatsächlichen Prioritäten neu zu ordnen.",
+   "Eine neue Möglichkeit ist besonders dann interessant, wenn sie nicht nur attraktiv klingt, sondern zu deinem Alltag und deinen Werten passt.",
+   "Du musst nicht alles auf einmal verändern. Ein konkreter nächster Schritt kann bereits Bewegung schaffen."
+  ],
+  family:[
+   "In familiären Beziehungen können Zuneigung und unterschiedliche Erwartungen gleichzeitig bestehen.",
+   "Eine klare Grenze muss keine Ablehnung sein. Sie kann helfen, eine Beziehung langfristig respektvoller zu gestalten.",
+   "Du darfst zuhören, ohne jede Verantwortung für die Gefühle anderer übernehmen zu müssen."
+  ],
+  money:[
+   "Bei finanziellen Themen ist ein ruhiger Blick auf Fakten, Verpflichtungen und Möglichkeiten besonders wertvoll.",
+   "Unterscheide zwischen einem Wunsch, einem Risiko und einem konkreten Plan. Diese Unterscheidung kann Entscheidungen erleichtern.",
+   "Eine stabile Grundlage entsteht oft durch kleine, nachvollziehbare Schritte."
+  ],
+  general:[
+   "Nimm dir Zeit, deine eigenen Bedürfnisse ernst zu nehmen.",
+   "Eine neue Perspektive kann entstehen, wenn du eine Frage anders formulierst.",
+   "Nicht jede offene Frage verlangt sofort eine endgültige Entscheidung.",
+   "Beobachte, welche Situationen dir Energie geben und welche dich dauerhaft erschöpfen.",
+   "Deine Erfahrung kann dir helfen, künftig bewusster zu wählen."
+  ],
+  advice:[
+   "Schreibe drei Dinge auf: Was weißt du sicher? Was vermutest du? Was möchtest du als Nächstes klären?",
+   "Formuliere eine kleine Handlung, die du in den kommenden Tagen tatsächlich umsetzen kannst.",
+   "Wenn andere Menschen beteiligt sind, achte auf klare Worte und gegenseitigen Respekt.",
+   "Gib dir die Erlaubnis, eine Entscheidung noch einmal zu prüfen, wenn neue Informationen auftauchen.",
+   "Frage dich: Was würde ich wählen, wenn ich nicht nur aus Angst reagieren würde?"
+  ],
+  closings:[
+   "Die wichtigste Frage ist nicht nur, was als Nächstes geschieht, sondern wie du deinen nächsten Schritt bewusst gestalten möchtest.",
+   "Lass die Gedanken etwas wirken. Du musst nicht alles heute entscheiden.",
+   "Deine Frage kann sich mit der Zeit verändern. Du darfst deine Sichtweise ebenfalls verändern."
+  ],
+  questions:[
+   "Was ist der wichtigste Teil dieser Situation für dich?",
+   "Was wünschst du dir insgeheim, auch wenn du es bisher nicht ausgesprochen hast?",
+   "Was hast du bereits versucht, um die Situation zu verändern?",
+   "Was macht dir an dieser Frage momentan am meisten Gedanken?",
+   "Welche Veränderung würde dir im Alltag am meisten Erleichterung bringen?",
+   "Gibt es etwas, das du bisher zurückgehalten hast?"
+  ],
+  replies:[
+   "Danke, dass du das so offen beschreibst. Ich möchte einen Punkt besonders hervorheben: Du musst deine Bedürfnisse nicht klein machen, damit eine Situation für andere bequem bleibt.",
+   "Das gibt deiner Frage eine weitere Ebene. Vielleicht lohnt es sich, zwischen dem zu unterscheiden, was du dir erhoffst, und dem, was du bisher tatsächlich erlebt hast.",
+   "Ich verstehe, dass dieser Punkt viel Raum einnimmt. Versuche, dir selbst dieselbe Geduld entgegenzubringen, die du anderen entgegenbringst.",
+   "Deine Antwort zeigt, dass es nicht nur um eine einzelne Entscheidung geht, sondern auch darum, was dir langfristig wichtig ist.",
+   "Lass uns den Gedanken etwas genauer betrachten. Welche konkrete Information würde dir helfen, mehr Klarheit zu gewinnen?",
+   "Es ist in Ordnung, wenn du noch keine fertige Antwort hast. Manchmal beginnt ein guter nächster Schritt mit einer ehrlichen Frage."
+  ]
  },
- reactions:[
-  "Danke, dass du das mit mir teilst. Ich möchte deinen Gedanken etwas genauer betrachten.",
-  "Das ist ein wichtiger Punkt. Was davon beschäftigt dich am stärksten?",
-  "Ich verstehe. Vielleicht sollten wir zwischen deinem Wunsch und deiner momentanen Situation unterscheiden.",
-  "Deine Antwort gibt unserem Gespräch eine neue Richtung.",
-  "Lass uns noch einen Schritt weitergehen. Was brauchst du in dieser Situation wirklich?"
- ],
- prompts:["Möchtest du diesen Gedanken weiter vertiefen?","Sollen wir eine weitere Frage betrachten?","Möchtest du Elias noch etwas erzählen?","Wir können weiterreden oder die Lesung an dieser Stelle beenden."]
-},
-ar:{
- eyebrow:"لحظة خاصة إلك",
- title:"ELIAS SPIRIT",
- subtitle:"اكتشف أنواع مختلفة من القراءات والتفسيرات الرمزية. اختار القراءة اللي بتناسبك وخلّينا نبلّش سوا.",
- welcomeTitle:"أهلاً وسهلاً مع إلياس",
- welcomeText:"كل شخص عنده أسئلة وأفكار وأمنيات بترافقه. اختار نوع القراءة اللي بتحبّه، وبعدها اختار المجال اللي شاغل بالك وبلّش قراءتك الخاصة.",
- nameLabel:"شو بتحبّ إلياس يناديك؟ (اختياري)",
- questionLabel:"شو بتحب تخبر إلياس من البداية؟ (اختياري)",
- namePlaceholder:"اسمك أو اسم بتحبّه",
- questionPlaceholder:"اكتب سؤالك أو اللي عم تفكّر فيه ...",
- readingTypesTitle:"١. اختار نوع القراءة",
- readingTypesText:"أي نوع من القراءات الرمزية بتحب تجرّب؟",
- lifeTitle:"٢. اختار مجال من حياتك",
- lifeText:"على أي موضوع بتحب نركّز بالقراءة؟",
- detailsTitle:"٣. معلومات إضافية",
- handTitle:"صورة إيدك",
- handText:"فِيك تختار صورة لإيدك. حاول تصوّرها بوضوح وبضو منيح.",
- uploadText:"اختار صورة لإيدك من جهازك",
- handNote:"الصورة بتضلّ على جهازك بهالنسخة وما بتنرفع على الإنترنت. الموقع ما بيحلّل خطوط الإيد تلقائياً؛ التفسير الرمزي بيستند كمان للمعلومات اللي بتختارها.",
- handFeaturesLabel:"أي خطوط بتحب نركّز عليها؟",
- handAll:"كل الخطوط",heartLine:"خط القلب",headLine:"خط الرأس",lifeLine:"خط الحياة",fateLine:"خط القدر",
- focusLabel:"شو أهم شي بتحب نركّز عليه بالقراءة؟",
- focusPlaceholder:"احكي لإلياس شو بتحب نفهم أكتر ...",
- birthLabel:"تاريخ الميلاد (اختياري)",
- optionalNote:"فِيك تترك المعلومات الاختيارية فاضية. اكتب بس المعلومات اللي مرتاح تشاركها.",
- beginButton:"بلّش قراءتك الشخصية ✦",
- waitTitle:"إلياس عم يقرأ إلك",waitText:"خد هاللحظة لإلك. إلياس عم يحضّر القراءة الخاصة فيك.",
- yourReading:"قراءتك الشخصية",talkButton:"احكي مع إلياس عن القراءة",finishButton:"إنهاء القراءة",
- online:"● الحوار مفتوح",typing:"إلياس عم يكتب ...",replyLabel:"جوابك لإلياس",
- replyPlaceholder:"اكتب أفكارك ...",sendButton:"ابعث جوابك",continueButton:"كمّل مع إلياس",
- privacyTitle:"الخصوصية",privacyText:"بهالنسخة، المعلومات اللي بتكتبها بتنعالج محلياً بمتصفّحك. النصوص وصورة إيدك ما بينبعتوا لخادم دردشة وما بينحفظوا بشكل دائم. لما تسكّر الصفحة أو تعمل تحديث، الجلسة بتنتهي. شركة الاستضافة ممكن تعالج معلومات تقنية عن الاتصال.",
- backButton:"رجوع",footerText:"مساحة للرموز والأفكار والنظرات الجديدة.",
- disclaimer:"القراءات رمزية للتأمل الشخصي، ومش بديل عن استشارة طبية أو قانونية أو مالية.",
- privacyButton:"الخصوصية",
- types:[
-  ["tarot","♜","قراءة التاروت","مجموعة أوراق ورموز ومعانيها."],
-  ["palm","✋","قراءة الكف","خطوط الإيد ومعانيها الرمزية التقليدية."],
-  ["oracle","✧","أوراق الأوراكل","رسائل رمزية وأفكار للتأمل."],
-  ["love","♡","قراءة الحب","المشاعر والقرب والثقة والعلاقات."],
-  ["three","☷","الماضي والحاضر والمستقبل","ثلاث زوايا مختلفة لطريقك."],
-  ["life","☀","قراءة طريق الحياة","الأمنيات والقرارات والتطوّر الشخصي."]
- ],
- lives:[
-  ["love","♡","الحب والمشاعر","القلب والحنين والقرب."],
-  ["partner","❦","العلاقة والشراكة","الثقة والتواصل والطريق سوا."],
-  ["marriage","♛","الزواج والحياة المشتركة","الخطط والتوقعات."],
-  ["separation","☾","الفراق والتخلّي","تجاوز الماضي واستعادة القوة."],
-  ["family","⌂","العيلة","التفاهم والروابط العائلية."],
-  ["career","✧","الشغل والمهنة","التطوّر والتغيير."],
-  ["money","◇","المصاري والأمان","التخطيط والقيم الشخصية."],
-  ["wellbeing","☼","الراحة والتوازن","الهدوء والطاقة والاهتمام بالنفس."],
-  ["future","☆","المستقبل والفرص","نظرات جديدة وأمل."],
-  ["decision","⚖","القرارات","الوضوح والاختيار."],
-  ["newstart","✦","بداية جديدة","الشجاعة والتغيير."],
-  ["growth","❋","التطوّر الشخصي","الثقة بالنفس والحدود."],
-  ["travel","✈","السفر والتغيير","أماكن وتجارب جديدة."],
-  ["luck","☘","الحظ والفرص","الانفتاح والإمكانيات."],
-  ["friendship","❀","الصداقة","القرب والوفا والثقة."],
-  ["purpose","☀","طريق الحياة ومعناها","الأمنيات والأهداف والقيم."]
- ],
- wait:[
-  "إلياس عم يركّز على الموضوع اللي اخترته ...",
-  "عم يتأمّل أول الرموز والإشارات ...",
-  "إلياس عم يربط المعاني ببعضها ...",
-  "عم تظهر زاوية جديدة للموضوع ...",
-  "معنى القراءة عم يبلّش يوضح ...",
-  "إلياس عم يرتّب الأفكار والانطباعات ...",
-  "القراءة الخاصة فيك عم تصير جاهزة ...",
-  "إلياس عم يحضّر أول سؤال إلك ..."
- ],
- greetings:[
-  "أهلاً فيك. منيح إنك خصّصت هالوقت لحالك. خلّينا نشوف موضوعك سوا.",
-  "أهلاً وسهلاً. كل سؤال بيستاهل نفهمه بهدوء.",
-  "مبسوط إني رافقك بهالقراءة الرمزية.",
-  "خلّينا نبلّش على مهلك. اليوم أفكارك هي الأهم."
- ],
- cardNames:["النجم","الكاهنة","الناسك","الشمس","القوة","العربة","العالم","القمر","العشّاق","الاعتدال","الساحر","عجلة الحياة"],
- cardMeanings:[
-  "هالرمز بيرتبط بالأمل وبإنك تلاقي اتجاه جديد وتستعيد الثقة بطريقك.",
-  "هالورقة بتدعوك تسمع لصوتك الداخلي وما تفتّش عن كل الأجوبة عند الآخرين.",
-  "الناسك بيرمز للهدوء وأهمية إنك تعطي حالك وقت تفكّر.",
-  "الشمس بترمز للوضوح والانفتاح والفرح بالحياة.",
-  "القوة بتذكّرك إنو الصبر واحترام الذات أوقات أقوى من الضغط.",
-  "العربة بترمز للحركة وتحديد الهدف والطريقة اللي بتوجّه فيها طاقتك.",
-  "العالم بيرمز لنهاية مرحلة وتجربة ممكن تفتح باب لمرحلة جديدة.",
-  "القمر بيدعوك تفرّق بين مشاعرك وبين الوقائع اللي بتعرفها.",
-  "العشّاق بيرمزوا للعلاقة والقيم والقرارات الواعية.",
-  "الاعتدال بذكّرك بالتوازن والصبر بين الاحتياجات المختلفة.",
-  "الساحر بيرمز للقدرات والمبادرة والأشياء اللي فيك تصنعها بنفسك.",
-  "عجلة الحياة بترمز للتغييرات والمراحل المختلفة بطريق الإنسان."
- ],
- oracleNames:["المفتاح","الجسر","الشباك","الحديقة","البوصلة","النور","النهر","الشجرة","الصبح","الطريق"],
- oracleMeanings:[
-  "المفتاح ممكن يرمز لسؤال جديد بيساعدك تشوف الموضوع بطريقة مختلفة.",
-  "الجسر بذكّرك بالتواصل والتقارب والخطوات الصغيرة.",
-  "الشباك بيرمز لنظرة جديدة والاستعداد تشوف احتمالات مختلفة.",
-  "الحديقة بترمز للصبر والاهتمام والتغيير اللي بده وقت.",
-  "البوصلة بتذكّرك بالقيم والأولويات اللي بتهمّك.",
-  "النور بيرمز للأمل والفكرة اللي ممكن تساعدك تشوف أوضح.",
-  "النهر بيرمز للحركة والتعامل الواعي مع التغييرات.",
-  "الشجرة بتذكّرك بالجذور والاستقرار والتطوّر.",
-  "الصبح بيرمز لبداية جديدة ونظرة مختلفة.",
-  "الطريق بيرمز للقرارات والخطوات الصغيرة اللي بتعمل المرحلة الجديدة."
- ],
- general:[
-  "يمكن في أفكار كتيرة جوّاتك ما عم تحكي عنها للناس. جرّب تعطي حالك وقت ترتّبها.",
-  "احتياجاتك مهمة، ومن حقك تاخدها بجدّية من دون ما تبرّرها لكل الناس.",
-  "كل موقف إلو أكتر من وجه. حاول تفرّق بين اللي صار فعلاً وبين اللي بتتمنّاه أو بتخاف منه.",
-  "مش كل تغيير لازم يصير بسرعة. خطوة صغيرة ممكن تكون بداية منيحة.",
-  "انتبه للأمور اللي عم تتكرر بحياتك وفكّر شو فيك تغيّر فيها.",
-  "فِيك تكون منفتح على الناس وبنفس الوقت تحافظ على حدودك.",
-  "أوقات الوضوح بيجي من حوار صريح، وأوقات من شوية هدوء.",
-  "تجاربك السابقة ممكن تساعدك تاخد قرارات أوعى بالمستقبل.",
-  "مش مطلوب منك ترضي كل الناس. المهم قراراتك تناسب القيم اللي بتؤمن فيها.",
-  "النظرة الجديدة ما بتعني إنك تقلّل من قيمة الماضي."
- ],
- advice:[
-  "جرّب تكتب شو بتعرف أكيد وشو بعده سؤال مفتوح.",
-  "فكّر بخطوة صغيرة وواقعية فيك تعملها بالأيام الجاية.",
-  "انتبه إذا عم تتصرّف عن قناعة أو بسبب ضغط من غيرك.",
-  "عبّر عن احتياجاتك بهدوء وبطريقة واضحة.",
-  "اعطي حالك وقت قبل ما تاخد قرار مهم.",
-  "احكي مع شخص بتثق فيه وبيسمعك.",
-  "فكّر بأي حدود ممكن تساعدك تحس براحة أكتر.",
-  "اكتب شو هي الأمور اللي بإيدك تغيّرها."
- ],
- closings:[
-  "خد من هالقراءة الأفكار اللي بتحسّها مفيدة إلك. إنت اللي بتحدّد طريقك.",
-  "مش ضروري تلاقي كل الأجوبة اليوم. أوقات سؤال منيح بيكون بداية فكرة جديدة.",
-  "قصتك بعدها مفتوحة لتجارب وقرارات وتغييرات جديدة.",
-  "عامل حالك بصبر. حتى الخطوات الصغيرة إلها قيمة."
- ],
- questions:{
-  love:["شو أكتر شي بتتمنّاه بالحب: القرب، الوضوح، الثقة أو بداية جديدة؟","في شخص عم تفكّر فيه كتير؟","شو يعني إلك تكون بعلاقة مريحة وصحية؟"],
-  partner:["شو أكتر شي ناقصك بعلاقتك هالفترة؟","أي حوار بتحس لازم يصير بيناتكن؟","إمتى بتحس إنك مفهوم بالعلاقة؟"],
-  marriage:["كيف بتتخيّل المستقبل المشترك اللي بتتمنّاه؟","في توقعات لازم تحكوا فيها بصراحة؟"],
-  separation:["شو أصعب شي عليك بموضوع التخلّي؟","في سؤال بعده بلا جواب عندك؟"],
-  family:["شو الموضوع العائلي اللي عم يشغل بالك؟","بأي ناحية بتتمنّى تفاهم أكتر؟"],
-  career:["شو الأهم إلك بالشغل بهالفترة؟","في تغيير مهني حابب تفكّر فيه؟"],
-  money:["شو يعني الأمان المادي بالنسبة إلك؟","شو بيساعدك يكون عندك وضوح أكتر؟"],
-  wellbeing:["شو أكتر شي عم ياخد من طاقتك؟","شو ممكن يريّحك شوي بهالأيام؟"],
-  future:["شو أكتر شي بتتمنّى يصير بالفترة الجاية؟","في فرصة حابب تكتشفها أكتر؟"],
-  decision:["بين أي خيارات عم تتردّد؟","شو المعلومة اللي بعد ناقصتك؟"],
-  newstart:["شو بدك تترك وراك؟","شو بدك يكون موجود بالمرحلة الجديدة؟"],
-  growth:["أي جانب من شخصيتك حابب تتعرّف عليه أكتر؟","أي حدود حابب تحطّها بالمستقبل؟"],
-  travel:["مشتاق للراحة أو للمغامرة؟","شو حابب تكتشف بالسفر؟"],
-  luck:["في فرصة حابب تكون أجرأ وتاخدها؟","شو فيك تعمل لتكون منفتح على الجديد؟"],
-  friendship:["مع مين بتحس إنك على طبيعتك؟","أي صداقة حابب تعطيها وقت أكتر؟"],
-  purpose:["شو الشي اللي بيعطي لحياتك معنى؟","في حلم مأجّله من زمان؟"]
- },
- reactions:[
-  "شكراً إنك شاركتني هالتفصيل. خلّينا نفهمه أكتر.",
-  "هيدي نقطة مهمة. أي جزء منها شاغل بالك أكتر شي؟",
-  "فهمت عليك. يمكن لازم نفرّق بين الشي اللي بتتمنّاه والواقع الحالي.",
-  "جوابك عطى حوارنا اتجاه جديد.",
-  "خلّينا نكمّل خطوة: شو الشي اللي بتحتاجه عن جد بهالموقف؟"
- ],
- prompts:["بتحب نتعمّق أكتر بهالفكرة؟","منشوف سؤال جديد سوا؟","في شي تاني بتحب تخبر إلياس عنه؟","فينا نكمّل أو ننهي القراءة هون."]
-}
+ ar:{
+  brand:"لغة الحدس والإحساس",
+  readings:[
+   ["قراءة التاروت","✧","نظرة رمزية على أسئلتك والطرق الممكنة."],
+   ["قراءة الكف","☽","تأمل رمزي بخطوط إيدك."],
+   ["بطاقات الأوراكل","◇","رسائل وأفكار بتدعوك للتأمل."],
+   ["قراءة الحب","♡","المشاعر والقرب والثقة وأسئلة القلب."],
+   ["الماضي والحاضر والمستقبل","⌛","ثلاث نظرات على طريق حياتك."],
+   ["طريق الحياة","☀","قيمك وأمنياتك وتطورك."],
+   ["رسالة الروح","✦","لحظة هدوء لتسمع صوتك الداخلي."],
+   ["قراءة القرار","⚖","الخيارات والتردد والخطوات الجاية."]
+  ],
+  topics:["الحب","العلاقة والشريك","الزواج والارتباط","الفراق والتخلّي","العيلة","الصداقة","الشغل والوظيفة","المصاري والوضع المالي","الراحة والعافية","السفر والتغيير","الحظ والفرص","بداية جديدة","التطور الشخصي","هدف الحياة","المستقبل","القرارات الصعبة"],
+  focus:["شو الأهم بهالفترة","شو بعدني مش شايف","خطواتي الجاية","المشاعر والاحتياجات","الفرص والإمكانيات","شو لازم اترك وراي"],
+  wait:["خلّيني ركّز على سؤالك …","عم رتّب الرموز اللي اخترتها …","عم شوف الموضوع من أكتر من زاوية …","عم تبلّش تتوضح فكرة جديدة …","عم حضّرلك القراءة بهدوء …"],
+  opening:["أهلاً فيك بهاللحظة الخاصة. سؤالك هو محور هالقراءة.","أوقات منحتاج نرجع خطوة لورا ونشوف وضعنا من زاوية مختلفة.","خلّينا نفهم سؤالك شوي شوي. مش ضروري كل جواب يطلع فوراً."],
+  insights:[
+   "في موضوع أساسي بقراءتك، وهو التوازن بين الشي اللي بتتمناه والشي اللي بتحتاجه فعلاً بحياتك اليومية.",
+   "يمكن يفيدك تسأل حالك: أي توقعات طالعة من قلبك، وأي توقعات تعوّدت تحملها كرمال غيرك؟",
+   "الثقة موضوع مهم هون. الثقة مش معناها نلغي كل الشكوك، بل نعرف على شو فينا نعتمد.",
+   "التغيير مش ضروري يبلّش بخطوة كبيرة. أوقات بيبلّش بفكرة أو بحدّ واضح أو بقرار صغير.",
+   "وضعك بيستاهل أكتر من جواب سريع. خُد وقتك وشوف كل جوانب الموضوع.",
+   "يمكن جزء من الوضوح إنك تميّز بين الأمور اللي بإيدك والأمور اللي مش فيك تتحكّم فيها.",
+   "الأمنية بتضل مهمة حتى لو الطريق بعدها مش واضحة. خطوة صغيرة ممكن تفتحلك مجال جديد.",
+   "انتبه إذا قراراتك طالعة من قناعتك أو من خوفك إنك تزعّل حدا."
+  ],
+  love:[
+   "بالحب، الموضوع مش بس مشاعر قوية. كمان في احترام وصدق واستمرارية بالحكي والتصرفات.",
+   "إذا عم تستنى شخص، ما تنسى تسأل حالك شو إنت بحاجة إلو لتحس إنك مقدّر ومسموع.",
+   "القرب والحرية مش ضد بعض. العلاقة الصحية بتترك مجال للطرفين.",
+   "إذا في كلام مش محكي، حوار هادي وواضح ممكن يكون أحسن من التخمين."
+  ],
+  work:[
+   "بالشغل، يمكن يكون الوقت مناسب ترتّب مهاراتك وأولوياتك من جديد.",
+   "الفرصة الجديدة بتكون أحسن لما تناسب حياتك وقيمك، مش بس لما شكلها حلو.",
+   "مش لازم تغيّر كل شي مرة وحدة. خطوة عملية صغيرة ممكن تحرّك الأمور."
+  ],
+  family:[
+   "بالعيلة، ممكن يكون في محبة وتوقعات مختلفة بنفس الوقت.",
+   "الحدود الواضحة مش معناها رفض. أوقات بتساعد العلاقة تصير أهدى وأحسن.",
+   "فِيك تسمع للناس من دون ما تحمل مسؤولية كل مشاعرهم."
+  ],
+  money:[
+   "بالمصاري، النظرة الهادية على الأرقام والالتزامات والخيارات بتساعدك كتير.",
+   "فرّق بين الأمنية والمخاطرة والخطة العملية. هالشي بيسهّل القرار.",
+   "الاستقرار غالباً بيبلّش بخطوات صغيرة وواضحة."
+  ],
+  general:[
+   "خد وقتك وخلي احتياجاتك مهمة متل احتياجات غيرك.",
+   "نظرة جديدة ممكن تبلّش لما تغيّر طريقة طرح السؤال.",
+   "مش كل سؤال مفتوح لازم يكون إلو جواب نهائي اليوم.",
+   "انتبه لأي مواقف بتعطيك طاقة وأي مواقف بتتعبك باستمرار.",
+   "تجاربك الماضية ممكن تساعدك تختار بوعي أكبر."
+  ],
+  advice:[
+   "اكتب تلات شغلات: شو بتعرف أكيد؟ شو عم تتوقّع؟ وشو بدك تتأكد منه؟",
+   "اختار خطوة صغيرة وواقعية فيك تعملها بالأيام الجاية.",
+   "إذا في أشخاص تانيين بالموضوع، ركّز على الكلام الواضح والاحترام المتبادل.",
+   "عطي حالك مجال تراجع قرارك إذا ظهرت معلومات جديدة.",
+   "اسأل حالك: شو كنت بختار لو ما كنت عم قرّر من الخوف؟"
+  ],
+  closings:[
+   "السؤال المهم مش بس شو رح يصير، كمان كيف بدك تختار خطوتك الجاية بوعي.",
+   "خلّي الأفكار تاخد وقتها. مش ضروري تحسم كل شي اليوم.",
+   "سؤالك ممكن يتغيّر مع الوقت، ومن حقك تتغيّر نظرتك كمان."
+  ],
+  questions:[
+   "شو أهم نقطة بهالموضوع بالنسبة إلك؟",
+   "شو بتتمنى من قلبك، حتى لو ما حكيت عنه لحدا؟",
+   "شو جرّبت تعمل لحد هلّق حتى يتغيّر الوضع؟",
+   "شو أكتر شي عم يشغل بالك بهالسؤال؟",
+   "أي تغيير ممكن يريحك أكتر بحياتك اليومية؟",
+   "في شي بعدك مخبّيه وما قدرت تحكي عنه؟"
+  ],
+  replies:[
+   "شكراً إنك حكيت بصراحة. بدي ركّز على نقطة: مش ضروري تصغّر احتياجاتك كرمال غيرك يرتاح.",
+   "هيك صار عندنا جانب إضافي للموضوع. يمكن لازم نفرّق بين الشي اللي بتتمنّاه والشي اللي صار فعلياً.",
+   "بفهم إن هالنقطة واخدة مساحة كبيرة من تفكيرك. جرّب تعطي حالك نفس الصبر اللي بتعطيه للناس.",
+   "جوابك بيبيّن إن الموضوع مش بس قرار واحد، كمان إلو علاقة بالشي المهم إلك على المدى الطويل.",
+   "خلّينا نفكّر فيها أكتر. شو المعلومة اللي ممكن تساعدك تشوف الصورة بوضوح؟",
+   "عادي إذا بعد ما عندك جواب نهائي. أوقات الخطوة الصح بتبلّش بسؤال صريح."
+  ]
+ }
 };
 
-let lang="de",type=null,life=null,active=false;
-let waitTimer=null,typeTimer=null,handData=null,chatRound=0;
-let name="",usedText=new Set();
+let lang="de",chosenReading=0,chosenTopic="",readingCount=0,chatCount=0;
+let currentQuestion="",currentName="",timer=null,chatTurn=0;
+let sessionActive=false;
 
-function tr(key){return data[lang][key]}
-function choose(arr){
- let options=arr.filter(x=>!usedText.has(x));
- if(!options.length){usedText.clear();options=arr}
- const value=options[Math.floor(Math.random()*options.length)];
- usedText.add(value);return value;
-}
-function stopTimers(){
- if(waitTimer)clearInterval(waitTimer);
- if(typeTimer)clearTimeout(typeTimer);
- waitTimer=null;typeTimer=null;
-}
-function setLanguage(language){
- stopTimers();active=false;lang=language;
- document.documentElement.lang=lang;
- document.documentElement.dir=lang==="ar"?"rtl":"ltr";
- document.querySelectorAll(".lang").forEach(x=>x.classList.remove("active"));
- document.getElementById(lang+"Button").classList.add("active");
- document.querySelectorAll("[data-i]").forEach(el=>{
-  const value=tr(el.dataset.i);
-  if(value!==undefined)el.textContent=value;
+function t(key){return translations[lang][key]}
+function pick(arr){return arr[Math.floor(Math.random()*arr.length)]}
+function setLang(l){
+ lang=l;
+ document.documentElement.lang=l;
+ document.body.classList.toggle("ar",l==="ar");
+ document.documentElement.dir=l==="ar"?"rtl":"ltr";
+ document.querySelectorAll("[data-de]").forEach(el=>{
+  el.textContent=el.getAttribute("data-"+l);
  });
- document.querySelectorAll("[data-ph]").forEach(el=>{
-  el.placeholder=tr(el.dataset.ph);
- });
- renderOptions();
- show("home");
+ document.getElementById("brandSub").textContent=t("brand");
+ renderCards();renderTopics();renderSelects();
+ if(document.getElementById("formView").classList.contains("active"))updateFormTitle();
 }
-function renderOptions(){
- const typeGrid=document.getElementById("typeGrid");
- const lifeGrid=document.getElementById("lifeGrid");
- typeGrid.innerHTML="";lifeGrid.innerHTML="";
- type=null;life=null;
- tr("types").forEach(item=>addOption(typeGrid,item,"type"));
- tr("lives").forEach(item=>addOption(lifeGrid,item,"life"));
+function toggleMenu(){document.getElementById("menu").classList.toggle("open")}
+function showView(id){
+ document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ document.getElementById("menu").classList.remove("open");
+ window.scrollTo({top:0,behavior:"smooth"});
 }
-function addOption(parent,item,kind){
- const button=document.createElement("button");
- button.className="option";
- const symbol=document.createElement("span");
- symbol.className="symbol";symbol.textContent=item[1];
- const title=document.createElement("strong");title.textContent=item[2];
- const desc=document.createElement("small");desc.textContent=item[3];
- button.append(symbol,title,desc);
- button.onclick=()=>{
-  parent.querySelectorAll(".option").forEach(b=>b.classList.remove("active"));
-  button.classList.add("active");
-  if(kind==="type"){
-   type={id:item[0],name:item[2]};
-   document.getElementById("handUpload").classList.toggle("hidden",item[0]!=="palm");
-  }else life={id:item[0],name:item[2]};
-  changeBackground();
- };
- parent.appendChild(button);
+function renderCards(){
+ document.getElementById("readingCards").innerHTML=t("readings").map((r,i)=>`
+ <div class="card" onclick="chooseReading(${i})" role="button" tabindex="0">
+ <div class="symbol">${r[1]}</div><h3>${r[0]}</h3><p>${r[2]}</p>
+ </div>`).join("");
 }
-function changeBackground(){
- const colors=["#62426e","#78513f","#3c626b","#6e4a64","#655a37","#3f6651","#4a507a"];
- const color=colors[Math.floor(Math.random()*colors.length)];
- document.getElementById("background").style.background=
- `radial-gradient(ellipse at 20% 20%,${color}99,transparent 50%),radial-gradient(ellipse at 80% 75%,#9a713c44,transparent 50%),linear-gradient(140deg,#09080e,#1b1420,#09080e)`;
+function renderTopics(){
+ document.getElementById("topicCards").innerHTML=t("topics").map((x,i)=>`
+ <div class="card" onclick="chooseTopic(${i})" role="button" tabindex="0">
+ <div class="symbol">✧</div><h3>${x}</h3>
+ <p>${lang==="de"?"Dieses Thema in deiner persönlichen Lesung betrachten.":"خلّينا نشوف هالموضوع بقراءتك الخاصة."}</p>
+ </div>`).join("");
 }
-function show(id){
- ["home","session","privacy"].forEach(x=>document.getElementById(x).classList.toggle("hidden",x!==id));
+function renderSelects(){
+ document.getElementById("topicSelect").innerHTML=t("topics").map(x=>`<option>${x}</option>`).join("");
+ document.getElementById("focusSelect").innerHTML=t("focus").map(x=>`<option>${x}</option>`).join("");
 }
-function goHome(){stopTimers();active=false;show("home")}
-function showPrivacy(){stopTimers();active=false;show("privacy")}
-
-document.getElementById("handPhoto").addEventListener("change",event=>{
- const file=event.target.files[0];
- handData=null;
- const preview=document.getElementById("handPreview");
- if(!file){preview.classList.add("hidden");return}
- if(!file.type.startsWith("image/")){
-  alert(lang==="de"?"Bitte wähle eine Bilddatei.":"اختار ملف صورة لو سمحت.");
-  event.target.value="";return;
- }
- if(file.size>8*1024*1024){
-  alert(lang==="de"?"Das Bild darf maximal 8 MB groß sein.":"حجم الصورة لازم يكون أقل من 8 ميغابايت.");
-  event.target.value="";return;
- }
- const reader=new FileReader();
- reader.onload=()=>{
-  handData=reader.result;
-  preview.src=handData;
-  preview.classList.remove("hidden");
- };
- reader.readAsDataURL(file);
-});
-
-function startSession(){
- if(!type||!life){
-  alert(lang==="de"?"Bitte wähle zuerst eine Handlesungsart und einen Lebensbereich.":"اختار أول شي نوع القراءة والمجال اللي بدك ياه.");
+function chooseReading(i){
+ chosenReading=i;
+ document.getElementById("handUpload").classList.toggle("hidden",i!==1);
+ updateFormTitle();showView("formView");
+}
+function chooseTopic(i){
+ chosenTopic=t("topics")[i];
+ document.getElementById("topicSelect").value=chosenTopic;
+ showView("formView");
+}
+function updateFormTitle(){
+ document.getElementById("formTitle").textContent=t("readings")[chosenReading][0];
+}
+function beginReading(){
+ currentName=document.getElementById("visitorName").value.trim();
+ currentQuestion=document.getElementById("question").value.trim();
+ chosenTopic=document.getElementById("topicSelect").value;
+ if(!currentQuestion){
+  alert(lang==="de"?"Bitte schreibe zuerst deine Frage.":"لو سمحت اكتب سؤالك بالأول.");
   return;
  }
- if(type.id==="palm"&&!handData){
-  const ok=confirm(lang==="de"?"Du hast kein Handfoto ausgewählt. Möchtest du mit einer symbolischen Handlesung ohne Foto fortfahren?":"ما اخترت صورة لإيدك. بتحب تكمّل بقراءة رمزية من دون صورة؟");
-  if(!ok)return;
- }
- name=document.getElementById("visitorName").value.trim().slice(0,35);
- usedText=new Set();chatRound=0;active=true;
- show("session");
- document.getElementById("waiting").classList.remove("hidden");
- document.getElementById("result").classList.add("hidden");
- document.getElementById("chat").classList.add("hidden");
+ if(timer)clearInterval(timer);
+ sessionActive=true;readingCount++;
+ showView("waiting");
+ let seconds=20;
+ document.getElementById("countdown").textContent=seconds;
  document.getElementById("progressBar").style.width="0%";
- document.getElementById("waitMessage").textContent=tr("wait")[0];
- let seconds=0;
- waitTimer=setInterval(()=>{
-  seconds++;
-  document.getElementById("progressBar").style.width=(seconds*5)+"%";
-  document.getElementById("waitMessage").textContent=tr("wait")[Math.min(7,Math.floor(seconds/2.5))];
-  document.getElementById("countdown").textContent=lang==="de"
-   ?"Elias liest ... noch "+(20-seconds)+" Sekunden"
-   :"إلياس عم يقرأ ... بعد "+(20-seconds)+" ثانية";
-  if(seconds>=20){
-   clearInterval(waitTimer);waitTimer=null;
-   createReading();
+ let messages=t("wait"),step=0;
+ document.getElementById("readingStatus").textContent=messages[0];
+ timer=setInterval(()=>{
+  seconds--;
+  document.getElementById("countdown").textContent=seconds;
+  document.getElementById("progressBar").style.width=((20-seconds)*5)+"%";
+  if(seconds%4===0){
+   step=(step+1)%messages.length;
+   document.getElementById("readingStatus").textContent=messages[step];
+  }
+  if(seconds<=0){
+   clearInterval(timer);timer=null;makeReading();
   }
  },1000);
 }
-function randomCards(){
- const arr=[];
- for(let i=0;i<3;i++){
-  const index=Math.floor(Math.random()*tr("cardNames").length);
-  arr.push({name:tr("cardNames")[index],meaning:tr("cardMeanings")[index]});
- }
- return arr;
+function topicBank(){
+ let s=chosenTopic.toLowerCase();
+ if(/lieb|partner|ehe|hochzeit|trennung|حب|علاق|زواج|فراق/.test(s))return t("love");
+ if(/beruf|karriere|schالل|وظيف/.test(s))return t("work");
+ if(/famil|عيل/.test(s))return t("family");
+ if(/geld|finanz|مصاري|مالي/.test(s))return t("money");
+ return t("general");
 }
-function createReading(){
- if(!active)return;
- document.getElementById("waiting").classList.add("hidden");
- const result=document.getElementById("result");
- result.classList.remove("hidden");
- document.getElementById("resultTitle").textContent=
-  (name?name+" – ":"")+type.name+" · "+life.name;
- const content=document.getElementById("resultContent");
- content.innerHTML="";
- const greeting=choose(tr("greetings"));
- addReadingBlock(content,lang==="de"?"Deine Begrüßung":"ترحيب إلياس",greeting);
-
- if(type.id==="tarot"||type.id==="love"||type.id==="three"||type.id==="life"){
-  const cards=randomCards();
-  const positions=lang==="de"
-   ?["Erster Impuls","Zweiter Impuls","Dritter Impuls"]
-   :["الإشارة الأولى","الإشارة الثانية","الإشارة الثالثة"];
-  const cardBlock=document.createElement("div");
-  cardBlock.className="reading-block";
-  const heading=document.createElement("h3");
-  heading.textContent=lang==="de"?"Deine drei Karten":"الأوراق التلاتة";
-  cardBlock.appendChild(heading);
-  cards.forEach((card,i)=>{
-   const cardEl=document.createElement("div");
-   cardEl.className="card-symbol";cardEl.textContent="✧";
-   cardBlock.appendChild(cardEl);
-   const p=document.createElement("p");
-   p.textContent=positions[i]+": "+card.name+" — "+card.meaning;
-   cardBlock.appendChild(p);
-  });
-  content.appendChild(cardBlock);
+function makeReading(){
+ let type=t("readings")[chosenReading][0];
+ let name=currentName?currentName:(lang==="de"?"du":"إنت");
+ let pieces=[
+  pick(t("opening")),
+  (lang==="de"?"Dein gewählter Weg: ":"القراءة اللي اخترتها: ")+type+".",
+  (lang==="de"?"Dein Thema: ":"موضوعك: ")+chosenTopic+".",
+  pick(topicBank()),
+  pick(t("insights")),
+  pick(t("general")),
+  pick(t("advice")),
+  pick(t("insights")),
+  pick(t("closings"))
+ ];
+ if(chosenReading===4){
+  pieces.splice(3,0,lang==="de"
+   ?"Vergangenheit: Welche Erfahrungen prägen noch deine heutige Sicht? Gegenwart: Was verlangt gerade deine Aufmerksamkeit? Zukunft: Welche Möglichkeiten könntest du durch bewusste Schritte vorbereiten?"
+   :"الماضي: أي تجارب بعدها مأثرة على نظرتك؟ الحاضر: شو بحاجة لاهتمامك هلّق؟ المستقبل: أي فرص فيك تجهّز إلها بخطوات واعية؟");
  }
- if(type.id==="oracle"){
-  const indices=[];
-  for(let i=0;i<3;i++){
-   const ix=Math.floor(Math.random()*tr("oracleNames").length);
-   indices.push(ix);
-  }
-  const p=indices.map((ix,i)=>(i+1)+". "+tr("oracleNames")[ix]+": "+tr("oracleMeanings")[ix]).join("\n\n");
-  addReadingBlock(content,lang==="de"?"Deine Orakelsymbole":"رموز الأوراكل",p);
+ if(chosenReading===1){
+  pieces.splice(3,0,lang==="de"
+   ?"Bei einer Handlesung werden traditionell Herzlinie, Kopflinie und Lebenslinie symbolisch betrachtet. Das Foto wird hier nicht automatisch ausgewertet. Du kannst beschreiben, welche Linie dich besonders interessiert."
+   :"بقراءة الكف التقليدية، منطلع بشكل رمزي على خط القلب وخط العقل وخط الحياة. الصورة بهالنسخة ما بتنحلّل تلقائياً. فيك توصف أي خط حابب نركّز عليه.");
  }
- if(type.id==="palm"){
-  const feature=document.getElementById("handFeatures").value;
-  const featureNames={
-   de:{all:"Alle Handlinien",heart:"Herzlinie",head:"Kopflinie",life:"Lebenslinie",fate:"Schicksalslinie"},
-   ar:{all:"كل خطوط الإيد",heart:"خط القلب",head:"خط الرأس",life:"خط الحياة",fate:"خط القدر"}
-  };
-  const palmText={
-   de:{
-    all:"In der traditionellen Handlesekunst werden verschiedene Linien als Symbole für Gefühle, Denken, Lebensenergie und persönliche Ausrichtung betrachtet. Ihre Bedeutung ist kulturell geprägt und keine wissenschaftliche Persönlichkeitsanalyse.",
-    heart:"Die Herzlinie wird traditionell mit Gefühlen, Nähe und dem persönlichen Umgang mit Beziehungen verbunden. Sie kann als Einladung dienen, über deine emotionalen Bedürfnisse nachzudenken.",
-    head:"Die Kopflinie wird traditionell mit Denken, Konzentration und Entscheidungsweisen verbunden. Sie lädt dazu ein, deine eigenen Denkgewohnheiten zu betrachten.",
-    life:"Die Lebenslinie wird in der Handlesekunst symbolisch mit Lebenskraft und persönlichen Lebensphasen verbunden. Sie sagt nicht voraus, wie lange jemand lebt.",
-    fate:"Die Schicksalslinie wird traditionell als Symbol für Lebensrichtung, Arbeit und äußere Einflüsse betrachtet. Sie kann Fragen zu deinen Zielen anregen."
-   },
-   ar:{
-    all:"بعلم قراءة الكف التقليدي، الخطوط بتنشاف كرموز للمشاعر والتفكير والطاقة الشخصية والاتجاه بالحياة. هيدي معاني رمزية وثقافية، ومش تحليل علمي للشخصية.",
-    heart:"خط القلب بيرتبط تقليدياً بالمشاعر والقرب والعلاقات. ممكن يكون دعوة لتفكّر باحتياجاتك العاطفية.",
-    head:"خط الرأس بيرتبط تقليدياً بالتفكير والتركيز وطريقة اتخاذ القرارات. بيعطيك فرصة تتأمل بطريقة تفكيرك.",
-    life:"خط الحياة بيرتبط رمزياً بالطاقة ومراحل الحياة. ما بيتنبّأ بعمر الإنسان أو مدّة حياته.",
-    fate:"خط القدر بيرتبط تقليدياً باتجاه الحياة والشغل والتأثيرات الخارجية. ممكن يفتح أسئلة عن أهدافك."
-   }
-  };
-  addReadingBlock(content,featureNames[lang][feature],palmText[lang][feature]);
-  if(handData){
-   const image=document.createElement("img");
-   image.src=handData;image.alt=lang==="de"?"Dein ausgewähltes Handfoto":"صورة إيدك";
-   image.className="preview";content.appendChild(image);
-  }
+ if(chosenReading===0||chosenReading===2){
+  pieces.splice(3,0,lang==="de"
+   ?"Stell dir drei Symbole vor: einen Weg, einen Schlüssel und eine offene Tür. Der Weg steht für deine Erfahrungen, der Schlüssel für deine eigene Entscheidung und die Tür für eine Möglichkeit, die du prüfen kannst."
+   :"تخيّل تلات رموز: طريق، مفتاح، وباب مفتوح. الطريق بيمثّل تجاربك، المفتاح قرارك، والباب فرصة فيك تدرسها.");
  }
- const areaName=life.name;
- addReadingBlock(content,lang==="de"?"Dein Lebensbereich: "+areaName:"المجال اللي اخترته: "+areaName,
-  choose(tr("general"))+" "+choose(tr("general"))+" "+choose(tr("general")));
- addReadingBlock(content,lang==="de"?"Was dich beschäftigen könnte":"أفكار ممكن تهمّك",
-  choose(tr("general"))+"\n\n"+choose(tr("general"))+"\n\n"+choose(tr("general")));
- const focus=document.getElementById("focus").value.trim();
- const question=document.getElementById("mainQuestion").value.trim();
- if(focus)addReadingBlock(content,lang==="de"?"Dein persönlicher Schwerpunkt":"الموضوع اللي بهمّك",lang==="de"?"Du hast diesen Schwerpunkt genannt: ":"إنت ذكرت هالموضوع: "+focus+(lang==="de"?".":""));
- if(question)addReadingBlock(content,lang==="de"?"Deine Frage":"سؤالك",question);
- addReadingBlock(content,lang==="de"?"Ein möglicher nächster Schritt":"خطوة ممكن تساعدك",
-  choose(tr("advice"))+"\n\n"+choose(tr("advice"))+"\n\n"+choose(tr("advice")));
- addReadingBlock(content,lang==="de"?"Deine Abschlussbotschaft":"رسالة إليك",
-  choose(tr("closings")));
+ document.getElementById("resultHeading").textContent=lang==="de"?"Deine Lesung, "+name:"قراءتك يا "+name;
+ document.getElementById("readingResult").textContent=pieces.join("\n\n");
+ showView("resultView");
 }
-function addReadingBlock(parent,title,text){
- const block=document.createElement("div");block.className="reading-block";
- const h=document.createElement("h3");h.textContent=title;
- const p=document.createElement("p");p.textContent=text;
- block.append(h,p);parent.appendChild(block);
+function addBubble(who,text){
+ let div=document.createElement("div");
+ div.className="bubble "+(who==="Elias"?"elias":"visitor");
+ let strong=document.createElement("strong");
+ strong.textContent=who;
+ let content=document.createElement("span");
+ content.textContent=text;
+ div.append(strong,content);
+ document.getElementById("chatLog").appendChild(div);
+ div.scrollIntoView({behavior:"smooth",block:"nearest"});
 }
-function openConversation(){
- if(!active)return;
- document.getElementById("chat").classList.remove("hidden");
- document.getElementById("chatTopic").textContent=type.name+" · "+life.name;
+function openChat(){
+ chatCount=0;chatTurn=0;
  document.getElementById("chatLog").innerHTML="";
- document.getElementById("result").classList.add("hidden");
- const greeting=lang==="de"
-  ?"Ich bin gespannt, welcher Teil deiner Lesung dich besonders angesprochen hat. Was möchtest du zuerst mit mir besprechen?"
-  :"حابب أعرف أي جزء من القراءة لمسّك أكتر. شو بتحب نحكي فيه أول شي؟";
- addMessage("elias",(name?name+", ":"")+greeting);
- askQuestion();
+ showView("chatView");
+ addBubble("Elias",pick(t("opening"))+" "+pick(t("questions")));
+ document.getElementById("chatControls").classList.remove("hidden");
+ document.getElementById("chatNext").classList.add("hidden");
 }
-function addMessage(who,text){
- const log=document.getElementById("chatLog");
- const msg=document.createElement("div");msg.className="message "+who;
- const sender=document.createElement("span");sender.className="sender";
- sender.textContent=who==="elias"?"ELIAS":(lang==="de"?"DU":"إنت");
- const body=document.createElement("div");body.textContent=text;
- msg.append(sender,body);log.appendChild(msg);log.scrollTop=log.scrollHeight;
-}
-function askQuestion(){
- const list=tr("questions")[life.id]||tr("questions").future;
- addMessage("elias",list[Math.floor(Math.random()*list.length)]);
- document.getElementById("chatInput").classList.remove("hidden");
- document.getElementById("nextStep").classList.add("hidden");
- document.getElementById("reply").focus();
-}
-function sendReply(){
- const field=document.getElementById("reply");
- const answer=field.value.trim();
- if(!answer){field.focus();return}
- field.value="";
- addMessage("visitor",answer);
- document.getElementById("chatInput").classList.add("hidden");
+function sendChat(){
+ let input=document.getElementById("chatInput");
+ let value=input.value.trim();
+ if(!value)return;
+ addBubble(lang==="de"?(currentName||"Du"):(currentName||"إنت"),value);
+ input.value="";
+ chatCount++;chatTurn++;
+ document.getElementById("chatControls").classList.add("hidden");
  document.getElementById("typing").classList.remove("hidden");
- typeTimer=setTimeout(()=>{
-  typeTimer=null;
+ setTimeout(()=>{
   document.getElementById("typing").classList.add("hidden");
-  if(!active)return;
-  const response=tr("reactions")[Math.floor(Math.random()*tr("reactions").length)];
-  const detail=tr("general")[Math.floor(Math.random()*tr("general").length)];
-  addMessage("elias",response+"\n\n"+detail);
-  document.getElementById("nextStep").classList.remove("hidden");
-  document.getElementById("nextPrompt").textContent=
-   tr("prompts")[Math.floor(Math.random()*tr("prompts").length)];
- },2200);
+  addBubble("Elias",pick(t("replies")));
+  document.getElementById("chatNext").classList.remove("hidden");
+ },900+Math.random()*800);
 }
-function continueConversation(){
- if(!active)return;
- chatRound++;
- document.getElementById("nextStep").classList.add("hidden");
+function continueChat(){
+ document.getElementById("chatNext").classList.add("hidden");
  document.getElementById("typing").classList.remove("hidden");
- typeTimer=setTimeout(()=>{
-  typeTimer=null;
+ setTimeout(()=>{
   document.getElementById("typing").classList.add("hidden");
-  if(!active)return;
-  const transition=tr("reactions")[Math.floor(Math.random()*tr("reactions").length)];
-  addMessage("elias",transition);
-  askQuestion();
- },1400);
+  addBubble("Elias",pick(t("questions")));
+  document.getElementById("chatControls").classList.remove("hidden");
+  document.getElementById("chatInput").focus();
+ },800);
 }
-function finishSession(){
- stopTimers();
- active=false;
- if(!document.getElementById("chat").classList.contains("hidden")){
-  addMessage("elias",choose(tr("closings")));
+function finishChat(){
+ addBubble("Elias",pick(t("closings")));
+ document.getElementById("chatControls").classList.add("hidden");
+ document.getElementById("chatNext").innerHTML=
+ `<button class="btn" onclick="newReading()">${lang==="de"?"EINE NEUE LESUNG":"قراءة جديدة"}</button>
+ <button class="btn secondary" onclick="showView('home')">${lang==="de"?"ZUR STARTSEITE":"للصفحة الرئيسية"}</button>`;
+}
+function newReading(){
+ if(timer){clearInterval(timer);timer=null}
+ sessionActive=false;
+ clearData();
+ document.getElementById("chatNext").innerHTML=
+ `<button class="btn" onclick="continueChat()">${lang==="de"?"GESPRÄCH FORTSETZEN":"كمّل الحديث"}</button>
+ <button class="btn secondary" onclick="finishChat()">${lang==="de"?"LESUNG BEENDEN":"إنهاء القراءة"}</button>`;
+ showView("readings");
+}
+function clearData(){
+ ["visitorName","birthDate","question","chatInput"].forEach(id=>document.getElementById(id).value="");
+ document.getElementById("handPhoto").value="";
+ document.getElementById("photoPreview").removeAttribute("src");
+ document.getElementById("photoPreview").style.display="none";
+ document.getElementById("readingResult").textContent="";
+ document.getElementById("chatLog").innerHTML="";
+ currentName="";currentQuestion="";
+}
+document.getElementById("handPhoto").addEventListener("change",function(e){
+ const file=e.target.files[0];
+ const preview=document.getElementById("photoPreview");
+ if(!file){preview.style.display="none";return}
+ if(!file.type.startsWith("image/")||file.size>8*1024*1024){
+  alert(lang==="de"?"Bitte wähle ein Bild unter 8 MB.":"اختار صورة حجمها أقل من 8 ميغابايت.");
+  e.target.value="";return;
  }
- document.getElementById("chatInput").classList.add("hidden");
- document.getElementById("nextStep").classList.remove("hidden");
- document.getElementById("nextPrompt").textContent=lang==="de"
-  ?"Deine Lesung ist beendet. Du kannst eine neue Lesung beginnen."
-  :"خلصت القراءة. فيك ترجع وتبلّش قراءة جديدة.";
- const button=document.querySelector("#nextStep .primary");
- button.textContent=lang==="de"?"Neue Lesung":"قراءة جديدة";
- button.onclick=()=>{
-  document.getElementById("visitorName").value="";
-  document.getElementById("mainQuestion").value="";
-  document.getElementById("focus").value="";
-  document.getElementById("birth").value="";
-  document.getElementById("handPhoto").value="";
-  document.getElementById("handPreview").classList.add("hidden");
-  handData=null;goHome();
- };
- const other=document.querySelector("#nextStep .secondary");
- other.textContent=lang==="de"?"Zur Startseite":"الصفحة الرئيسية";
- other.onclick=goHome;
- document.getElementById("typing").classList.add("hidden");
-}
-document.getElementById("reply").addEventListener("keydown",event=>{
- if(event.key==="Enter"&&!event.shiftKey){event.preventDefault();sendReply()}
+ const reader=new FileReader();
+ reader.onload=event=>{preview.src=event.target.result;preview.style.display="block"};
+ reader.readAsDataURL(file);
 });
-renderOptions();
-setLanguage("de");
+setLang("de");
 </script>
 </body>
 </html>
