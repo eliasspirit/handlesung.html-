@@ -3,728 +3,683 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#090909">
-<title>ELIAS SPIRIT | Handlesungen & persönlicher Chat</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#09090d">
+<title>ELIAS SPIRIT – Handlesungen</title>
 <style>
 :root{
- --gold:#d8b46c;--light:#f4dfad;--bg:#090909;
- --panel:rgba(17,16,15,.94);--muted:#c0b7a7;
- --line:rgba(216,180,108,.3);
+ --gold:#d8b46b;--gold2:#f4d99b;--bg:#09090d;
+ --panel:rgba(255,255,255,.065);--text:#f6f0e5;
+ --muted:#b9b0a2;--line:rgba(216,180,107,.25);
 }
 *{box-sizing:border-box}
 body{
- margin:0;color:#f8f2e7;background:#080808;
- font-family:Georgia,"Times New Roman",serif;
- min-height:100vh;transition:background 1s ease;
+ margin:0;background:var(--bg);color:var(--text);
+ font-family:Georgia,'Times New Roman',serif;
+ transition:background 1s ease;
+ min-height:100vh;
 }
-body:before{
- content:"";position:fixed;inset:0;z-index:-2;
- background:
- radial-gradient(ellipse at 20% 15%,rgba(145,100,42,.22),transparent 42%),
- radial-gradient(ellipse at 85% 85%,rgba(100,75,42,.16),transparent 40%),
- linear-gradient(135deg,#080808,#17130e,#080808);
- transition:background 1s;
-}
-body:after{
- content:"";position:fixed;inset:0;z-index:-1;
- pointer-events:none;opacity:.14;
- background-image:radial-gradient(#d8b46c 1px,transparent 1px);
- background-size:48px 48px;
-}
-body.theme-love:before{
- background:radial-gradient(ellipse at 50% 30%,#51232b,transparent 65%),
- linear-gradient(135deg,#10090c,#241015,#080808);
-}
-body.theme-sad:before,body.theme-worry:before{
- background:radial-gradient(ellipse at 50% 20%,#19334b,transparent 65%),
- linear-gradient(135deg,#070d16,#101c2a,#080808);
-}
-body.theme-hope:before,body.theme-new:before{
- background:radial-gradient(ellipse at 50% 25%,#8c6428,transparent 65%),
- linear-gradient(135deg,#160f08,#30200d,#080808);
-}
-body.theme-family:before{
- background:radial-gradient(ellipse at 50% 30%,#4c3522,transparent 65%),
- linear-gradient(135deg,#120e09,#251b10,#080808);
-}
-body.theme-work:before{
- background:radial-gradient(ellipse at 50% 30%,#24433d,transparent 65%),
- linear-gradient(135deg,#08110f,#14231d,#080808);
-}
-body.theme-calm:before{
- background:radial-gradient(ellipse at 50% 30%,#283e4c,transparent 65%),
- linear-gradient(135deg,#080f14,#17252d,#080808);
-}
+body[data-theme="love"]{background:radial-gradient(ellipse at top,#49242f,#100d16 65%)}
+body[data-theme="sad"]{background:radial-gradient(ellipse at top,#26364b,#090d16 70%)}
+body[data-theme="hope"]{background:radial-gradient(ellipse at top,#4b4226,#100e12 70%)}
+body[data-theme="work"]{background:radial-gradient(ellipse at top,#233d3a,#090e12 70%)}
+body[data-theme="family"]{background:radial-gradient(ellipse at top,#49372a,#110d0b 70%)}
+body[data-theme="new"]{background:radial-gradient(ellipse at top,#283d50,#0a0d13 70%)}
+body[dir="rtl"]{font-family:Tahoma,Arial,sans-serif}
 button,input,textarea,select{font:inherit}
 button{cursor:pointer}
 header{
- position:sticky;top:0;z-index:20;
- display:flex;justify-content:space-between;align-items:center;
- padding:13px 5%;background:rgba(8,8,8,.95);
- border-bottom:1px solid var(--line);backdrop-filter:blur(12px);
+ position:sticky;top:0;z-index:20;background:rgba(9,9,13,.92);
+ backdrop-filter:blur(16px);border-bottom:1px solid var(--line);
+ display:flex;align-items:center;justify-content:space-between;
+ padding:13px 5%;gap:12px
 }
-.logo{font-size:23px;letter-spacing:5px;color:var(--light)}
-.logo small{display:block;font:10px Arial;letter-spacing:3px;text-align:center;margin-top:5px}
-.head-actions{display:flex;align-items:center;gap:8px}
-.smallbtn{
- background:transparent;border:1px solid var(--line);
- color:var(--light);padding:9px 12px;border-radius:6px;
+.logo{font-size:23px;letter-spacing:4px;color:var(--gold)}
+.logo small{display:block;font-size:9px;letter-spacing:5px;text-align:center}
+.header-actions{display:flex;gap:8px;align-items:center}
+.small-btn,.menu-btn{
+ background:transparent;color:var(--gold2);
+ border:1px solid var(--line);border-radius:8px;padding:9px 12px
 }
 nav{
- display:none;position:absolute;right:4%;top:68px;
- width:min(330px,92vw);max-height:80vh;overflow:auto;
- padding:12px;background:#15120e;border:1px solid var(--line);
- border-radius:10px;box-shadow:0 20px 50px #000;
+ display:none;position:absolute;right:5%;top:65px;
+ background:#17151a;border:1px solid var(--line);
+ border-radius:12px;padding:12px;min-width:190px
 }
-nav.open{display:block}
+nav.open{display:grid;gap:6px}
 nav button{
- display:block;width:100%;text-align:left;padding:14px 10px;
- background:none;color:#f6ead1;border:0;border-bottom:1px solid #342a1d;
+ color:var(--text);background:transparent;border:0;
+ padding:12px;text-align:start;border-radius:7px
 }
-nav button:hover{color:var(--gold)}
-main{width:min(1050px,93%);margin:auto;padding:35px 0 75px}
-.view{display:none;animation:fade .45s ease}
-.view.active{display:block}
-@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-.hero{text-align:center;padding:65px 10px 45px}
-.eyebrow{font:11px Arial;letter-spacing:5px;color:var(--gold)}
-h1{font-size:clamp(38px,7vw,68px);font-weight:normal;color:var(--light);margin:18px 0}
-h2{font-size:clamp(27px,5vw,39px);font-weight:normal;color:var(--light)}
-h3{font-weight:normal;color:var(--light)}
-p{line-height:1.85;color:#e3d8c6}
-.subtitle{max-width:720px;margin:20px auto;color:var(--muted);font-size:17px}
-.goldline{width:90px;height:1px;background:var(--gold);margin:25px auto}
-.btn{
- display:inline-block;margin:7px;padding:14px 22px;
- background:linear-gradient(120deg,#a77b38,#f1dba0,#a77b38);
- color:#1b1308;border:0;border-radius:5px;font-weight:bold;
- letter-spacing:1px;
-}
-.btn.secondary{background:transparent;color:var(--light);border:1px solid var(--gold)}
-.btn:disabled{opacity:.5}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:15px}
-.card{
- background:linear-gradient(145deg,rgba(35,29,21,.96),rgba(14,13,12,.96));
- border:1px solid var(--line);border-radius:11px;padding:22px;
- min-height:145px;transition:.25s;cursor:pointer;
-}
-.card:hover{transform:translateY(-4px);border-color:var(--gold)}
-.symbol{font-size:27px;color:var(--gold)}
-.card p{font-size:14px;color:var(--muted)}
+nav button:hover{background:var(--panel);color:var(--gold2)}
+main{width:min(1050px,92%);margin:auto}
+.hero{text-align:center;padding:65px 10px 38px}
+.eyebrow{color:var(--gold);letter-spacing:5px;font-size:11px}
+h1{font-size:clamp(34px,6vw,61px);font-weight:normal;margin:15px 0}
+h2{font-size:29px;font-weight:normal;color:var(--gold2)}
+h3{font-weight:normal;color:var(--gold2)}
+.hero p{max-width:680px;margin:18px auto;color:var(--muted);line-height:1.8}
+.gold-line{height:1px;width:100px;background:var(--gold);margin:25px auto}
+.section{padding:35px 0;scroll-margin-top:85px}
 .panel{
  background:var(--panel);border:1px solid var(--line);
- border-radius:13px;padding:clamp(18px,4vw,32px);margin:20px 0;
+ border-radius:17px;padding:clamp(18px,4vw,32px);
+ box-shadow:0 15px 50px #0003
 }
-label{display:block;color:var(--light);margin:17px 0 8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:13px}
+label{display:block;color:var(--gold2);font-size:14px;margin:14px 0 7px}
 input,textarea,select{
- display:block;width:100%;padding:13px;background:#0b0b0a;
- color:#f8f2e7;border:1px solid #5a492f;border-radius:6px;
+ width:100%;background:#111117;border:1px solid #554832;
+ border-radius:9px;color:white;padding:13px;outline:none
 }
-textarea{min-height:110px;resize:vertical}
-select option{background:#15120e}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:15px}
-.note{font:12px/1.7 Arial,sans-serif;color:var(--muted)}
-.result{white-space:pre-line;line-height:2;font-size:16px}
-#photoPreview{display:none;max-width:100%;max-height:310px;margin:15px auto;border:1px solid var(--gold);border-radius:10px}
-#countdown{text-align:center;font-size:55px;color:var(--light)}
-.progress{height:5px;background:#302719;border-radius:8px;overflow:hidden}
-.progress div{height:100%;width:0;background:var(--gold);transition:width 1s}
-#readingStatus{text-align:center;min-height:30px;color:var(--muted)}
-.chatlog{display:flex;flex-direction:column;gap:14px;margin:20px 0}
-.bubble{padding:15px 18px;border-radius:12px;max-width:90%;line-height:1.8;white-space:pre-line}
-.elias{align-self:flex-start;background:#251d12;border:1px solid var(--line)}
-.visitor{align-self:flex-end;background:#49371e;color:#fff0d0}
-.bubble strong{display:block;color:var(--light);margin-bottom:5px}
-.typing{color:var(--gold);font-style:italic;min-height:25px}
-.hidden{display:none!important}
-.ar{direction:rtl;text-align:right;font-family:Tahoma,Arial,sans-serif}
-.ar nav button{text-align:right}
-.ar .bubble{direction:rtl}
-.ar .hero{text-align:center}
+textarea{min-height:110px;resize:vertical;line-height:1.6}
+input:focus,textarea:focus,select:focus{border-color:var(--gold)}
+.action{
+ border:1px solid var(--gold);background:linear-gradient(120deg,#b38a45,#e7cb8d);
+ color:#17120a;border-radius:9px;padding:13px 21px;
+ font-weight:bold;transition:.2s
+}
+.action:hover{transform:translateY(-2px);filter:brightness(1.1)}
+.secondary{
+ background:transparent;border:1px solid var(--line);
+ color:var(--gold2);border-radius:9px;padding:11px 16px
+}
+.hint{font-size:12px;color:var(--muted);line-height:1.6}
+.choice-row{display:flex;flex-wrap:wrap;gap:9px}
+.choice{
+ background:#17151b;color:var(--text);border:1px solid var(--line);
+ padding:11px 14px;border-radius:30px
+}
+.choice.active{background:#5b4728;color:#fff0c8;border-color:var(--gold)}
+#preview{max-width:220px;max-height:200px;display:none;margin-top:12px;border-radius:12px}
+#reading{display:none;margin-top:22px;line-height:1.85}
+.reading-part{padding:17px 0;border-bottom:1px solid var(--line)}
+.reading-part h3{margin:0 0 8px}
+#waiting{display:none;text-align:center;padding:30px 12px}
+.symbol-stage{position:relative;width:150px;height:150px;margin:10px auto 22px}
+.orbit{
+ position:absolute;inset:5px;border:1px solid #d8b46b88;
+ border-radius:50%;animation:spin 12s linear infinite
+}
+.orbit:before,.orbit:after{
+ content:"✦";position:absolute;color:var(--gold2);font-size:18px
+}
+.orbit:before{top:-10px;left:65px}
+.orbit:after{bottom:0;right:0}
+.orbit.two{inset:22px;animation:spin 8s linear infinite reverse;border-style:dashed}
+.palm-symbol{
+ position:absolute;inset:0;display:grid;place-items:center;
+ font-size:48px;color:var(--gold2);
+ text-shadow:0 0 25px #e6c27a88;animation:pulse 2s infinite
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{50%{transform:scale(1.12);text-shadow:0 0 38px #f4d99b}}
+.wait-message{font-size:19px;color:var(--gold2);min-height:58px;line-height:1.6}
+.wait-sub{color:var(--muted);font-size:13px}
+.progress{height:3px;background:#ffffff18;border-radius:8px;overflow:hidden;margin:22px auto;max-width:340px}
+.progress span{display:block;height:100%;width:0;background:var(--gold);transition:width .3s}
+#chatMessages{
+ height:350px;overflow-y:auto;padding:12px;
+ background:#09090d66;border:1px solid var(--line);border-radius:12px;
+ display:flex;flex-direction:column;gap:12px
+}
+.message{max-width:88%;padding:12px 15px;border-radius:13px;line-height:1.65;white-space:pre-wrap}
+.message.elias{align-self:flex-start;background:#332a20;border:1px solid #8c7043}
+.message.visitor{align-self:flex-end;background:#26313a;border:1px solid #52616d}
+.chat-controls{display:flex;gap:8px;margin-top:10px}
+.chat-controls textarea{min-height:55px}
+.chat-controls button{align-self:stretch}
+.game-card{
+ border:1px solid var(--line);border-radius:13px;padding:18px;
+ background:#ffffff08
+}
+.game-card p{color:var(--muted);line-height:1.6}
+.game-area{display:none;margin-top:15px;padding:18px;border:1px solid var(--line);border-radius:12px}
 .breath-circle{
- width:170px;height:170px;border-radius:50%;
- border:2px solid var(--gold);margin:35px auto;
- display:flex;align-items:center;justify-content:center;
- color:var(--light);font-size:19px;
- box-shadow:0 0 35px rgba(216,180,108,.2);
+ width:130px;height:130px;border-radius:50%;margin:25px auto;
+ background:radial-gradient(circle,#f1d49a,#96713d);
+ box-shadow:0 0 40px #d8b46b55;
+ animation:breathe 8s ease-in-out infinite
 }
-.breath-circle.animate{animation:breathe 8s ease-in-out infinite}
-@keyframes breathe{
- 0%,100%{transform:scale(.75);box-shadow:0 0 15px rgba(216,180,108,.12)}
- 50%{transform:scale(1.15);box-shadow:0 0 45px rgba(216,180,108,.4)}
-}
-footer{text-align:center;border-top:1px solid var(--line);padding:25px;color:var(--muted);font-size:12px}
+@keyframes breathe{0%,100%{transform:scale(.7)}50%{transform:scale(1.2)}}
+footer{text-align:center;padding:35px 15px;color:var(--muted);font-size:12px;border-top:1px solid var(--line);margin-top:50px}
+.hidden{display:none!important}
+.notice{font-size:12px;color:#c9bda9;line-height:1.7;margin-top:15px}
 @media(max-width:600px){
- header{padding:12px 3%}.logo{font-size:17px;letter-spacing:3px}
- .row{grid-template-columns:1fr}.hero{padding:40px 5px}
- main{width:94%}.bubble{max-width:97%}
+ header{padding:12px 4%}.logo{font-size:18px;letter-spacing:2px}
+ .hero{padding-top:45px}.chat-controls{flex-direction:column}
+ .chat-controls button{padding:13px}
 }
 </style>
 </head>
+<body data-theme="default">
 
-<body>
 <header>
- <div class="logo">ELIAS SPIRIT<small id="brandSub">HANDLESUNGEN · PERSÖNLICHE BEGLEITUNG</small></div>
- <div class="head-actions">
-  <button class="smallbtn" onclick="setLang('de')">DE</button>
-  <button class="smallbtn" onclick="setLang('ar')">AR</button>
-  <button class="smallbtn" onclick="toggleMenu()">☰</button>
+ <div class="logo">ELIAS SPIRIT<small>HANDLESUNGEN</small></div>
+ <div class="header-actions">
+  <button class="small-btn" id="languageButton" onclick="toggleLanguage()">AR</button>
+  <button class="menu-btn" onclick="toggleMenu()" aria-label="Menü">☰</button>
  </div>
  <nav id="menu">
-  <button onclick="show('home')" data-de="Startseite" data-ar="الرئيسية">Startseite</button>
-  <button onclick="show('palm')" data-de="Meine Handlesung" data-ar="قراءة الكف">Meine Handlesung</button>
-  <button onclick="show('chat')" data-de="Chat mit Elias" data-ar="الدردشة مع إلياس">Chat mit Elias</button>
-  <button onclick="show('calm')" data-de="Ruhe und neue Kraft" data-ar="راحة وهدوء">Ruhe und neue Kraft</button>
-  <button onclick="show('privacy')" data-de="Datenschutz" data-ar="الخصوصية">Datenschutz</button>
+  <button onclick="goTo('home')">Startseite</button>
+  <button onclick="goTo('handlesung')">Meine Handlesung</button>
+  <button onclick="goTo('chat')">Chat mit Elias</button>
+  <button onclick="goTo('games')">Spiele & Entspannung</button>
+  <button onclick="goTo('privacy')">Privatsphäre</button>
  </nav>
 </header>
 
 <main>
-<section id="home" class="view active">
- <div class="hero">
-  <div class="eyebrow" data-de="EIN PERSÖNLICHER MOMENT FÜR DICH" data-ar="لحظة خاصة إلك">EIN PERSÖNLICHER MOMENT FÜR DICH</div>
-  <h1>ELIAS SPIRIT</h1>
-  <div class="goldline"></div>
-  <p class="subtitle" data-de="Deine Hände erzählen eine symbolische Geschichte. Deine Fragen verdienen Aufmerksamkeit. Entdecke deine Handlesung und sprich mit Elias über das, was dich bewegt."
-  data-ar="إيديك إلها رموزها ومعانيها. وأسئلتك بتستاهل الاهتمام. اكتشف قراءة كفك واحكي مع إلياس عن كل شي شاغل بالك.">
-  Deine Hände erzählen eine symbolische Geschichte. Deine Fragen verdienen Aufmerksamkeit. Entdecke deine Handlesung und sprich mit Elias über das, was dich bewegt.</p>
-  <button class="btn" onclick="show('palm')" data-de="MEINE HANDLESUNG BEGINNEN" data-ar="بلّش قراءة كفك">MEINE HANDLESUNG BEGINNEN</button>
-  <button class="btn secondary" onclick="startChat()" data-de="MIT ELIAS SPRECHEN" data-ar="احكي مع إلياس">MIT ELIAS SPRECHEN</button>
- </div>
- <div class="grid">
-  <div class="card" onclick="show('palm')"><div class="symbol">✧</div><h3 data-de="Persönliche Handlesung" data-ar="قراءة كف خاصة">Persönliche Handlesung</h3><p data-de="Handlinien, Handform, Finger und viele Lebensbereiche." data-ar="خطوط الكف، شكل الإيد، الأصابع ومواضيع الحياة.">Handlinien, Handform, Finger und viele Lebensbereiche.</p></div>
-  <div class="card" onclick="startChat()"><div class="symbol">☾</div><h3 data-de="Gespräch mit Elias" data-ar="حديث مع إلياس">Gespräch mit Elias</h3><p data-de="Erzähle, was dich beschäftigt. Stelle Fragen und sortiere deine Gedanken." data-ar="احكي شو شاغل بالك واسأل ورتّب أفكارك.">Erzähle, was dich beschäftigt. Stelle Fragen und sortiere deine Gedanken.</p></div>
-  <div class="card" onclick="show('calm')"><div class="symbol">◇</div><h3 data-de="Eine ruhige Auszeit" data-ar="استراحة هادية">Eine ruhige Auszeit</h3><p data-de="Eine kleine Atemübung oder ein Moment zum Loslassen." data-ar="تمرين تنفّس بسيط أو لحظة لترتاح.">Eine kleine Atemübung oder ein Moment zum Loslassen.</p></div>
- </div>
+<section class="hero" id="home">
+ <div class="eyebrow" data-de="EIN MOMENT NUR FÜR DICH" data-ar="لحظة إلك وحدك">EIN MOMENT NUR FÜR DICH</div>
+ <h1>ELIAS SPIRIT</h1>
+ <div class="gold-line"></div>
+ <h2 data-de="Deine Hände. Deine Geschichte." data-ar="إيديك… وحكايتك.">Deine Hände. Deine Geschichte.</h2>
+ <p data-de="Nimm dir einen Augenblick. Entdecke eine symbolische Betrachtung deiner Handlinien und stelle die Fragen, die dich gerade beschäftigen. Elias begleitet dich mit Ruhe, Aufmerksamkeit und offenem Herzen."
+ data-ar="خد لحظة لإلك. اكتشف قراءة رمزية لخطوط إيدك، واسأل الأسئلة اللي شاغلة بالك. إلياس معك بهدوء واهتمام ومن قلب مفتوح.">
+ Nimm dir einen Augenblick. Entdecke eine symbolische Betrachtung deiner Handlinien und stelle die Fragen, die dich gerade beschäftigen. Elias begleitet dich mit Ruhe, Aufmerksamkeit und offenem Herzen.
+ </p>
+ <button class="action" onclick="goTo('handlesung')" data-de="Meine Handlesung beginnen" data-ar="بلّش قراءة إيدك">Meine Handlesung beginnen</button>
 </section>
 
-<section id="palm" class="view">
- <div class="eyebrow" data-de="DEINE HAND · DEINE GESCHICHTE" data-ar="إيدك · قصتك">DEINE HAND · DEINE GESCHICHTE</div>
- <h2 data-de="Deine persönliche Handlesung" data-ar="قراءة كفك الخاصة">Deine persönliche Handlesung</h2>
- <p data-de="Wähle deine Hand, lade ein Foto hoch und erzähle Elias, welche Lebensfragen dich beschäftigen."
- data-ar="اختار إيدك وحمّل صورة واحكي لإلياس عن الأسئلة اللي شاغلة بالك.">Wähle deine Hand, lade ein Foto hoch und erzähle Elias, welche Lebensfragen dich beschäftigen.</p>
+<section class="section" id="handlesung">
  <div class="panel">
-  <div class="row">
-   <div><label data-de="Dein Name (freiwillig)" data-ar="اسمك (اختياري)">Dein Name (freiwillig)</label><input id="name" maxlength="60" placeholder="Name"></div>
-   <div><label data-de="Welche Hand?" data-ar="أي إيد؟">Welche Hand?</label>
+  <div class="eyebrow">01 · DEINE HAND</div>
+  <h2 data-de="Deine persönliche Handlesung" data-ar="قراءة إيدك الشخصية">Deine persönliche Handlesung</h2>
+  <p class="hint" data-de="Wähle die Angaben, die du teilen möchtest. Du kannst auch ohne Foto fortfahren."
+  data-ar="اختار المعلومات اللي بتحب تشاركها. فيك تكمّل حتى بلا صورة.">Wähle die Angaben, die du teilen möchtest. Du kannst auch ohne Foto fortfahren.</p>
+
+  <div class="grid">
+   <div>
+    <label data-de="Wie dürfen wir dich nennen?" data-ar="شو بتحب نناديك؟">Wie dürfen wir dich nennen?</label>
+    <input id="visitorName" maxlength="50" placeholder="Dein Name">
+   </div>
+   <div>
+    <label data-de="Welche Hand möchtest du betrachten?" data-ar="أي إيد بدك نقرأ؟">Welche Hand möchtest du betrachten?</label>
     <select id="hand">
-     <option value="right" data-de="Rechte Hand" data-ar="الإيد اليمين">Rechte Hand</option>
-     <option value="left" data-de="Linke Hand" data-ar="الإيد الشمال">Linke Hand</option>
-     <option value="both" data-de="Beide Hände" data-ar="الإيدين">Beide Hände</option>
+     <option value="right">Rechte Hand</option>
+     <option value="left">Linke Hand</option>
+     <option value="both">Beide Hände</option>
     </select>
    </div>
   </div>
-  <label data-de="Handfoto hochladen" data-ar="حمّل صورة إيدك">Handfoto hochladen</label>
-  <input type="file" id="photo" accept="image/*">
-  <img id="photoPreview" alt="Handfoto Vorschau">
-  <p class="note" data-de="Die Vorschau bleibt in deinem Browser. Das Foto wird nicht übertragen. Diese kostenlose Version erkennt Linien nicht automatisch."
-  data-ar="الصورة بتضل بالمتصفح وما بتنرسل. هالنسخة المجانية ما بتتعرّف على الخطوط تلقائياً.">Die Vorschau bleibt in deinem Browser. Das Foto wird nicht übertragen. Diese kostenlose Version erkennt Linien nicht automatisch.</p>
 
-  <label data-de="Welcher Teil deiner Hand interessiert dich?" data-ar="أي جزء من إيدك بهمّك؟">Welcher Teil deiner Hand interessiert dich?</label>
+  <label data-de="Handfoto (freiwillig)" data-ar="صورة الإيد (اختياري)">Handfoto (freiwillig)</label>
+  <input type="file" id="handPhoto" accept="image/*">
+  <img id="preview" alt="Lokale Foto-Vorschau">
+  <p class="hint" data-de="Das Foto wird in dieser Version nur als Vorschau auf deinem Gerät angezeigt. Es findet keine automatische Bildanalyse statt."
+  data-ar="بهالنسخة الصورة بتنعرض عندك بس، وما في تحليل تلقائي للصورة.">Das Foto wird in dieser Version nur als Vorschau auf deinem Gerät angezeigt. Es findet keine automatische Bildanalyse statt.</p>
+
+  <label data-de="Welcher Bereich interessiert dich?" data-ar="أي موضوع بهمّك؟">Welcher Bereich interessiert dich?</label>
+  <div class="choice-row" id="topicChoices">
+   <button class="choice active" data-topic="love" onclick="chooseTopic(this,'love')">Liebe & Gefühle</button>
+   <button class="choice" data-topic="family" onclick="chooseTopic(this,'family')">Familie</button>
+   <button class="choice" data-topic="work" onclick="chooseTopic(this,'work')">Beruf & Geld</button>
+   <button class="choice" data-topic="sad" onclick="chooseTopic(this,'sad')">Sorgen & Trennung</button>
+   <button class="choice" data-topic="hope" onclick="chooseTopic(this,'hope')">Hoffnung & Selbstvertrauen</button>
+   <button class="choice" data-topic="new" onclick="chooseTopic(this,'new')">Neuanfang & Lebensweg</button>
+   <button class="choice" data-topic="travel" onclick="chooseTopic(this,'new')">Reisen & Veränderung</button>
+  </div>
+
+  <label data-de="Welche Linien oder Merkmale möchtest du betrachten?" data-ar="أي خطوط أو تفاصيل بدك نركّز عليها؟">Welche Linien oder Merkmale möchtest du betrachten?</label>
   <select id="line">
-   <option value="all" data-de="Die ganze Hand" data-ar="الإيد كلها">Die ganze Hand</option>
-   <option value="heart" data-de="Herzlinie" data-ar="خط القلب">Herzlinie</option>
-   <option value="head" data-de="Kopflinie" data-ar="خط العقل">Kopflinie</option>
-   <option value="life" data-de="Lebenslinie" data-ar="خط الحياة">Lebenslinie</option>
-   <option value="fate" data-de="Schicksalslinie" data-ar="خط القدر">Schicksalslinie</option>
-   <option value="fingers" data-de="Finger und Daumen" data-ar="الأصابع والإبهام">Finger und Daumen</option>
-   <option value="shape" data-de="Handform" data-ar="شكل الإيد">Handform</option>
+   <option value="whole">Die ganze Hand</option>
+   <option value="heart">Herzlinie</option>
+   <option value="head">Kopflinie</option>
+   <option value="life">Lebenslinie</option>
+   <option value="fate">Schicksalslinie</option>
+   <option value="fingers">Finger und Daumen</option>
+   <option value="shape">Handform</option>
   </select>
 
-  <label data-de="Dein wichtigstes Lebensthema" data-ar="أهم موضوع بحياتك">Dein wichtigstes Lebensthema</label>
-  <select id="topic">
-   <option value="love" data-de="Liebe und Gefühle" data-ar="الحب والمشاعر">Liebe und Gefühle</option>
-   <option value="partner" data-de="Partnerschaft und Beziehung" data-ar="العلاقة والشريك">Partnerschaft und Beziehung</option>
-   <option value="marriage" data-de="Ehe und Heirat" data-ar="الزواج والارتباط">Ehe und Heirat</option>
-   <option value="separation" data-de="Trennung und Loslassen" data-ar="الفراق والتخلّي">Trennung und Loslassen</option>
-   <option value="family" data-de="Familie und Kinder" data-ar="العيلة والأولاد">Familie und Kinder</option>
-   <option value="career" data-de="Beruf und Karriere" data-ar="الشغل والمستقبل المهني">Beruf und Karriere</option>
-   <option value="money" data-de="Geld und finanzielle Ziele" data-ar="المصاري والأهداف المالية">Geld und finanzielle Ziele</option>
-   <option value="health" data-de="Wohlbefinden und innere Balance" data-ar="الراحة والتوازن الداخلي">Wohlbefinden und innere Balance</option>
-   <option value="future" data-de="Zukunft und Lebensweg" data-ar="المستقبل وطريق الحياة">Zukunft und Lebensweg</option>
-   <option value="new" data-de="Neuanfang und Veränderung" data-ar="بداية جديدة وتغيير">Neuanfang und Veränderung</option>
-   <option value="travel" data-de="Reisen und neue Erfahrungen" data-ar="السفر وتجارب جديدة">Reisen und neue Erfahrungen</option>
-   <option value="friendship" data-de="Freundschaft und Vertrauen" data-ar="الصداقة والثقة">Freundschaft und Vertrauen</option>
-   <option value="confidence" data-de="Selbstvertrauen und Stärken" data-ar="الثقة بالنفس والقوة">Selbstvertrauen und Stärken</option>
-   <option value="decisions" data-de="Schwierige Entscheidungen" data-ar="القرارات الصعبة">Schwierige Entscheidungen</option>
-  </select>
+  <label data-de="Deine persönliche Frage" data-ar="سؤالك الشخصي">Deine persönliche Frage</label>
+  <textarea id="question" maxlength="1500" placeholder="Was beschäftigt dich gerade? Was möchtest du über deine Situation erfahren?"></textarea>
 
-  <label data-de="Was möchtest du über deine Hand wissen?" data-ar="شو حابب تعرف عن إيدك؟">Was möchtest du über deine Hand wissen?</label>
-  <textarea id="palmQuestion" maxlength="1500" placeholder="Schreibe deine Frage ..."></textarea>
-  <button class="btn" onclick="beginPalm()" data-de="MEINE HANDLESUNG STARTEN" data-ar="بلّش قراءة كفّي">MEINE HANDLESUNG STARTEN</button>
+  <p class="notice" data-de="Die Handlesung ist eine symbolische, traditionelle Reflexion und keine wissenschaftliche Vorhersage. Sie ersetzt keine medizinische, psychologische oder finanzielle Beratung."
+  data-ar="قراءة الكف هون رمزية وتأملية، مش تنبؤ علمي. وما بتستبدل استشارة طبية أو نفسية أو مالية.">Die Handlesung ist eine symbolische, traditionelle Reflexion und keine wissenschaftliche Vorhersage. Sie ersetzt keine medizinische, psychologische oder finanzielle Beratung.</p>
+
+  <button class="action" style="margin-top:20px;width:100%" onclick="startReading()" data-de="Elias soll meine Hand lesen" data-ar="إلياس، بلّش قراءة إيدي">Elias soll meine Hand lesen</button>
+
+  <div id="waiting">
+   <div class="symbol-stage">
+    <div class="orbit"></div><div class="orbit two"></div>
+    <div class="palm-symbol">✧ ☾ ✧</div>
+   </div>
+   <div class="eyebrow" data-de="EIN AUGENBLICK DER AUFMERKSAMKEIT" data-ar="لحظة من الاهتمام">EIN AUGENBLICK DER AUFMERKSAMKEIT</div>
+   <h2 data-de="Elias liest …" data-ar="إلياس عم يقرأ…">Elias liest …</h2>
+   <div class="wait-message" id="waitMessage">Ich nehme mir Zeit für deine Frage …</div>
+   <div class="wait-sub" id="waitSub">Deine Angaben werden zusammengestellt.</div>
+   <div class="progress"><span id="progressBar"></span></div>
+   <div class="hint" id="waitPercent">0 %</div>
+  </div>
+
+  <div id="reading" class="panel"></div>
  </div>
 </section>
 
-<section id="waiting" class="view">
- <div class="hero">
-  <div class="eyebrow">ELIAS SPIRIT</div>
-  <h2 data-de="Elias widmet sich deiner Handlesung" data-ar="إلياس عم يركّز على قراءة كفك">Elias widmet sich deiner Handlesung</h2>
-  <div id="countdown">20</div>
-  <div class="progress"><div id="bar"></div></div>
-  <p id="readingStatus">Ich nehme mir einen Moment für deine Frage …</p>
- </div>
-</section>
-
-<section id="palmResult" class="view">
- <div class="eyebrow" data-de="DEINE HANDLESUNG" data-ar="قراءة كفك">DEINE HANDLESUNG</div>
- <h2 data-de="Deine persönliche Deutung" data-ar="تفسيرك الخاص">Deine persönliche Deutung</h2>
+<section class="section" id="chat">
  <div class="panel">
-  <div id="palmText" class="result"></div>
-  <p class="note" data-de="Die Handlesung ist eine traditionelle, symbolische Deutung. Sie kann keine sichere Aussage über Zukunft, Gesundheit oder das Verhalten anderer Menschen liefern."
-  data-ar="قراءة الكف تفسير رمزي تقليدي. ما فيها تعطي تأكيد عن المستقبل أو الصحة أو تصرّفات الناس.">Die Handlesung ist eine traditionelle, symbolische Deutung. Sie kann keine sichere Aussage über Zukunft, Gesundheit oder das Verhalten anderer Menschen liefern.</p>
-  <button class="btn" onclick="startChat(true)" data-de="MEINE HANDLESUNG MIT ELIAS BESPRECHEN" data-ar="ناقش قراءة كفك مع إلياس">MEINE HANDLESUNG MIT ELIAS BESPRECHEN</button>
-  <button class="btn secondary" onclick="show('palm')" data-de="NEUE HANDLESUNG" data-ar="قراءة جديدة">NEUE HANDLESUNG</button>
+  <div class="eyebrow">02 · EIN OFFENES GESPRÄCH</div>
+  <h2 data-de="Chat mit Elias" data-ar="دردشة مع إلياس">Chat mit Elias</h2>
+  <p data-de="Du kannst über das sprechen, was dich bewegt – über deine Handlesung oder über deinen Alltag. Elias antwortet anhand seiner vorbereiteten Textbibliothek."
+  data-ar="فينا نحكي عن أي شي شاغل بالك، عن قراءة إيدك أو عن حياتك اليومية. إلياس بيردّ من خلال مكتبة النصوص المحضّرة.">Du kannst über das sprechen, was dich bewegt – über deine Handlesung oder über deinen Alltag. Elias antwortet anhand seiner vorbereiteten Textbibliothek.</p>
+  <div id="chatMessages">
+   <div class="message elias" data-de="Schön, dass du da bist. 🌟 Erzähl mir, was dich beschäftigt. Ich höre dir zu."
+   data-ar="أهلا فيك. 🌟 خبرني شو شاغل بالك. أنا هون وعم بسمعك.">Schön, dass du da bist. 🌟 Erzähl mir, was dich beschäftigt. Ich höre dir zu.</div>
+  </div>
+  <div class="chat-controls">
+   <textarea id="chatInput" maxlength="1500" placeholder="Schreib Elias, was dich beschäftigt …"></textarea>
+   <button class="action" onclick="sendChat()" data-de="Senden" data-ar="إرسال">Senden</button>
+  </div>
+  <p class="hint" data-de="Hinweis: Dieser Chat verwendet Schlüsselwörter und vorbereitete Antworten. Er ist keine echte KI und versteht nicht jede freie Frage."
+  data-ar="ملاحظة: هالدردشة بتستخدم كلمات مفتاحية وردود جاهزة. مش ذكاء اصطناعي حقيقي وما بتفهم كل سؤال حرّ.">Hinweis: Dieser Chat verwendet Schlüsselwörter und vorbereitete Antworten. Er ist keine echte KI und versteht nicht jede freie Frage.</p>
  </div>
 </section>
 
-<section id="chat" class="view">
- <div class="eyebrow">ELIAS SPIRIT · CHAT</div>
- <h2 data-de="Sprich mit Elias" data-ar="احكي مع إلياس">Sprich mit Elias</h2>
- <p data-de="Du kannst über alles sprechen, was dich beschäftigt. Du kannst auch Fragen zu deiner Handlesung stellen."
- data-ar="فِيك تحكي عن كل شي شاغل بالك، وكمان تسأل عن قراءة كفك.">Du kannst über alles sprechen, was dich beschäftigt. Du kannst auch Fragen zu deiner Handlesung stellen.</p>
+<section class="section" id="games">
  <div class="panel">
-  <div class="chatlog" id="chatLog" aria-live="polite"></div>
-  <div class="typing hidden" id="typing">Elias schreibt …</div>
-  <label data-de="Deine Nachricht an Elias" data-ar="رسالتك لإلياس">Deine Nachricht an Elias</label>
-  <textarea id="chatInput" maxlength="2000" placeholder="Schreibe Elias, was dich beschäftigt ..."></textarea>
-  <button class="btn" onclick="sendMessage()" data-de="NACHRICHT SENDEN" data-ar="إبعت الرسالة">NACHRICHT SENDEN</button>
-  <button class="btn secondary" onclick="show('calm')" data-de="ICH BRAUCHE EINE KLEINE AUSZEIT" data-ar="بدي استراحة صغيرة">ICH BRAUCHE EINE KLEINE AUSZEIT</button>
-  <button class="btn secondary" onclick="endChat()" data-de="GESPRÄCH BEENDEN" data-ar="إنهاء الحديث">GESPRÄCH BEENDEN</button>
+  <div class="eyebrow">03 · DEINE KLEINE AUSZEIT</div>
+  <h2 data-de="Wähle dein Spiel" data-ar="اختار لعبتك">Wähle dein Spiel</h2>
+  <p data-de="Manchmal tut es gut, kurz durchzuatmen und die Gedanken etwas ruhen zu lassen."
+  data-ar="أوقات بيكون منيح ناخد نفس ونريّح أفكارنا شوي.">Manchmal tut es gut, kurz durchzuatmen und die Gedanken etwas ruhen zu lassen.</p>
+  <div class="grid">
+   <div class="game-card">
+    <h3>🌬️ Atemreise</h3>
+    <p data-de="Folge dem ruhigen Rhythmus und gönn dir eine kleine Pause."
+    data-ar="امشي مع إيقاع النفس وخد استراحة صغيرة.">Folge dem ruhigen Rhythmus und gönn dir eine kleine Pause.</p>
+    <button class="secondary" onclick="openGame('breathing')">Spielen</button>
+   </div>
+   <div class="game-card">
+    <h3>✨ Glücksmomente</h3>
+    <p data-de="Sammle drei kleine Dinge, die heute gut waren."
+    data-ar="تذكّر تلات شغلات حلوة صارت معك اليوم.">Sammle drei kleine Dinge, die heute gut waren.</p>
+    <button class="secondary" onclick="openGame('moments')">Spielen</button>
+   </div>
+   <div class="game-card">
+    <h3>🫧 Gedankenblasen</h3>
+    <p data-de="Lass eine schwere Vorstellung los und wähle einen neuen Gedanken."
+    data-ar="خلّي فكرة تقيلة تروح واختار فكرة جديدة.">Lass eine schwere Vorstellung los und wähle einen neuen Gedanken.</p>
+    <button class="secondary" onclick="openGame('bubbles')">Spielen</button>
+   </div>
+   <div class="game-card">
+    <h3>🌟 Kleine Aufmunterung</h3>
+    <p data-de="Ziehe einen freundlichen Gedanken für deinen Tag."
+    data-ar="اختار فكرة حلوة ترافقك اليوم.">Ziehe einen freundlichen Gedanken für deinen Tag.</p>
+    <button class="secondary" onclick="openGame('thought')">Spielen</button>
+   </div>
+  </div>
+
+  <div id="breathing" class="game-area">
+   <h3>Atemreise</h3>
+   <div class="breath-circle"></div>
+   <p style="text-align:center">Einatmen … ausatmen … ganz in deinem Tempo.</p>
+   <button class="secondary" onclick="closeGames()">Spiel schließen</button>
+  </div>
+  <div id="moments" class="game-area">
+   <h3>Deine drei Glücksmomente</h3>
+   <textarea id="momentInput" placeholder="1. Etwas Schönes …&#10;2. Ein kleiner Erfolg …&#10;3. Ein Mensch oder Moment …"></textarea>
+   <button class="secondary" onclick="showEncouragement()">Fertig</button>
+   <p id="momentReply"></p>
+   <button class="secondary" onclick="closeGames()">Spiel schließen</button>
+  </div>
+  <div id="bubbles" class="game-area">
+   <h3>Gedankenblasen</h3>
+   <p>Wähle einen Gedanken, den du heute etwas leichter nehmen möchtest.</p>
+   <div class="choice-row">
+    <button class="choice" onclick="bubbleChoice(this)">Ich muss alles sofort lösen.</button>
+    <button class="choice" onclick="bubbleChoice(this)">Ich darf Fehler machen.</button>
+    <button class="choice" onclick="bubbleChoice(this)">Ich darf eine Pause brauchen.</button>
+    <button class="choice" onclick="bubbleChoice(this)">Ich kann Schritt für Schritt gehen.</button>
+   </div>
+   <p id="bubbleReply"></p>
+   <button class="secondary" onclick="closeGames()">Spiel schließen</button>
+  </div>
+  <div id="thought" class="game-area">
+   <h3>Ein Gedanke für dich</h3>
+   <p id="thoughtText">Manchmal beginnt Veränderung mit einem einzigen freundlichen Schritt zu dir selbst. 🌟</p>
+   <button class="secondary" onclick="newThought()">Neuen Gedanken ziehen</button>
+   <button class="secondary" onclick="closeGames()">Spiel schließen</button>
+  </div>
  </div>
 </section>
 
-<section id="calm" class="view">
- <div class="hero">
-  <div class="eyebrow" data-de="EIN MOMENT ZUM DURCHATMEN" data-ar="لحظة لتاخد نفس">EIN MOMENT ZUM DURCHATMEN</div>
-  <h2 data-de="Du darfst kurz zur Ruhe kommen." data-ar="فِيك ترتاح شوي.">Du darfst kurz zur Ruhe kommen.</h2>
-  <p class="subtitle" data-de="Du musst nicht alles auf einmal lösen. Nimm dir einen Augenblick nur für dich."
-  data-ar="مش ضروري تحل كل شي مرة وحدة. خد لحظة صغيرة لإلك.">Du musst nicht alles auf einmal lösen. Nimm dir einen Augenblick nur für dich.</p>
-  <div class="breath-circle" id="breathCircle"><span id="breathText">Atmen</span></div>
-  <p id="breathInstruction" data-de="Wenn du möchtest: Atme langsam ein, wenn der Kreis größer wird, und ruhig aus, wenn er kleiner wird."
-  data-ar="إذا بتحب، خد نفس بهدوء لما الدائرة تكبر وطلّع النفس لما تصغر.">Wenn du möchtest: Atme langsam ein, wenn der Kreis größer wird, und ruhig aus, wenn er kleiner wird.</p>
-  <button class="btn" id="breathButton" onclick="toggleBreathing()" data-de="ATEMÜBUNG STARTEN" data-ar="بلّش تمرين التنفّس">ATEMÜBUNG STARTEN</button>
-  <button class="btn secondary" onclick="show('chat')" data-de="ZURÜCK ZU ELIAS" data-ar="ارجع لإلياس">ZURÜCK ZU ELIAS</button>
- </div>
+<section class="section" id="privacy">
  <div class="panel">
-  <h3 data-de="Drei kleine gute Dinge" data-ar="تلات شغلات حلوة صغيرة">Drei kleine gute Dinge</h3>
-  <p data-de="Manchmal hilft es, den Blick für einen Moment auf kleine Dinge zu richten. Was war heute angenehm? Was hast du geschafft? Wer oder was hat dir gutgetan?"
-  data-ar="أوقات بيساعد ننتبه لشغلات صغيرة حلوة. شو كان منيح اليوم؟ شو قدرت تعمل؟ مين أو شو ريّحك؟">Manchmal hilft es, den Blick für einen Moment auf kleine Dinge zu richten. Was war heute angenehm? Was hast du geschafft? Wer oder was hat dir gutgetan?</p>
-  <textarea id="goodThings" placeholder="Drei kleine Dinge ..."></textarea>
-  <button class="btn secondary" onclick="clearGoodThings()" data-de="EINTRÄGE LÖSCHEN" data-ar="امسح المكتوب">EINTRÄGE LÖSCHEN</button>
- </div>
-</section>
-
-<section id="privacy" class="view">
- <div class="eyebrow" data-de="DEINE PRIVATSPHÄRE" data-ar="خصوصيتك">DEINE PRIVATSPHÄRE</div>
- <h2 data-de="Datenschutz und Transparenz" data-ar="الخصوصية والوضوح">Datenschutz und Transparenz</h2>
- <div class="panel">
-  <p data-de="Diese Version verarbeitet deine Eingaben im Browser. Der Code überträgt keine Namen, Fragen oder Fotos an einen Server und speichert sie nicht dauerhaft."
-  data-ar="هالنسخة بتعالج المعلومات بالمتصفح. الكود ما بيبعت الأسماء أو الأسئلة أو الصور لسيرفر وما بيخزّنها بشكل دائم.">Diese Version verarbeitet deine Eingaben im Browser. Der Code überträgt keine Namen, Fragen oder Fotos an einen Server und speichert sie nicht dauerhaft.</p>
-  <p data-de="Die Antworten im Chat werden anhand von Themen und Schlüsselwörtern aus vorbereiteten Texten ausgewählt. Das ist keine echte KI. Die Handfoto-Vorschau ist keine automatische Bildanalyse."
-  data-ar="أجوبة الدردشة بتنعرض حسب المواضيع والكلمات المفتاحية من نصوص محضّرة. هيدا مش ذكاء اصطناعي حقيقي. ومعاينة صورة الإيد مش تحليل تلقائي للصورة.">Die Antworten im Chat werden anhand von Themen und Schlüsselwörtern aus vorbereiteten Texten ausgewählt. Das ist keine echte KI. Die Handfoto-Vorschau ist keine automatische Bildanalyse.</p>
-  <button class="btn secondary" onclick="clearAll()" data-de="MEINE EINGABEN LÖSCHEN" data-ar="امسح معلوماتي">MEINE EINGABEN LÖSCHEN</button>
+  <div class="eyebrow">04 · PRIVATSPHÄRE</div>
+  <h2>Deine Privatsphäre</h2>
+  <p class="hint">Diese HTML-Version sendet keine Fragen oder Fotos an einen Server. Das ausgewählte Foto wird nur lokal als Vorschau angezeigt. Beim Neuladen der Seite werden die Eingaben nicht gespeichert.</p>
+  <button class="secondary" onclick="clearData()">Meine Eingaben löschen</button>
  </div>
 </section>
 </main>
 
 <footer>
- ELlAS SPIRIT ✧
- <p data-de="Handlesungen · Persönliche Gespräche · Neue Perspektiven"
- data-ar="قراءة كف · أحاديث شخصية · نظرات جديدة">Handlesungen · Persönliche Gespräche · Neue Perspektiven</p>
+ <div class="logo">ELIAS SPIRIT</div>
+ <p>Eine symbolische Handlesung – mit Ruhe, Respekt und Offenheit.</p>
+ <p>© ELIAS SPIRIT</p>
 </footer>
 
 <script>
-const T={
-de:{
- wait:[
- "Ich nehme mir einen Moment für deine Hand und deine Frage …",
- "Ich ordne die Themen deiner Handlesung …",
- "Ich betrachte die traditionellen Bedeutungen der Handlinien …",
- "Ich bereite deine persönliche symbolische Deutung vor …",
- "Einen Augenblick noch. Deine Frage steht im Mittelpunkt …"
+let currentTopic="love";
+let currentLang="de";
+let readingTimer=null;
+
+const waitMessages={
+ de:[
+  ["Ich nehme mir einen Moment Zeit und gehe deine Angaben in Ruhe durch …","Deine Frage steht im Mittelpunkt."],
+  ["Ich betrachte das gewählte Thema aus verschiedenen Blickwinkeln.","Jede Lebenssituation verdient Aufmerksamkeit."],
+  ["Mir ist wichtig, deine Frage nicht vorschnell einzuordnen.","Ein ruhiger Blick hilft manchmal, neue Gedanken zu finden."],
+  ["Ich schaue mir die ausgewählten Handlinien und Merkmale an …","Die Texte werden passend zu deiner Auswahl zusammengestellt."],
+  ["Ich verbinde deine Frage mit dem gewählten Lebensbereich.","Ich möchte dir eine verständliche und respektvolle Antwort geben."],
+  ["Noch einen kleinen Augenblick …","Eine persönliche Reflexion braucht einen ruhigen Moment."],
+  ["Ich ordne die Gedanken und bereite deine Handlesung vor.","Gleich kannst du deine Lesung entdecken."]
  ],
- intro:"Hallo. Schön, dass du hier bist. Du kannst mir in deinen eigenen Worten erzählen, was dich beschäftigt. Ich höre zu und wir schauen gemeinsam auf deine Frage.",
- line:{
- all:"In der traditionellen Handlesekunst werden die Handfläche, ihre Form, die Finger und mehrere Hauptlinien gemeinsam betrachtet. Keine einzelne Linie erzählt eine ganze Lebensgeschichte. Die Deutung wird deshalb als Zusammenspiel verschiedener symbolischer Themen verstanden.",
- heart:"Die Herzlinie wird in der Handlesekunst traditionell mit Gefühlen, Nähe und der Art verbunden, wie ein Mensch Beziehungen erlebt. Als Reflexionsfrage kann sie dich einladen, darüber nachzudenken, was du in einer Beziehung brauchst: Vertrauen, Zuneigung, Freiraum, Ehrlichkeit oder Verlässlichkeit.",
- head:"Die Kopflinie wird traditionell mit Denken, Entscheidungen und persönlicher Herangehensweise verbunden. Sie kann als Anlass dienen, über deine Denkweise nachzudenken: Entscheidest du eher spontan oder nach gründlicher Überlegung? Gibst du deinen eigenen Ideen genügend Raum?",
- life:"Die Lebenslinie wird traditionell mit Vitalität, Lebensrhythmus und Veränderungen verbunden. Wichtig: Sie sagt weder die Lebensdauer noch den Gesundheitszustand eines Menschen voraus. Symbolisch kann sie dazu anregen, über Energie, Erholung, Belastungen und persönliche Lebensphasen nachzudenken.",
- fate:"Die Schicksalslinie wird in der traditionellen Handlesekunst mit Lebensrichtung, Beruf und äußeren Einflüssen in Verbindung gebracht. Sie kann eine Reflexion darüber anregen, welche Entscheidungen du selbst triffst und wo Erwartungen anderer deinen Weg beeinflussen.",
- fingers:"Finger und Daumen werden in der Handlesekunst symbolisch mit Ausdruck, Geschicklichkeit, Willenskraft und persönlichem Stil verbunden. Du kannst überlegen, welche Fähigkeiten du gern einsetzt und welche Seiten deiner Persönlichkeit mehr Raum bekommen sollten.",
- shape:"Die Handform wird traditionell symbolisch mit Temperament, Interessen und Herangehensweisen verbunden. Sie ist kein wissenschaftlicher Persönlichkeitstest. Als Denkanstoß kann sie helfen, deine Stärken, Vorlieben und Bedürfnisse bewusster wahrzunehmen."
- },
- topic:{
- love:"Liebe und Gefühle können viele Fragen berühren: Vertrauen, Sehnsucht, Nähe, Enttäuschung und die Hoffnung auf eine erfüllende Verbindung. Eine hilfreiche Frage ist: Fühlst du dich in deinen Beziehungen gesehen, respektiert und frei, du selbst zu sein?",
- partner:"In einer Partnerschaft zählen nicht nur Gefühle, sondern auch Verhalten, Respekt und Kommunikation. Überlege, was du brauchst, um dich sicher und ernst genommen zu fühlen. Ein offenes Gespräch kann helfen, Vermutungen durch konkrete Fragen zu ersetzen.",
- marriage:"Beim Thema Ehe und Heirat können Wünsche, Erwartungen, gemeinsame Werte und praktische Lebensfragen eine Rolle spielen. Es ist hilfreich, nicht nur an den großen Moment zu denken, sondern auch daran, wie ihr im Alltag miteinander umgehen möchtet.",
- separation:"Eine Trennung kann Trauer, Wut, Zweifel und Erleichterung gleichzeitig auslösen. Du musst deine Gefühle nicht beschleunigen. Kleine Schritte, Unterstützung und klare Grenzen können helfen, wieder mehr Stabilität zu finden.",
- family:"Familienbeziehungen können liebevoll und gleichzeitig schwierig sein. Du darfst verbunden bleiben und trotzdem Grenzen setzen. Es kann helfen, zwischen deiner Verantwortung und der Verantwortung anderer zu unterscheiden.",
- career:"Berufliche Fragen betreffen oft Sicherheit, Anerkennung und persönliche Entwicklung. Schreibe auf, was dir wichtig ist: Sinn, Einkommen, Zeit, Team, Selbstständigkeit oder neue Herausforderungen. Daraus kann ein konkreter nächster Schritt entstehen.",
- money:"Finanzielle Sorgen verdienen einen ruhigen und sachlichen Blick. Eine Übersicht über Einnahmen, feste Ausgaben, offene Verpflichtungen und mögliche Unterstützung kann helfen, aus einem diffusen Gefühl einen bearbeitbaren Plan zu machen.",
- health:"Beim Wohlbefinden können Erholung, Stress, Schlaf und Unterstützung wichtig sein. Eine Handlesung kann keine Krankheit erkennen oder medizinische Beratung ersetzen. Wenn dich Beschwerden belasten, wende dich bitte an eine medizinische Fachperson.",
- future:"Die Zukunft ist nicht vollständig festgelegt. Du kannst deine Wünsche, Werte und Möglichkeiten betrachten und überlegen, welche Entscheidungen heute zu deinem gewünschten Leben beitragen könnten.",
- new:"Ein Neuanfang muss nicht mit einem großen Schritt beginnen. Manchmal reicht es, eine Gewohnheit zu verändern, ein Gespräch zu führen oder eine kleine Entscheidung bewusst zu treffen.",
- travel:"Reisen und Veränderungen können neue Erfahrungen und Perspektiven eröffnen. Überlege, was du dir davon erhoffst und welche praktischen Voraussetzungen du dafür schaffen möchtest.",
- friendship:"Freundschaft lebt von gegenseitigem Interesse, Vertrauen und Respekt. Wenn dich etwas verletzt, darfst du es ansprechen. Achte darauf, ob beide Seiten bereit sind, einander zuzuhören.",
- confidence:"Selbstvertrauen wächst oft durch kleine Erfahrungen: eine Grenze setzen, eine Aufgabe bewältigen oder die eigene Meinung aussprechen. Erinnere dich an Situationen, in denen du bereits schwierige Dinge geschafft hast.",
- decisions:"Bei schwierigen Entscheidungen hilft es, die Möglichkeiten aufzuschreiben und ihre Folgen realistisch zu betrachten. Was ist dir wichtig? Was kannst du beeinflussen? Welche Information fehlt dir noch?"
- },
- replies:[
- "Danke, dass du mir das erzählst. Ich möchte dein Anliegen nicht einfach mit einem allgemeinen Satz beantworten. Lass uns zuerst herausfinden, welcher Teil der Situation dich gerade am stärksten belastet.",
- "Ich kann verstehen, dass dich das beschäftigt. Deine Gefühle verdienen Aufmerksamkeit. Gleichzeitig können wir schauen, welcher kleine Schritt dir wieder etwas Handlungsspielraum gibt.",
- "Du musst nicht alles heute lösen. Vielleicht können wir die Situation in kleinere Teile aufteilen. Was davon ist dringend, und was darf noch etwas Zeit bekommen?",
- "Es ist wichtig, dass du deine eigenen Bedürfnisse nicht vergisst. Verständnis für andere zu haben bedeutet nicht, dass du alles hinnehmen musst.",
- "Ich möchte dir Hoffnung machen, ohne dir etwas zu versprechen, das niemand sicher wissen kann. Es gibt oft mehr als einen möglichen nächsten Schritt.",
- "Danke für deine Offenheit. Was du beschreibst, klingt nach einer Situation, in der Klarheit und Unterstützung wichtig sein könnten. Du musst damit nicht allein bleiben."
- ],
- questions:[
- "Was belastet dich daran im Moment am meisten?",
- "Was würdest du dir wünschen, wenn du deine Bedürfnisse ganz ehrlich aussprechen könntest?",
- "Was hast du bisher versucht, und was hat dir dabei geholfen oder nicht geholfen?",
- "Welche Veränderung würde dir in den nächsten Tagen etwas Erleichterung bringen?",
- "Gibt es jemanden, mit dem du offen und sicher über diese Situation sprechen kannst?",
- "Was wäre ein kleiner Schritt, den du selbst beeinflussen kannst?"
- ],
- advice:[
- "Versuche, die Situation in drei Teile aufzuteilen: Was ist passiert? Was fühlst du? Was brauchst du jetzt? Diese Unterscheidung kann helfen, klarer zu sehen.",
- "Schreibe eine konkrete Bitte auf, die du einer anderen Person mitteilen möchtest. Verwende möglichst klare Worte und beschreibe, was du brauchst.",
- "Wenn du dich überfordert fühlst, konzentriere dich zunächst auf eine kleine Aufgabe. Du musst nicht alle Probleme gleichzeitig lösen.",
- "Überlege, welche Grenze dir guttun würde. Eine respektvolle Grenze schützt deine Bedürfnisse und kann Missverständnisse verringern.",
- "Wenn die Situation schwer auf dir lastet, suche dir eine vertraute Person oder professionelle Unterstützung. Hilfe anzunehmen ist ein aktiver Schritt."
- ],
- closing:"Ich bin gern weiter mit dir im Gespräch. Du kannst mir mehr erzählen, eine andere Frage stellen oder wir schauen uns deine Handlesung gemeinsam genauer an."
-},
-ar:{
- wait:[
- "عم ركّز شوي على إيدك وعلى سؤالك …",
- "عم رتّب المواضيع الخاصة بقراءة كفك …",
- "عم راجع المعاني التقليدية لخطوط الكف …",
- "عم حضّرلك تفسير رمزي خاص …",
- "لحظة بعد، سؤالك هو الأساس …"
- ],
- intro:"أهلاً فيك. منيح إنك هون. فيك تحكيلي بطريقتك عن كل شي شاغل بالك. أنا بسمعك ومنفكّر سوا بالموضوع.",
- line:{
- all:"بقراءة الكف التقليدية، منطلع على شكل الإيد وخطوطها والأصابع سوا. ما في خط واحد بيحكي قصة حياة كاملة. التفسير هون رمزي وبيساعدك تتأمل بتجاربك وصفاتك.",
- heart:"خط القلب بالتقاليد بيرتبط رمزياً بالمشاعر والقرب والعلاقات. فيك تسأل حالك: شو بتحتاج بالعلاقة؟ ثقة، حنان، مساحة، صراحة أو استقرار؟",
- head:"خط العقل بيرتبط رمزياً بطريقة التفكير واتخاذ القرارات. جرّب تفكّر إذا بتقرّر بسرعة أو بعد دراسة، وإذا بتعطي أفكارك الخاصة المساحة الكافية.",
- life:"خط الحياة بالتقاليد بيرتبط رمزياً بالحيوية وإيقاع الحياة والتغييرات. ما بيحدّد عمر الإنسان ولا بيكشف وضعه الصحي. ممكن يكون مدخل للتفكير بالراحة والطاقة والضغوط.",
- fate:"خط القدر بيرتبط تقليدياً بطريق الحياة والشغل والتأثيرات الخارجية. فيك تتأمل بأي قرارات بإيدك وأي توقعات من الناس عم تأثر على طريقك.",
- fingers:"الأصابع والإبهام بيرتبطوا رمزياً بالتعبير والمهارة والإرادة والطريقة الخاصة بكل شخص. فكّر بأي مواهب بتحب تستعملها وأي جوانب من شخصيتك بدها مساحة أكبر.",
- shape:"شكل الإيد بالتقاليد إلو معاني رمزية عن الطباع والاهتمامات. مش اختبار علمي للشخصية، بس ممكن يساعدك تفكّر بنقاط قوتك واحتياجاتك."
- },
- topic:{
- love:"الحب والمشاعر فيهن أسئلة كتيرة: الثقة، الاشتياق، القرب، الخيبة والأمل بعلاقة مريحة. اسأل حالك: بتحس إنك مسموع ومقدّر ومرتاح تكون على طبيعتك؟",
- partner:"العلاقة مش بس مشاعر، كمان تصرّفات واحترام وحوار. فكّر شو بتحتاج حتى تحس بالأمان والتقدير. الحكي الواضح ممكن يخفف التخمين.",
- marriage:"بالزواج في أمنيات وتوقعات وقيم مشتركة وتفاصيل يومية. مش بس المهم المناسبة، كمان كيف بدكن تتعاملوا مع بعض بالحياة اليومية.",
- separation:"الفراق ممكن يجيب حزن وغضب وتردد وحتى راحة بنفس الوقت. مش لازم تستعجل مشاعرك. خطوات صغيرة ودعم وحدود واضحة ممكن يساعدوك ترجع تستقر.",
- family:"العلاقات العائلية ممكن يكون فيها محبة وصعوبات بنفس الوقت. فيك تحب عيلتك وتحط حدود. حاول تميّز بين مسؤوليتك ومسؤولية غيرك.",
- career:"الشغل بيرتبط بالأمان والتقدير والتطور. اكتب شو الأهم إلك: المعنى، الدخل، الوقت، الفريق أو التحدي الجديد. من هون فيك تحدد خطوة عملية.",
- money:"القلق المالي بحاجة لنظرة هادية وواضحة. سجّل الدخل والمصاريف والالتزامات والمساعدة الممكنة. هيك بيتحوّل القلق لخطة قابلة للتعامل معها.",
- health:"الراحة والعافية ممكن يرتبطوا بالنوم والضغط والدعم. قراءة الكف ما بتشخّص أمراض وما بتستبدل رأي الطبيب. إذا في أعراض عم تزعجك، احكي مع مختص صحي.",
- future:"المستقبل مش مكتوب بالتفصيل. فيك تفكّر بأمنياتك وقيمك والخيارات المتاحة، وبالقرارات اللي ممكن تقرّبك من الحياة اللي بدك ياها.",
- new:"البداية الجديدة مش ضروري تكون خطوة كبيرة. أوقات بتبلّش بعادة مختلفة أو حوار أو قرار صغير وواضح.",
- travel:"السفر والتغيير ممكن يفتحوا تجارب ونظرات جديدة. فكّر شو بتتمنى من هالتجربة وشو التحضيرات العملية اللي بتحتاجها.",
- friendship:"الصداقة بتحتاج اهتمام متبادل وثقة واحترام. إذا شي زعجك، من حقك تحكي عنه. انتبه إذا الطرفين مستعدين يسمعوا بعض.",
- confidence:"الثقة بالنفس بتكبر من تجارب صغيرة: تحط حد، تنجز مهمة أو تعبّر عن رأيك. تذكّر مواقف قدرت فيها تتجاوز صعوبات.",
- decisions:"بالقرارات الصعبة، اكتب الخيارات والنتائج الممكنة بواقعية. شو المهم إلك؟ شو بإيدك؟ وأي معلومة بعدها ناقصتك؟"
- },
- replies:[
- "شكراً إنك خبرتني. ما بدي جاوبك بكلام عام وبس. خلّينا نفهم أي جزء من الوضع عم يتعبك أكتر شي هلّق.",
- "بفهم إن الموضوع شاغل بالك. مشاعرك بتستاهل الاهتمام. وبنفس الوقت فينا نشوف خطوة صغيرة ترجعلك شوي من القدرة على التصرّف.",
- "مش ضروري تحل كل شي اليوم. فينا نقسّم الموضوع لأجزاء أصغر. شو المستعجل وشو فينا نعطيه وقت؟",
- "مهم ما تنسى احتياجاتك. إنك تتفهّم غيرك ما بيعني إنك لازم تقبل بكل شي.",
- "بدي أعطيك أمل من دون وعود ما حدا بيقدر يضمنها. غالباً في أكتر من خطوة ممكنة.",
- "شكراً على صراحتك. من كلامك واضح إنك بحاجة لوضوح ودعم. مش ضروري تواجه هالشي لحالك."
- ],
- questions:[
- "شو أكتر نقطة عم تتعبك بهالموضوع هلّق؟",
- "شو بتتمنى لو قدرت تعبّر عن احتياجاتك بصراحة؟",
- "شو جرّبت تعمل لحد هلّق؟ وشو ساعدك أو ما ساعدك؟",
- "أي تغيير صغير ممكن يريحك بالأيام الجاية؟",
- "في حدا بتثق فيه وفِيك تحكي معه بصراحة؟",
- "شو خطوة صغيرة بعدها بإيدك تعملها؟"
- ],
- advice:[
- "جرّب تقسّم الموضوع لتلات أجزاء: شو صار؟ شو حاسس؟ وشو بحاجة إلو هلّق؟ هالتمييز بيساعدك تشوف الصورة أوضح.",
- "اكتب طلب واضح بتحب تقوله للشخص التاني. حاول تشرح شو بحاجة إلو بكلمات بسيطة.",
- "إذا حاسس حالك مضغوط، ركّز على مهمة صغيرة أولاً. مش لازم تحل كل المشاكل مرة وحدة.",
- "فكّر بأي حدود ممكن تريحك. الحدود الواضحة بتحمي احتياجاتك وبتخفف سوء الفهم.",
- "إذا الحمل صار تقيل عليك، احكي مع شخص بتثق فيه أو مختص. طلب المساعدة خطوة قوة."
- ],
- closing:"أنا موجود نكمّل الحديث. فيك تخبرني أكتر، تسأل سؤال جديد أو منرجع نفصّل بقراءة كفك سوا."
-}
+ ar:[
+  ["عم باخد لحظة وعم راجع المعلومات بهدوء…","سؤالك هو المهم."],
+  ["عم شوف الموضوع من أكتر من زاوية.","كل وضع بالحياة بيستاهل اهتمام."],
+  ["ما بدي استعجل بالحكم على سؤالك.","أوقات النظرة الهادية بتفتح أفكار جديدة."],
+  ["عم راجع الخطوط والتفاصيل اللي اخترتها…","عم جهّز النصوص حسب اختياراتك."],
+  ["عم اربط سؤالك بالموضوع اللي اخترته.","بدي تكون الإجابة واضحة ومحترمة."],
+  ["بعد لحظة صغيرة…","خلّينا ناخد وقتنا شوي."],
+  ["عم رتّب الأفكار وحضّر قراءة إيدك.","بعد شوي بتشوف القراءة."]
+ ]
 };
 
-let lang="de",timer=null,breathing=false,breathTimer=null;
-let currentTopic="love",currentLine="all",currentQuestion="";
-let conversationCount=0;
+const library={
+ love:{
+  title:"Liebe, Gefühle und Begegnungen",
+  intro:"Liebe ist nicht nur die Frage, ob jemand bleibt. Sie berührt auch Vertrauen, gegenseitigen Respekt, Nähe, Grenzen und die Fähigkeit, sich selbst nicht zu verlieren.",
+  texts:[
+   "In einer symbolischen Handlesung wird die Herzlinie traditionell mit Gefühlen, Zuneigung und der Art verbunden, wie ein Mensch Nähe erlebt. Sie kann als Anlass dienen, über deine Wünsche und Bedürfnisse nachzudenken.",
+   "Vielleicht wünschst du dir gerade mehr Klarheit. Es kann helfen, nicht nur auf Worte zu achten, sondern auch auf beständiges Verhalten. Respekt, Ehrlichkeit und Verlässlichkeit zeigen sich häufig im Alltag.",
+   "Wenn du auf jemanden wartest, darfst du gleichzeitig dein eigenes Leben weiterführen. Deine Freude, deine Freundschaften und deine Pläne müssen nicht auf Pause stehen.",
+   "Eine Beziehung wird nicht dadurch wertvoll, dass du dich ständig anpasst. Du darfst Bedürfnisse aussprechen und Grenzen setzen. Eine gute Verbindung lässt Raum für beide Menschen.",
+   "Wenn Gefühle unklar sind, kann ein ruhiges Gespräch mehr bringen als viele Vermutungen. Frage dich, was du wirklich wissen möchtest und welche Antwort du brauchst, um deinen nächsten Schritt zu wählen."
+  ],
+  question:"Was wäre für dich im Moment ein Zeichen von echter Nähe: mehr Zeit, ehrliche Worte, Verlässlichkeit oder eine klare Entscheidung?"
+ },
+ family:{
+  title:"Familie und Verbundenheit",
+  intro:"Familie kann Geborgenheit bedeuten, aber auch Erwartungen, Missverständnisse und schwierige Gefühle mit sich bringen. Deine eigenen Bedürfnisse dürfen darin ebenfalls Platz haben.",
+  texts:[
+   "Die symbolische Betrachtung der Hand kann ein Impuls sein, über deine Rolle in der Familie nachzudenken: Was gibst du anderen, und was brauchst du selbst?",
+   "Du musst nicht jedes Problem allein lösen. Verantwortung zu teilen ist kein Zeichen von Schwäche. Manchmal beginnt Entlastung mit einem ehrlichen Satz.",
+   "Unterschiedliche Meinungen müssen nicht bedeuten, dass keine Liebe vorhanden ist. Gleichzeitig darfst du dich schützen, wenn Gespräche verletzend werden.",
+   "Kleine verlässliche Gesten können Beziehungen stärken. Ein offenes Gespräch, ein gemeinsamer Moment oder eine klare Grenze können mehr bewirken als große Versprechen."
+  ],
+  question:"Gibt es in deiner Familie etwas, das du gern ansprechen würdest, aber bisher nicht in Worte fassen konntest?"
+ },
+ work:{
+  title:"Beruf, Arbeit und finanzielle Gedanken",
+  intro:"Berufliche Entwicklung besteht oft aus vielen kleinen Entscheidungen. Eine Handlesung kann keine beruflichen Ergebnisse oder finanziellen Entwicklungen vorhersagen, aber sie kann deine Ziele und Prioritäten sichtbar machen.",
+  texts:[
+   "Die Schicksalslinie wird in der traditionellen Handlesekunst häufig mit Arbeit, Richtung und Lebensentscheidungen verbunden. Symbolisch kann sie dich fragen lassen: Fühlt sich dein derzeitiger Weg noch passend an?",
+   "Wenn du über einen Wechsel nachdenkst, prüfe nicht nur, wovon du weg möchtest, sondern auch, wohin du gehen willst. Ein kleiner Plan kann Unsicherheit verringern.",
+   "Bei Geldfragen ist Klarheit hilfreicher als Hoffnung allein. Ein Überblick über Einnahmen, Ausgaben, Verpflichtungen und mögliche nächste Schritte schafft eine bessere Entscheidungsgrundlage.",
+   "Du musst nicht heute dein ganzes Berufsleben entscheiden. Manchmal ist der nächste sinnvolle Schritt ein Gespräch, eine Weiterbildung oder eine sorgfältige Bewerbung."
+  ],
+  question:"Was belastet dich gerade stärker: die Arbeit selbst, fehlende Anerkennung, finanzielle Unsicherheit oder die Frage nach einer neuen Richtung?"
+ },
+ sad:{
+  title:"Sorgen, Veränderung und Abschied",
+  intro:"Schwierige Zeiten können sich schwer und unübersichtlich anfühlen. Du musst nicht sofort eine Lösung finden. Es ist in Ordnung, zuerst zu verstehen, was dich belastet.",
+  texts:[
+   "Wenn eine Beziehung endet oder sich verändert, können Hoffnung, Trauer, Wut und Erleichterung nebeneinander bestehen. Widersprüchliche Gefühle machen dich nicht falsch.",
+   "Eine symbolische Betrachtung der Lebenslinie ist keine Aussage über Lebensdauer oder Gesundheit. Sie kann vielmehr als Einladung dienen, auf deine Kraftquellen und deine Bedürfnisse zu achten.",
+   "Du darfst einen Schritt zurücktreten, bevor du entscheidest. Eine Nacht darüber zu schlafen oder mit einer vertrauten Person zu sprechen, kann neue Perspektiven eröffnen.",
+   "Nicht alles, was du verloren hast, musst du sofort ersetzen. Manchmal ist es wichtiger, wieder einen eigenen Rhythmus zu finden und kleine sichere Momente aufzubauen.",
+   "Wenn deine Sorgen sehr groß werden, musst du sie nicht allein tragen. Sprich mit einer Person, der du vertraust, oder hole dir professionelle Unterstützung."
+  ],
+  question:"Was würde dir gerade am meisten helfen: gehört zu werden, eine konkrete Lösung zu suchen oder einfach für einen Moment zur Ruhe zu kommen?"
+ },
+ hope:{
+  title:"Hoffnung und Selbstvertrauen",
+  intro:"Hoffnung bedeutet nicht, Schwierigkeiten zu übersehen. Sie bedeutet, trotz Unsicherheit Möglichkeiten zu erkennen und dir selbst einen nächsten Schritt zuzutrauen.",
+  texts:[
+   "Die Hand ist in der Handlesekunst ein Symbol für Handlung und Gestaltung. Du kannst nicht alles kontrollieren, aber du kannst beeinflussen, wie du mit dem nächsten Schritt umgehst.",
+   "Selbstvertrauen wächst nicht nur durch große Erfolge. Es wächst auch, wenn du kleine Versprechen an dich selbst hältst und bemerkst, was du bereits geschafft hast.",
+   "Du darfst neu anfangen, auch wenn andere deine Entscheidung nicht sofort verstehen. Wichtig ist, dass du sie mit Ruhe und Verantwortung triffst.",
+   "Manchmal ist Mut ganz leise: eine Nachricht schreiben, um Hilfe bitten, eine Grenze setzen oder einen Termin vereinbaren. Auch das zählt."
+  ],
+  question:"Welche kleine Veränderung würde dir in den kommenden Tagen das Gefühl geben, wieder etwas mehr Einfluss auf dein Leben zu haben?"
+ },
+ new:{
+  title:"Neuanfang und Lebensweg",
+  intro:"Ein Neuanfang muss nicht laut sein. Er kann mit einer Entscheidung beginnen, die nach außen kaum sichtbar ist, für dich aber viel bedeutet.",
+  texts:[
+   "Die traditionelle Deutung der Kopflinie wird mit Denken, Entscheidungen und persönlicher Orientierung verbunden. Als Reflexionsfrage kann sie dich einladen, zwischen deinen eigenen Wünschen und den Erwartungen anderer zu unterscheiden.",
+   "Wenn du vor einer Veränderung stehst, sammle zunächst Informationen. Was ist sicher? Was ist noch offen? Welche Unterstützung könntest du brauchen?",
+   "Ein neuer Weg darf langsam beginnen. Du musst nicht alle Schritte kennen, bevor du den ersten gehst.",
+   "Reisen und Ortswechsel können neue Eindrücke ermöglichen, lösen aber nicht automatisch jedes Problem. Überlege, was du dir davon erhoffst und was du unabhängig davon verändern kannst."
+  ],
+  question:"Wenn du deinem Leben gerade eine neue Richtung geben könntest, was wäre das Erste, das du verändern möchtest?"
+ }
+};
 
-function tr(de,ar){return lang==="de"?de:ar}
-function pick(a){return a[Math.floor(Math.random()*a.length)]}
-function setLang(l){
- lang=l;
- document.documentElement.lang=l;
- document.documentElement.dir=l==="ar"?"rtl":"ltr";
- document.body.classList.toggle("ar",l==="ar");
- document.querySelectorAll("[data-de]").forEach(el=>{
-  el.textContent=el.getAttribute("data-"+l);
- });
- document.getElementById("brandSub").textContent=tr(
- "HANDLESUNGEN · PERSÖNLICHE BEGLEITUNG",
- "قراءة كف · مرافقة شخصية"
- );
+const lineLibrary={
+ whole:"Die ganze Hand wird in der traditionellen Handlesekunst als Zusammenspiel verschiedener Merkmale betrachtet. Linien, Handform und Finger werden dabei symbolisch gedeutet. Kein einzelnes Merkmal bestimmt deine Persönlichkeit oder deine Zukunft.",
+ heart:"Die Herzlinie wird traditionell mit Gefühlen, Zuneigung und Nähe verbunden. Als Reflexionsimpuls kann sie dich fragen lassen, wie du Liebe ausdrückst, was du dir von anderen wünschst und wo deine persönlichen Grenzen liegen.",
+ head:"Die Kopflinie wird traditionell mit Denken, Konzentration und Entscheidungswegen verbunden. Sie kann ein Anlass sein, zu prüfen, ob du eher aus Überzeugung, Vorsicht oder unter dem Einfluss äußerer Erwartungen entscheidest.",
+ life:"Die Lebenslinie wird traditionell mit Lebenskraft und Lebensgestaltung verbunden. Sie sagt weder die Lebensdauer noch den Gesundheitszustand voraus. Du kannst sie als Symbol für deine Energie, Gewohnheiten und Kraftquellen betrachten.",
+ fate:"Die Schicksalslinie wird traditionell mit Beruf, Lebensrichtung und äußeren Einflüssen verbunden. Sie legt deine Zukunft nicht fest. Sie kann eine Frage an dich sein: Welche Richtung möchtest du selbst wählen?",
+ fingers:"Finger und Daumen werden in der traditionellen Deutung mit Ausdruck, Willenskraft und Umgang mit der Welt verbunden. Ihre Form ist kein zuverlässiger Persönlichkeitstest, kann aber als symbolischer Gesprächsanstoß dienen.",
+ shape:"Die Handform wird in verschiedenen Traditionen symbolisch mit Temperament und Lebensstil verbunden. Daraus lässt sich keine sichere Charakterdiagnose ableiten. Interessant ist vielmehr, welche Eigenschaften du selbst an dir erkennst."
+};
+
+function chooseTopic(button,topic){
+ currentTopic=topic;
+ document.querySelectorAll(".choice[data-topic]").forEach(b=>b.classList.remove("active"));
+ button.classList.add("active");
+ setTheme(topic);
 }
-function show(id){
- document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));
- document.getElementById(id).classList.add("active");
- document.getElementById("menu").classList.remove("open");
- window.scrollTo({top:0,behavior:"smooth"});
+function setTheme(topic){document.body.dataset.theme=topic||"default"}
+function detectTheme(text){
+ let t=text.toLowerCase();
+ if(/liebe|herz|partner|freund|freundin|beziehung|verliebt|ehe|gefühl/.test(t))return"love";
+ if(/trennung|verlassen|traurig|einsam|angst|sorge|vermiss/.test(t))return"sad";
+ if(/hoffnung|mut|vertrauen|glück|zuversicht/.test(t))return"hope";
+ if(/arbeit|beruf|karriere|geld|job|chef|kündig/.test(t))return"work";
+ if(/familie|kind|mutter|vater|eltern|geschwister/.test(t))return"family";
+ if(/reise|umzug|neuanfang|veränderung|zukunft|weg/.test(t))return"new";
+ return currentTopic;
+}
+function startReading(){
+ const question=document.getElementById("question").value.trim();
+ const topicData=library[currentTopic];
+ document.getElementById("reading").style.display="none";
+ document.getElementById("waiting").style.display="block";
+ document.getElementById("waitMessage").textContent=waitMessages[currentLang][0][0];
+ document.getElementById("waitSub").textContent=waitMessages[currentLang][0][1];
+ document.getElementById("progressBar").style.width="0%";
+ document.getElementById("waitPercent").textContent="0 %";
+ setTheme(detectTheme(question+" "+currentTopic));
+ let start=Date.now();
+ let duration=20000;
+ let messageIndex=0;
+ clearInterval(readingTimer);
+ readingTimer=setInterval(()=>{
+  let elapsed=Date.now()-start;
+  let percent=Math.min(100,Math.floor(elapsed/duration*100));
+  document.getElementById("progressBar").style.width=percent+"%";
+  document.getElementById("waitPercent").textContent=percent+" %";
+  let nextIndex=Math.min(waitMessages[currentLang].length-1,Math.floor(percent/100*waitMessages[currentLang].length));
+  if(nextIndex!==messageIndex){
+   messageIndex=nextIndex;
+   document.getElementById("waitMessage").textContent=waitMessages[currentLang][messageIndex][0];
+   document.getElementById("waitSub").textContent=waitMessages[currentLang][messageIndex][1];
+  }
+  if(elapsed>=duration){
+   clearInterval(readingTimer);
+   document.getElementById("waiting").style.display="none";
+   showReading(question,topicData);
+  }
+ },200);
+}
+function showReading(question,topicData){
+ const name=document.getElementById("visitorName").value.trim();
+ const line=lineLibrary[document.getElementById("line").value];
+ const hand=document.getElementById("hand").value;
+ const handText={right:"rechte Hand",left:"linke Hand",both:"beide Hände"}[hand];
+ const selectedLine=document.getElementById("line").selectedOptions[0].text;
+ let extra="";
+ if(question){
+  extra="<div class='reading-part'><h3>Zu deiner Frage</h3><p>"+escapeHTML(question)+"</p><p>"+topicData.question+"</p></div>";
+ }
+ let paragraphs=topicData.texts.map(t=>"<p>"+t+"</p>").join("");
+ const output=`
+ <div class="eyebrow">DEINE PERSÖNLICHE REFLEXION</div>
+ <h2>${name?"Für "+escapeHTML(name):"Deine Handlesung"}</h2>
+ <p>Danke, dass du dir diesen Moment genommen hast. Du hast die ${handText} und den Bereich „${topicData.title}“ ausgewählt.</p>
+ <div class="reading-part"><h3>${topicData.title}</h3><p>${topicData.intro}</p>${paragraphs}</div>
+ <div class="reading-part"><h3>${selectedLine}</h3><p>${line}</p></div>
+ ${extra}
+ <div class="reading-part"><h3>Ein Gedanke zum Mitnehmen</h3><p>Du musst nicht alle Antworten heute finden. Vielleicht reicht es, eine Sache klarer zu sehen und einen kleinen, realistischen Schritt für dich zu wählen. Deine Entscheidungen gehören dir.</p></div>
+ <p class="hint">Diese Lesung ist eine symbolische Zusammenstellung aus vorbereiteten Texten. Das Foto wurde nicht automatisch ausgewertet. Sie ist keine wissenschaftliche Vorhersage.</p>
+ <button class="secondary" onclick="goTo('chat')">Mit Elias darüber sprechen</button>`;
+ const box=document.getElementById("reading");
+ box.innerHTML=output;
+ box.style.display="block";
+ box.scrollIntoView({behavior:"smooth",block:"start"});
+}
+function escapeHTML(s){
+ return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+const replies={
+ love:[
+ "Ich verstehe, dass dir diese Verbindung wichtig ist. Vielleicht hilft es, zwischen dem zu unterscheiden, was du hoffst, und dem, was du tatsächlich erlebst. Was wünschst du dir von dieser Person ganz konkret?",
+ "Gefühle können stark sein und trotzdem braucht eine Beziehung Verlässlichkeit. Du darfst Nähe wollen und gleichzeitig auf dich achten. Was fehlt dir im Moment am meisten?",
+ "Manchmal suchen wir nach einem Zeichen, obwohl ein ehrliches Gespräch hilfreicher wäre. Du musst dich nicht mit Unklarheit zufriedengeben."
+ ],
+ sad:[
+ "Das klingt nach einer belastenden Situation. Du musst nicht so tun, als wäre alles in Ordnung. Was ist gerade der schwierigste Teil davon?",
+ "Ich würde dir gern einen kleinen Gedanken dalassen: Du musst heute nicht dein ganzes Leben ordnen. Was wäre eine Sache, die dir den heutigen Tag etwas leichter machen könnte?",
+ "Es ist verständlich, dass dich das beschäftigt. Wenn du möchtest, können wir die Situation Schritt für Schritt auseinandernehmen."
+ ],
+ work:[
+ "Berufliche Unsicherheit kann viel Kraft kosten. Lass uns die Sache greifbar machen: Was kannst du beeinflussen, und was liegt gerade außerhalb deiner Kontrolle?",
+ "Vielleicht ist ein kleiner nächster Schritt sinnvoller als eine große Entscheidung unter Druck. Welche Möglichkeit hast du bisher noch nicht geprüft?"
+ ],
+ family:[
+ "Familie kann sehr viel bedeuten und gleichzeitig schwierig sein. Deine Gefühle sind wichtig. Was würdest du dir von den anderen wünschen?",
+ "Du darfst liebevoll sein und trotzdem Grenzen haben. Beides kann gleichzeitig stimmen."
+ ],
+ hope:[
+ "Ich finde, du darfst dir selbst etwas mehr zutrauen. Nicht, weil alles einfach wird, sondern weil du Schritt für Schritt lernen und entscheiden kannst.",
+ "Ein kleiner Fortschritt zählt. Was hast du in letzter Zeit geschafft, das du vielleicht zu schnell als selbstverständlich abgetan hast?"
+ ],
+ new:[
+ "Ein Neuanfang muss nicht perfekt geplant sein. Vielleicht beginnen wir mit einer Frage: Was möchtest du künftig weniger in deinem Leben haben – und was mehr?",
+ "Du darfst deinen Weg verändern. Nimm dir Zeit, Informationen zu sammeln und eine Entscheidung zu treffen, die zu deinen Möglichkeiten passt."
+ ],
+ general:[
+ "Ich bin bei dir. Erzähl mir ein bisschen mehr: Was genau ist passiert und welcher Teil beschäftigt dich am meisten?",
+ "Das klingt nach etwas, das dir wichtig ist. Ich möchte nicht vorschnell antworten. Was wünschst du dir gerade – einen Rat, eine neue Perspektive oder einfach jemanden zum Zuhören?",
+ "Manchmal hilft es, eine große Frage in kleinere Teile zu zerlegen. Was ist der erste Punkt, den wir gemeinsam anschauen sollten?",
+ "Ich verspreche dir keine Wunder – aber wir können versuchen, etwas Ordnung in deine Gedanken zu bringen. Was wäre heute eine kleine Erleichterung?",
+ "Und ganz ehrlich: Du musst nicht immer stark und sortiert sein. Manchmal darf der Tag einfach ein bisschen chaotisch sein. ☕"
+ ]
+};
+function addMessage(text,type){
+ const div=document.createElement("div");
+ div.className="message "+type;
+ div.textContent=text;
+ const area=document.getElementById("chatMessages");
+ area.appendChild(div);area.scrollTop=area.scrollHeight;
+}
+function sendChat(){
+ const input=document.getElementById("chatInput");
+ const text=input.value.trim();
+ if(!text)return;
+ addMessage(text,"visitor");input.value="";
+ setTheme(detectTheme(text));
+ const t=detectTheme(text);
+ let key=["love","sad","work","family","hope","new"].includes(t)?t:"general";
+ let pool=replies[key]||replies.general;
+ let answer=pool[Math.floor(Math.random()*pool.length)];
+ setTimeout(()=>addMessage(answer,"elias"),450);
 }
 function toggleMenu(){document.getElementById("menu").classList.toggle("open")}
+function goTo(id){
+ document.getElementById("menu").classList.remove("open");
+ document.getElementById(id).scrollIntoView({behavior:"smooth"});
+}
+function openGame(id){
+ closeGames();
+ document.getElementById(id).style.display="block";
+ document.getElementById(id).scrollIntoView({behavior:"smooth",block:"center"});
+}
+function closeGames(){document.querySelectorAll(".game-area").forEach(g=>g.style.display="none")}
+function showEncouragement(){
+ const val=document.getElementById("momentInput").value.trim();
+ document.getElementById("momentReply").textContent=val?
+ "Schön, dass du diese Momente gesammelt hast. Auch kleine gute Dinge dürfen einen Platz bekommen. 🌟":
+ "Nimm dir ruhig Zeit. Ein kleiner Moment reicht für den Anfang.";
+}
+function bubbleChoice(btn){
+ document.getElementById("bubbleReply").textContent=
+ "Lass den Gedanken für einen Moment etwas lockerer werden. Du musst nicht alles auf einmal schaffen. 🌿";
+}
+const thoughts=[
+ "Du darfst langsam gehen. Langsam ist auch eine Richtung. 🌿",
+ "Nicht jeder Tag muss produktiv sein. Manchmal reicht es, gut für dich zu sorgen. ☀️",
+ "Du bist mehr als ein schwieriger Moment. ✨",
+ "Ein ehrliches Nein kann Platz für ein wichtiges Ja schaffen.",
+ "Du musst nicht alles allein tragen. Hilfe anzunehmen ist Stärke.",
+ "Heute darf ein neuer, kleiner Anfang sein. 🌱"
+];
+function newThought(){
+ document.getElementById("thoughtText").textContent=thoughts[Math.floor(Math.random()*thoughts.length)];
+}
+function clearData(){
+ document.getElementById("visitorName").value="";
+ document.getElementById("question").value="";
+ document.getElementById("chatInput").value="";
+ document.getElementById("handPhoto").value="";
+ document.getElementById("preview").style.display="none";
+ document.getElementById("reading").style.display="none";
+ document.getElementById("chatMessages").innerHTML="";
+ addMessage("Alles zurückgesetzt. Wenn du möchtest, können wir ganz neu anfangen.","elias");
+}
 
-function setTheme(theme){
- document.body.className=document.body.className.replace(/\btheme-\w+/g,"").trim();
- if(theme)document.body.classList.add("theme-"+theme);
- if(lang==="ar")document.body.classList.add("ar");
-}
-function themeFor(topic){
- const map={
- love:"love",partner:"love",marriage:"love",separation:"sad",
- family:"family",career:"work",money:"work",health:"calm",
- future:"hope",new:"new",travel:"hope",friendship:"family",
- confidence:"hope",decisions:"calm"
- };
- setTheme(map[topic]||"calm");
-}
-function themeFromText(text){
- const s=text.toLowerCase();
- if(/liebe|partner|beziehung|herz|verliebt|حب|حبيب|علاقة|قلب/.test(s))return "love";
- if(/trennung|verlassen|einsam|traurig|weinen|verlust|فراق|تركني|وحدة|حزين|بكي/.test(s))return "sad";
- if(/hoffnung|mut|neuanfang|chance|zuversicht|أمل|بداية جديدة|فرصة|قوة/.test(s))return "hope";
- if(/familie|mutter|vater|kind|famil|عيلة|أمي|بيي|ولاد/.test(s))return "family";
- if(/arbeit|beruf|karriere|geld|finanz|job|شغل|وظيفة|مصاري/.test(s))return "work";
- if(/angst|sorge|stress|ruhe|überfordert|خوف|قلق|ضغط|تعب/.test(s))return "calm";
- return null;
-}
-function addBubble(who,text){
- const box=document.createElement("div");
- box.className="bubble "+(who==="Elias"?"elias":"visitor");
- const title=document.createElement("strong");
- title.textContent=who;
- const body=document.createElement("span");
- body.textContent=text;
- box.append(title,body);
- document.getElementById("chatLog").appendChild(box);
- box.scrollIntoView({behavior:"smooth",block:"nearest"});
-}
-function startChat(fromPalm=false){
- show("chat");
- if(document.getElementById("chatLog").children.length===0){
-  addBubble("Elias",T[lang].intro);
-  if(fromPalm){
-   addBubble("Elias",tr(
-    "Wir können deine Handlesung gemeinsam genauer betrachten. Was möchtest du zuerst verstehen?",
-    "فينا نفصّل بقراءة كفك سوا. شو بتحب نفهم بالأول؟"
-   ));
-  }else{
-   addBubble("Elias",tr(
-    "Was beschäftigt dich gerade? Du kannst über deine Gefühle, deine Familie, deine Beziehung, deine Arbeit oder etwas ganz anderes sprechen.",
-    "شو شاغل بالك هلّق؟ فيك تحكي عن مشاعرك أو عيلتك أو علاقتك أو شغلك أو أي موضوع تاني."
-   ));
-  }
- }
-}
-function makeReply(message){
- const s=message.toLowerCase();
- let replies=[];
- if(/suizid|selbstmord|umbringen|nicht mehr leben|nicht weiterleben|انتحار|بدي موت|ما بدي عيش/.test(s)){
-  return tr(
-   "Es tut mir leid, dass du gerade so viel Schmerz erlebst. Bitte bleib damit jetzt nicht allein. Wenn du unmittelbar in Gefahr bist oder dir etwas antun könntest, rufe in Deutschland 112 an oder gehe in die nächste Notaufnahme. Du kannst auch eine vertraute Person bitten, jetzt bei dir zu bleiben. Bist du gerade in unmittelbarer Gefahr?",
-   "آسف إنك عم تمرّ بكل هالوجع. مهم ما تضل لحالك هلّق. إذا في خطر مباشر عليك أو خايف تأذي حالك، اتصل بالطوارئ ببلدك أو روح على أقرب مستشفى. اطلب من شخص بتثق فيه يضل حدك. هلّق إنت بخطر مباشر؟"
-  );
- }
- if(/liebe|partner|beziehung|freund|freundin|ehe|verliebt|حب|شريك|علاقة|زواج/.test(s)){
-  replies.push(
-   tr("Bei Beziehungsthemen ist es hilfreich, zwischen dem zu unterscheiden, was du fühlst, was du beobachtet hast und was du dir wünschst. Was davon ist gerade am stärksten?",
-   "بمواضيع العلاقات، بيساعد نفرّق بين مشاعرك، واللي صار فعلياً، والشي اللي بتتمناه. أي واحد من هول عم يأثر عليك أكتر؟"),
-   tr("Du verdienst eine Beziehung, in der Respekt und ehrliche Kommunikation Platz haben. Was müsste sich konkret verändern, damit du dich wohler fühlst?",
-   "إنت بتستاهل علاقة فيها احترام وحكي صريح. شو الشي المحدد اللي لازم يتغيّر حتى ترتاح أكتر؟")
-  );
- }
- if(/trennung|verlassen|einsam|traurig|weinen|فراق|تركني|وحدة|حزين/.test(s)){
-  replies.push(
-   tr("Nach einer Trennung oder Enttäuschung können viele Gefühle gleichzeitig da sein. Versuch heute nicht, dein ganzes Leben zu ordnen. Was wäre eine kleine Sache, die dir heute Halt gibt?",
-   "بعد الفراق أو الخيبة ممكن تجتمع مشاعر كتيرة. ما تحاول ترتّب حياتك كلها اليوم. شو شغلة صغيرة ممكن تعطيك دعم اليوم؟"),
-   tr("Dein Wert hängt nicht davon ab, ob jemand bleibt oder geht. Gibt es eine Person, mit der du dich heute sicher austauschen kannst?",
-   "قيمتك مش مرتبطة إذا حدا بقي أو راح. في شخص بتقدر تحكي معه اليوم وتحس بالأمان؟")
-  );
- }
- if(/famil|mutter|vater|kind|عيلة|أمي|بيي|ولاد/.test(s)){
-  replies.push(
-   tr("In der Familie können Nähe und Konflikte nebeneinander bestehen. Vielleicht hilft es, zuerst zu benennen, was dich verletzt hat, ohne gleich alle Probleme lösen zu müssen. Was ist passiert?",
-   "بالعيلة ممكن تكون المحبة والخلافات موجودين سوا. يمكن نبلّش بتحديد شو اللي جرحك، من دون ما نحل كل المشاكل مرة وحدة. شو صار؟"),
-   tr("Du darfst deine Familie lieben und trotzdem Grenzen brauchen. Welche Grenze würde dir im Moment guttun?",
-   "فِيك تحب عيلتك وبنفس الوقت تحتاج حدود. أي حدّ ممكن يريحك بهالفترة؟")
-  );
- }
- if(/arbeit|beruf|chef|kollege|job|schغ|وظيفة|شغل|مدير/.test(s)){
-  replies.push(
-   tr("Bei beruflichen Sorgen kann es helfen, das Problem zu konkretisieren: Geht es um die Aufgabe, die Menschen, die Bezahlung oder deine Zukunft dort? Dann können wir gezielter überlegen.",
-   "بمشاكل الشغل، بيساعد نحدّد المشكلة: بالمهمة، بالناس، بالراتب أو بمستقبلك هونيك؟ هيك منقدر نفكّر بحل أوضح."),
-   tr("Du musst nicht sofort alles verändern. Was wäre eine kleine berufliche Entscheidung, die du diese Woche prüfen könntest?",
-   "مش لازم تغيّر كل شي فوراً. شو قرار مهني صغير فيك تدرسه هالأسبوع؟")
-  );
- }
- if(/geld|schulden|finanz|miete|مصاري|دين|إيجار/.test(s)){
-  replies.push(
-   tr("Finanzielle Belastungen können sehr schwer wirken. Ein erster Schritt ist eine einfache Übersicht: Was muss bezahlt werden, was ist dringend und wo könntest du Unterstützung oder Beratung bekommen?",
-   "الضغط المالي ممكن يكون تقيل. أول خطوة نعمل لائحة بسيطة: شو لازم يندفع، شو مستعجل، ووين فيك تلاقي مساعدة أو استشارة؟")
-  );
- }
- if(/angst|sorge|stress|panik|überfordert|خوف|قلق|ضغط|متوتر/.test(s)){
-  replies.push(
-   tr("Es klingt, als wäre gerade viel auf einmal da. Lass uns kurz langsamer werden. Was ist die eine Sache, die du im Moment am dringendsten klären möchtest?",
-   "حاسس إن في أشياء كتيرة فوق بعض. خلّينا نهدى شوي. شو أهم شغلة بحاجة تتوضّح عندك هلّق؟"),
-   tr("Du musst nicht jede Sorge allein tragen. Gibt es jemanden, dem du vertraust und dem du sagen könntest: Mir ist gerade alles zu viel?",
-   "مش ضروري تحمل كل القلق لحالك. في حدا بتثق فيه فيك تقله: أنا حاسس إن كل شي صار كتير عليّ؟")
-  );
- }
- if(/hand|linie|handlesung|herzlinie|kopflinie|lebenslinie|كف|خط القلب|خط الحياة|خط العقل/.test(s)){
-  replies.push(
-   tr("Gern schauen wir uns deine Handlesung genauer an. Die Herzlinie wird traditionell mit Gefühlen verbunden, die Kopflinie mit Denkweisen und die Lebenslinie mit Lebensrhythmus. Welche Linie möchtest du genauer besprechen?",
-   "أكيد، فينا نفصّل بقراءة كفك. خط القلب بيرتبط تقليدياً بالمشاعر، وخط العقل بطريقة التفكير، وخط الحياة بإيقاع الحياة. أي خط بتحب نحكي عنه أكتر؟")
-  );
- }
- if(replies.length===0){
-  replies.push(...T[lang].replies);
- }
- let answer=pick(replies);
- let follow=pick(T[lang].questions);
- let practical=pick(T[lang].advice);
- return answer+"\n\n"+practical+"\n\n"+follow;
-}
-function sendMessage(){
- const input=document.getElementById("chatInput");
- const message=input.value.trim();
- if(!message)return;
- addBubble(tr("Du","إنت"),message);
- input.value="";
- const theme=themeFromText(message);
- if(theme)setTheme(theme);
- document.getElementById("typing").classList.remove("hidden");
- setTimeout(()=>{
-  document.getElementById("typing").classList.add("hidden");
-  addBubble("Elias",makeReply(message));
-  conversationCount++;
- },700+Math.random()*800);
-}
-function endChat(){
- addBubble("Elias",T[lang].closing);
-}
-function beginPalm(){
- currentTopic=document.getElementById("topic").value;
- currentLine=document.getElementById("line").value;
- currentQuestion=document.getElementById("palmQuestion").value.trim();
- if(!currentQuestion){
-  alert(tr("Bitte schreibe kurz, was du über deine Hand wissen möchtest.","لو سمحت اكتب شو حابب تعرف عن إيدك."));
-  return;
- }
- themeFor(currentTopic);
- if(timer)clearInterval(timer);
- let n=20;
- show("waiting");
- document.getElementById("countdown").textContent=n;
- document.getElementById("bar").style.width="0%";
- let messages=T[lang].wait,step=0;
- document.getElementById("readingStatus").textContent=messages[0];
- timer=setInterval(()=>{
-  n--;
-  document.getElementById("countdown").textContent=n;
-  document.getElementById("bar").style.width=((20-n)*5)+"%";
-  if(n%4===0){
-   step=(step+1)%messages.length;
-   document.getElementById("readingStatus").textContent=messages[step];
-  }
-  if(n<=0){
-   clearInterval(timer);timer=null;makePalmReading();
-  }
- },1000);
-}
-function makePalmReading(){
- const name=document.getElementById("name").value.trim();
- const hand=document.getElementById("hand").value;
- const handText=hand==="left"?tr("linke Hand","الإيد الشمال"):
- hand==="both"?tr("beide Hände","الإيدين"):tr("rechte Hand","الإيد اليمين");
- const lineText=T[lang].line[currentLine];
- const topicText=T[lang].topic[currentTopic];
- const intro=tr(
-  "Willkommen zu deiner persönlichen Handlesung"+(name?", "+name:"")+". Du hast die "+handText+" ausgewählt.",
-  "أهلاً بقراءتك الخاصة"+(name?" يا "+name:"")+". اخترت "+handText+"."
- );
- const reflection=tr(
-  "Deine Frage lautet: ",
-  "سؤالك هو: "
- )+currentQuestion;
- const result=[
-  intro,
-  lineText,
-  topicText,
-  tr(
-   "Ein hilfreicher Gedanke für dich: Betrachte die symbolische Deutung nicht als festgelegtes Schicksal. Nutze sie als Anlass, deine Wünsche, Erfahrungen und Möglichkeiten bewusster wahrzunehmen.",
-   "فكرة ممكن تفيدك: ما تعتبر التفسير الرمزي قدَر ثابت. خليه فرصة تتأمل بأمنياتك وتجاربك والخيارات المتاحة قدامك."
-  ),
-  tr(
-   "Ein möglicher nächster Schritt: Schreibe auf, was du beeinflussen kannst, was du dir wünschst und welche Frage du noch klären möchtest.",
-   "خطوة ممكن تعملها: اكتب شو بإيدك تغيّره، شو بتتمنى، وأي سؤال بعده بحاجة لجواب."
-  ),
-  reflection,
-  tr(
-   "Wenn du möchtest, kannst du jetzt mit Elias über diese Handlesung sprechen. Erzähle, welcher Teil dich besonders anspricht oder welche Frage noch offen ist.",
-   "إذا بتحب، فيك هلّق تحكي مع إلياس عن قراءة كفك. خبرني أي جزء لفتك أو أي سؤال بعده بلا جواب."
-  )
- ];
- document.getElementById("palmText").textContent=result.join("\n\n");
- show("palmResult");
-}
-document.getElementById("photo").addEventListener("change",function(){
- const file=this.files[0],preview=document.getElementById("photoPreview");
+document.getElementById("handPhoto").addEventListener("change",function(e){
+ const file=e.target.files[0];
+ const preview=document.getElementById("preview");
  if(!file){preview.style.display="none";return}
- if(!file.type.startsWith("image/")||file.size>8*1024*1024){
-  alert(tr("Bitte wähle ein Bild unter 8 MB.","اختار صورة أقل من 8 ميغابايت."));
-  this.value="";return;
- }
+ if(!file.type.startsWith("image/")){alert("Bitte wähle eine Bilddatei.");this.value="";return}
+ if(file.size>8*1024*1024){alert("Das Bild darf maximal 8 MB groß sein.");this.value="";return}
  const reader=new FileReader();
- reader.onload=e=>{preview.src=e.target.result;preview.style.display="block"};
+ reader.onload=event=>{preview.src=event.target.result;preview.style.display="block"};
  reader.readAsDataURL(file);
 });
-function toggleBreathing(){
- breathing=!breathing;
- const circle=document.getElementById("breathCircle");
- const button=document.getElementById("breathButton");
- const text=document.getElementById("breathText");
- if(breathing){
-  circle.classList.add("animate");
-  button.textContent=tr("ÜBUNG BEENDEN","إنهاء التمرين");
-  text.textContent=tr("Ruhig atmen","تنفّس بهدوء");
+
+function toggleLanguage(){
+ currentLang=currentLang==="de"?"ar":"de";
+ document.documentElement.lang=currentLang;
+ document.documentElement.dir=currentLang==="ar"?"rtl":"ltr";
+ document.getElementById("languageButton").textContent=currentLang==="de"?"AR":"DE";
+ document.querySelectorAll("[data-de][data-ar]").forEach(el=>{
+  el.textContent=el.dataset[currentLang];
+ });
+ document.querySelectorAll(".choice[data-topic]").forEach((el,i)=>{
+  if(currentLang==="ar"){
+   const names=["الحب والمشاعر","العائلة","الشغل والمال","الهموم والفراق","الأمل والثقة بالنفس","بداية جديدة وطريق الحياة","السفر والتغيير"];
+   el.textContent=names[i];
+  }else{
+   const names=["Liebe & Gefühle","Familie","Beruf & Geld","Sorgen & Trennung","Hoffnung & Selbstvertrauen","Neuanfang & Lebensweg","Reisen & Veränderung"];
+   el.textContent=names[i];
+  }
+ });
+ if(currentLang==="ar"){
+  document.getElementById("visitorName").placeholder="اسمك";
+  document.getElementById("question").placeholder="شو شاغل بالك؟ شو بتحب تعرف عن وضعك؟";
+  document.getElementById("chatInput").placeholder="اكتب لإلياس شو شاغل بالك…";
  }else{
-  circle.classList.remove("animate");
-  button.textContent=tr("ATEMÜBUNG STARTEN","بلّش تمرين التنفّس");
-  text.textContent=tr("Atmen","تنفّس");
+  document.getElementById("visitorName").placeholder="Dein Name";
+  document.getElementById("question").placeholder="Was beschäftigt dich gerade? Was möchtest du über deine Situation erfahren?";
+  document.getElementById("chatInput").placeholder="Schreib Elias, was dich beschäftigt …";
  }
 }
-function clearGoodThings(){document.getElementById("goodThings").value=""}
-function clearAll(){
- if(timer){clearInterval(timer);timer=null}
- ["name","palmQuestion","chatInput","goodThings"].forEach(id=>document.getElementById(id).value="");
- document.getElementById("photo").value="";
- document.getElementById("photoPreview").removeAttribute("src");
- document.getElementById("photoPreview").style.display="none";
- document.getElementById("chatLog").innerHTML="";
- document.getElementById("palmText").textContent="";
-}
-setLang("de");
 </script>
 </body>
 </html>
