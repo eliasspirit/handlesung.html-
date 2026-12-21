@@ -49,11 +49,11 @@ button{cursor:pointer;background:none;border:none}
 .hide{display:none !important}
 
 /* ---------- language gate ---------- */
-#gate{position:fixed;inset:0;z-index:120;display:flex;align-items:center;justify-content:center;
+#gate{position:fixed;inset:0;z-index:120;display:flex;align-items:flex-start;justify-content:center;overflow-y:auto;
  background:radial-gradient(1000px 700px at 50% 20%,#101a30 0%,#080d1a 60%,#05080f 100%);padding:24px}
 #gate.off{opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s}
 .gbox{max-width:720px;width:100%;text-align:center;padding:44px 30px;border:1px solid var(--line);border-radius:24px;
- background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.012));box-shadow:0 30px 90px rgba(0,0,0,.5)}
+ background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.012));box-shadow:0 30px 90px rgba(0,0,0,.5);margin-block:auto}
 .gkicker{font-size:11px;letter-spacing:.42em;text-transform:uppercase;color:var(--gold);margin-bottom:18px}
 .gbrand{font-family:var(--serif);font-size:clamp(26px,5vw,42px);letter-spacing:.22em;color:var(--gold2);
  text-shadow:0 0 34px rgba(217,185,120,.35);margin-bottom:8px}
@@ -66,7 +66,12 @@ button{cursor:pointer;background:none;border:none}
 .glangs button.on{border-color:var(--gold);background:rgba(217,185,120,.12);box-shadow:inset 0 0 0 1px rgba(217,185,120,.5)}
 .glangs button b{display:block;font-family:var(--serif);font-size:17px;color:var(--gold2);font-weight:400}
 .glangs button span{display:block;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted2);margin-top:3px}
-.gnote{font-size:12px;color:var(--muted2);margin-top:14px;line-height:1.6}
+.gnote{font-size:11.5px;color:var(--muted2);margin-top:14px;line-height:1.6}
+.gmulti{display:flex;flex-direction:column;gap:9px;margin:18px 0 4px;text-align:start}
+.gm{padding:11px 15px;border:1px solid var(--line);border-radius:13px;background:rgba(255,255,255,.022)}
+.gm .gtag{display:block;font-size:9px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+.gm b{display:block;font-family:var(--serif);font-size:15px;line-height:1.45;color:var(--ink);font-weight:400}
+.gm i{display:block;font-style:normal;font-size:12px;line-height:1.55;color:var(--muted);margin-top:3px}
 
 /* ---------- header ---------- */
 header{position:sticky;top:0;z-index:60;backdrop-filter:blur(14px);
@@ -217,12 +222,12 @@ input[type=text].bad{border-color:var(--err)}
 .readhead img{width:46px;height:46px;border-radius:50%;object-fit:cover;border:1px solid var(--line2)}
 .readhead .rh b{display:block;font-family:var(--serif);font-size:16px;color:var(--gold2);font-weight:400;letter-spacing:.1em}
 .readhead .rh span{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted2)}
-.readbody{font-size:clamp(15px,1.5vw,17px);line-height:1.95;color:#e9e3d8}
+.readbody{font-size:clamp(16.5px,1.9vw,20px);line-height:2.05;color:#efe9de;max-width:70ch}
 .readbody p{margin-bottom:1.05em;opacity:0;transform:translateY(8px);animation:fadeUp .7s forwards}
 @keyframes fadeUp{to{opacity:1;transform:none}}
 .readfoot{margin-top:26px;padding-top:18px;border-top:1px solid rgba(217,185,120,.16);font-size:12px;color:var(--muted2);line-height:1.8}
 .readfoot .note{color:var(--muted);font-style:normal}
-[dir=rtl] .readbody{line-height:2.1}
+[dir=rtl] .readbody{line-height:2.15}
 
 /* how */
 #how{padding-top:20px}
@@ -273,7 +278,10 @@ footer{border-top:1px solid rgba(217,185,120,.14);padding:40px 0 34px;margin-top
  section{padding:44px 0}
  .card{padding:22px 18px}
  .stagebox{min-height:440px;padding:18px}
- .gbox{padding:30px 18px}
+ .gbox{padding:26px 16px}
+ .gm b{font-size:13.5px}
+ .gm i{font-size:11.5px}
+ .gm{padding:9px 12px}
  .glangs button{min-width:120px;padding:13px 20px}
  .hswitch{display:none}
  .fnote{margin-top:20px}
@@ -287,16 +295,19 @@ footer{border-top:1px solid rgba(217,185,120,.14);padding:40px 0 34px;margin-top
 
 <div id="gate">
  <div class="gbox">
-  <div class="gkicker" data-ui="gateKicker"></div>
+  <div class="gkicker">HANDLESUNG · قراءة اليد</div>
   <div class="gbrand">ELIAS SPIRIT</div>
-  <div class="gtitle" data-ui="gateTitle"></div>
-  <p class="gsub" data-ui="gateSub"></p>
+  <div class="gmulti">
+   <div class="gm" dir="rtl"><span class="gtag">العربية</span><b>أهلاً فيك. هاي الصفحة بثلاث لغات، اختار لغتك وبنبلّش.</b><i>قراءة يد شخصية مع إلياس، والقراءة مجانية بالكامل.</i></div>
+   <div class="gm" dir="ltr"><span class="gtag">English</span><b>Welcome. This page is in three languages, choose yours and we begin.</b><i>A personal palm reading with Elias, completely free.</i></div>
+   <div class="gm" dir="ltr"><span class="gtag">Deutsch</span><b>Willkommen. Diese Seite gibt es in drei Sprachen, wähle deine und wir beginnen.</b><i>Eine persönliche Handlesung mit Elias, völlig kostenlos.</i></div>
+  </div>
   <div class="glangs">
    <button type="button" data-l="ar"><b>العربية</b><span>Levantine</span></button>
    <button type="button" data-l="en"><b>English</b><span>English</span></button>
    <button type="button" data-l="de"><b>Deutsch</b><span>German</span></button>
   </div>
-  <div class="gnote" data-ui="gateNote"></div>
+  <div class="gnote">اللغة بتتغير بأي وقت · Language can be changed anytime · Sprache jederzeit änderbar</div>
  </div>
 </div>
 
@@ -492,7 +503,7 @@ HND.ar={
   heroTitle:'قراءة يدك، متل ما بتقرأ كتاب عنك.',
   heroLede:'إلياس بيقرأ خطوط إيدك سطر سطر: الماضي، الحاضر، والجاي، ونمط حياتك. إما تصوّر إيدك، أو تخلّي إلياس يختار يد — وكل قراءة مختلفة حسب الوقت وحسب إنت.',
   heroCta1:'ابدأ قراءة يدك',heroCta2:'كيف بتصير القراءة؟',
-  f1t:'إيدك أو اختيار إلياس',f1p:'صوّر إيدك بكاميرا تلفونك، أو خلي إلياس يختار يد من أكتر من ٣٠٠ شكل.',
+  f1t:'إيدك أو اختيار إلياس',f1p:'صوّر إيدك بكاميرا تلفونك، أو خلي إلياس يختار يد، وكل يد إلها قراءة خاصة فيها.',
   f2t:'قراءة كاملة متواصلة',f2p:'نص واحد طويل متل حكي إنسان، بيحكي عن الماضي والحاضر والجاي وكل تفاصيل حياتك.',
   f3t:'بتتغير مع الوقت',f3p:'نفس اليد بتعطي قراءة مختلفة بعد دقايق وأيام، لأنّ الخطوط بتتغير مع صاحبها.',
   readKicker:'القراءة',
@@ -502,7 +513,7 @@ HND.ar={
   nameHint:'الاسم إجباري قبل أي قراءة، وما بينشرح ولا بينحفظ عندنا.',
   lblMode:'كيف بدك تعطي إلياس اليد؟',
   mUpT:'صوّر إيدك',mUpP:'ارفع صورة إيدك من تلفونك، وإلياس بيقرأ خطوطها.',
-  mAutoT:'خلي إلياس يختار',mAutoP:'إلياس بيختار يد من أكتر من ٣٠٠ يد، وكل وحدة إلها قراءة مختلفة.',
+  mAutoT:'خلي إلياس يختار',mAutoP:'إلياس بيختار يد، وكل يد إلها شكل وقراءة مختلفة عن التانية.',
   upTitle:'صورة إيدك جاهزة',upSub:'بتضل على تلفونك، ما بتترفع على أي سيرفر.',
   upBtn:'اختار صورة',
   startBtn:'يلا نبلّش',
@@ -514,7 +525,7 @@ HND.ar={
   howTitle:'أربع خطوات، وبتصير القراءة',
   howLede:'ما في شي معقّد. بس اسم، ويد، وشوي صبر لحد ما إلياس يكمّل.',
   s1t:'اسمك',s1p:'بتكتب اسمك أو اسم مستعار. الاسم إجباري قبل أي قراءة.',
-  s2t:'اليد',s2p:'بتصوّر إيدك، أو بتخلي إلياس يختار يد من أكتر من ٣٠٠ شكل.',
+  s2t:'اليد',s2p:'بتصوّر إيدك، أو بتخلي إلياس يختار يد، وبعدها بيبلش يفحص الخطوط.',
   s3t:'التصوير والانتظار',s3p:'بيصير مشهد تصوير اليد، وبعدها ٢٠ ثانية وإلياس عم يدقق على الخطوط.',
   s4t:'القراءة',s4p:'القلم بيخطط على الخطوط، وإلياس بيحكي قراءة كاملة عن ماضيك وحاضرك وجايك.',
   footNote:'كل نص هون بيتغيّر مع الوقت عن طريق الياس، والصفحة كل فترة بيتحقق منها.'
@@ -531,6 +542,20 @@ HND.ar={
   badFile:'ما قدرنا نفتح الصورة. جرّب صورة تانية.'
  },
  narr:{
+  deep:[
+   'والخطوط ما بترسم عبث، كل واحد فيها انرسم من موقف عشتو وترك أثر فيك.',
+   'أنا بحكي هالحكي بهدوء لأنّ القراءة مش حكم عليك، هي صورة بتشوفها عن حالك من برا.',
+   'لما الخط بيغلظ بمنطقة، يعني إنك حملت هناك أكتر مما كان لازم تحمل، وجسمك سجّل هالشي.',
+   'ولما الخط بيرق أو بينقطع، معناه إنك قدرت تتعلم من شي صار معك، وهاد بحد ذاتو قوة.',
+   'ما في خط بالإيد بيروح، بس كل خط بيتغير شكله وقت بتتغير إنت، وهاد يلي عم يصير معك.',
+   'خد وقتك بهالحكي، مش لازم توافق على كل شي من أول مرة، رجّع فكر فيه بعدين.',
+   'أنا بقول يلي شايفو، وإنت يلي بتعرف إذا بينطبق على حياتك ولا لأ، لأنك عايشها.',
+   'كل قراءة هي حكاية، وكل حكاية إلها وقت بتفهمها فيه، ويمكن هلق وقتها.',
+   'الإيد بتفضح الأشياء يلي اللسان بيسكت عنها، ولهيك عم تسمع شي إنت بتعرفو من زمان.',
+   'الخطوط بتحكي عن الماضي والحاضر، بس القرار دايماً بيضل بإيدك إنت، مش بإيد الخط.',
+   'ما تخاف من يلي رح اسمعو، أنا ما بحكي شي بيخوف، بحكي شي بيفيدك تعرفو.',
+   'وهون لازم كون صريح معك، لأنّ الصراحة أحسن من الكلام الحلو يلي ما بيفيد.'
+  ],
   exam:[
    '{name}، خليني أشوف إيدك منيح... عم دقق على الخطوط.',
    'هدوء شوي... إلياس عم يفحص خط الحياة يلي عندك.',
@@ -696,7 +721,7 @@ HND.en={
   heroTitle:'Your hand, read like a book about you.',
   heroLede:'Elias reads the lines of your hand one by one: the past, the present, what is coming, and the way you live. You can photograph your hand, or let Elias choose one — and every reading changes with the time and with you.',
   heroCta1:'Start your reading',heroCta2:'How it works',
-  f1t:'Your hand or Elias chooses',f1p:'Photograph your hand with your phone, or let Elias pick one of more than 300 hands.',
+  f1t:'Your hand or Elias chooses',f1p:'Photograph your hand with your phone, or let Elias pick a hand, each one with its own reading.',
   f2t:'One continuous reading',f2p:'A single long text, the way a person speaks, covering your past, present, future and the details of your life.',
   f3t:'It changes with time',f3p:'The same hand gives a different reading minutes or days later, because the lines change with their owner.',
   readKicker:'The reading',
@@ -706,7 +731,7 @@ HND.en={
   nameHint:'A name is required before any reading. It is never published and never stored by us.',
   lblMode:'How would you like to give Elias the hand?',
   mUpT:'Photograph your hand',mUpP:'Upload a photo of your hand from your phone and Elias reads its lines.',
-  mAutoT:'Let Elias choose',mAutoP:'Elias picks a hand out of more than 300, each one with a different reading.',
+  mAutoT:'Let Elias choose',mAutoP:'Elias picks a hand, and every hand has its own shape and its own reading.',
   upTitle:'Your photo is ready',upSub:'It stays on your phone and is never uploaded to any server.',
   upBtn:'Choose a photo',
   startBtn:'Let us begin',
@@ -718,7 +743,7 @@ HND.en={
   howTitle:'Four steps and the reading begins',
   howLede:'Nothing complicated. A name, a hand, and a little patience while Elias finishes.',
   s1t:'Your name',s1p:'You write your name or a pseudonym. A name is required before any reading.',
-  s2t:'The hand',s2p:'You photograph your hand, or let Elias choose one of more than 300 hands.',
+  s2t:'The hand',s2p:'You photograph your hand, or let Elias choose one, and then he starts reading the lines.',
   s3t:'The photo and the wait',s3p:'You see the hand being photographed, then 20 seconds while Elias examines the lines.',
   s4t:'The reading',s4p:'A pen traces the lines and Elias speaks a full reading of your past, present and future.',
   footNote:'Every text here changes with the passing of time through Elias, and the page is checked regularly.'
@@ -735,6 +760,20 @@ HND.en={
   badFile:'We could not open that image. Please try another one.'
  },
  narr:{
+  deep:[
+   'None of these lines appeared by accident, every one of them was drawn by something you lived through.',
+   'I say this calmly because a reading is not a verdict, it is a picture of yourself seen from outside.',
+   'When a line grows thicker in one place, it means you carried more there than you had to carry.',
+   'And when a line fades or breaks, it means you learned something from what happened, and that itself is strength.',
+   'No line on a hand ever disappears, it only changes shape as you change, and that is what is happening now.',
+   'Take your time with this, you do not have to agree with everything at once, come back to it later.',
+   'I only say what I see, and you are the one who knows whether it fits your life, because you live it.',
+   'Every reading is a story, and every story has a moment when it makes sense, maybe this is that moment.',
+   'The hand reveals what the tongue keeps quiet about, that is why you are hearing something you already knew.',
+   'The lines speak of the past and the present, but the decision always stays in your hands, not in the lines.',
+   'Do not be afraid of what comes next, I do not say things to frighten you, I say what is useful to know.',
+   'And here I have to be honest with you, because honesty serves you better than sweet words.'
+  ],
   exam:[
    '{name}, let me look at your hand properly... I am going over the lines.',
    'Quiet for a moment... Elias is examining your life line.',
@@ -900,7 +939,7 @@ HND.de={
   heroTitle:'Deine Hand, gelesen wie ein Buch über dich.',
   heroLede:'Elias liest die Linien deiner Hand Zeile für Zeile: Vergangenheit, Gegenwart, was kommt, und die Art, wie du lebst. Du kannst deine Hand fotografieren oder Elias eine wählen lassen — und jede Lesung verändert sich mit der Zeit und mit dir.',
   heroCta1:'Lesung beginnen',heroCta2:'So funktioniert es',
-  f1t:'Deine Hand oder Elias wählt',f1p:'Fotografiere deine Hand mit dem Handy, oder lass Elias eine von über 300 Händen wählen.',
+  f1t:'Deine Hand oder Elias wählt',f1p:'Fotografiere deine Hand mit dem Handy, oder lass Elias eine Hand wählen, jede mit ihrer eigenen Lesung.',
   f2t:'Eine zusammenhängende Lesung',f2p:'Ein langer Text, wie ein Mensch spricht, über Vergangenheit, Gegenwart, Zukunft und die Einzelheiten deines Lebens.',
   f3t:'Sie verändert sich mit der Zeit',f3p:'Dieselbe Hand ergibt Minuten oder Tage später eine andere Lesung, weil sich die Linien mit ihrem Besitzer verändern.',
   readKicker:'Die Lesung',
@@ -910,7 +949,7 @@ HND.de={
   nameHint:'Vor jeder Lesung ist ein Name nötig. Er wird nicht veröffentlicht und nicht bei uns gespeichert.',
   lblMode:'Wie möchtest du Elias die Hand geben?',
   mUpT:'Hand fotografieren',mUpP:'Lade ein Foto deiner Hand vom Handy hoch, und Elias liest ihre Linien.',
-  mAutoT:'Elias wählen lassen',mAutoP:'Elias wählt eine von über 300 Händen, jede mit einer anderen Lesung.',
+  mAutoT:'Elias wählen lassen',mAutoP:'Elias wählt eine Hand, und jede Hand hat ihre eigene Form und ihre eigene Lesung.',
   upTitle:'Dein Foto ist bereit',upSub:'Es bleibt auf deinem Handy und wird auf keinen Server geladen.',
   upBtn:'Foto wählen',
   startBtn:'Los geht es',
@@ -922,7 +961,7 @@ HND.de={
   howTitle:'Vier Schritte, dann beginnt die Lesung',
   howLede:'Nichts Kompliziertes. Ein Name, eine Hand und etwas Geduld, bis Elias fertig ist.',
   s1t:'Dein Name',s1p:'Du schreibst deinen Namen oder ein Pseudonym. Vor jeder Lesung ist ein Name nötig.',
-  s2t:'Die Hand',s2p:'Du fotografierst deine Hand oder lässt Elias eine von über 300 Händen wählen.',
+  s2t:'Die Hand',s2p:'Du fotografierst deine Hand oder lässt Elias eine wählen, danach beginnt er die Linien zu prüfen.',
   s3t:'Das Foto und das Warten',s3p:'Du siehst das Fotografieren der Hand, danach 20 Sekunden, in denen Elias die Linien prüft.',
   s4t:'Die Lesung',s4p:'Ein Stift fährt die Linien nach und Elias spricht eine vollständige Lesung über Vergangenheit, Gegenwart und Zukunft.',
   footNote:'Jeder Text hier verändert sich mit der Zeit durch Elias, und die Seite wird regelmäßig geprüft.'
@@ -939,6 +978,20 @@ HND.de={
   badFile:'Wir konnten das Bild nicht öffnen. Bitte versuche ein anderes.'
  },
  narr:{
+  deep:[
+   'Keine dieser Linien ist zufällig entstanden, jede wurde von etwas gezeichnet, das du erlebt hast.',
+   'Ich sage das ruhig, weil eine Lesung kein Urteil ist, sondern ein Bild von dir von aussen gesehen.',
+   'Wenn eine Linie an einer Stelle dicker wird, hast du dort mehr getragen, als du tragen musstest.',
+   'Und wenn eine Linie verblasst oder sich teilt, hast du aus dem Erlebten etwas gemacht, und das ist Stärke.',
+   'Keine Linie auf der Hand verschwindet, sie ändert nur ihre Form, während du dich änderst.',
+   'Lass dir Zeit damit, du musst nicht allem sofort zustimmen, komm später darauf zurück.',
+   'Ich sage nur, was ich sehe, und du weisst selbst, ob es zu deinem Leben passt, weil du es lebst.',
+   'Jede Lesung ist eine Geschichte, und jede Geschichte hat ihren Moment, vielleicht ist es dieser.',
+   'Die Hand zeigt, worüber die Zunge schweigt, darum hörst du etwas, das du längst weisst.',
+   'Die Linien sprechen von Vergangenheit und Gegenwart, die Entscheidung bleibt immer bei dir.',
+   'Hab keine Angst vor dem, was kommt, ich sage nichts, um dich zu erschrecken, sondern was dir hilft.',
+   'Und hier muss ich ehrlich sein, weil Ehrlichkeit dir mehr bringt als schöne Worte.'
+  ],
   exam:[
    '{name}, lass mich deine Hand richtig ansehen... ich gehe die Linien durch.',
    'Einen Moment Ruhe... Elias prüft deine Lebenslinie.',
@@ -1091,88 +1144,206 @@ HND.de={
   ]
  }
 };
-/* ===== ELIAS SPIRIT — hand illustrations (320 variants) ===== */
+/* ===== ELIAS SPIRIT — realistic hand rendering (1000 variants) ===== */
 (function(){
  var TONES=[
-  {a:'#f2d8b2',b:'#dcb98c',c:'#be966d',line:'#f9ead0',nail:'#f4e4cb'},
-  {a:'#eac99f',b:'#d0a97a',c:'#b2875c',line:'#f6e3bd',nail:'#edd8bb'},
-  {a:'#debb90',b:'#c49c6d',c:'#a67c52',line:'#f2dcb2',nail:'#e5cdad'},
-  {a:'#cda47b',b:'#b0845b',c:'#916841',line:'#eed4a6',nail:'#ddc1a0'},
-  {a:'#bb8c64',b:'#9c6e48',c:'#7f5434',line:'#e9cb99',nail:'#d4b491'},
-  {a:'#a2744f',b:'#855a39',c:'#6a442a',line:'#e4c28f',nail:'#caa784'}
+  {l:'#f6ddc0',m:'#e8c29c',d:'#c99a72',e:'#a87a55',cr:'#b98a63',n:'#f7e7d2',ne:'#dcbfa2'},
+  {l:'#f1d3b1',m:'#e0b78e',d:'#c08e63',e:'#9d6f49',cr:'#ad7c55',n:'#f4e0c6',ne:'#d6b795'},
+  {l:'#e9c6a2',m:'#d7a97e',d:'#b58257',e:'#92643f',cr:'#a3714b',n:'#efd7b9',ne:'#cfa985'},
+  {l:'#e0b892',m:'#cc9c70',d:'#a9764c',e:'#875a38',cr:'#986844',n:'#e9cdaa',ne:'#c69d78'},
+  {l:'#d6aa82',m:'#c08e62',d:'#9c6a41',e:'#7a4f30',cr:'#8b5c3a',n:'#e2c19c',ne:'#bd9068'},
+  {l:'#c99a72',m:'#b07f55',d:'#8b5c38',e:'#6b4428',cr:'#7c4f31',n:'#d8b28b',ne:'#b0835c'},
+  {l:'#b98a63',m:'#9f7049',d:'#7c502f',e:'#5d3a22',cr:'#6d452b',n:'#cba57e',ne:'#a2764f'},
+  {l:'#a97a54',m:'#8e613e',d:'#6c4427',e:'#4f301b',cr:'#5f3c24',n:'#bd9670',ne:'#946943'},
+  {l:'#966b47',m:'#7c5434',d:'#5b3a21',e:'#422817',cr:'#513320',n:'#ab8460',ne:'#845b38'},
+  {l:'#835c3c',m:'#6a452b',d:'#4b2f1b',e:'#351f12',cr:'#432a18',n:'#98714e',ne:'#734d2e'}
  ];
- var BASE='M140 352 C128 330 112 306 107 280 C105 256 102 238 100 224 '+
-  'C90 218 72 208 62 198 C52 188 48 172 58 165 C67 158 80 167 90 178 '+
-  'C98 187 105 196 110 203 C110 176 109 146 109 126 C109 113 113 105 120 105 '+
-  'C127 105 131 113 131 127 C131 150 130 175 131 204 C131 200 135 196 140 196 '+
-  'C140 172 140 138 140 116 C140 103 144 95 151 95 C158 95 162 103 162 116 '+
-  'C162 140 161 172 161 198 C161 202 164 204 168 204 C168 186 170 160 172 142 '+
-  'C174 126 178 118 185 118 C192 118 195 126 194 140 C193 158 190 180 189 202 '+
-  'C189 208 192 212 195 214 C198 196 202 178 207 167 C212 156 219 153 224 158 '+
-  'C229 163 228 173 223 184 C217 198 211 216 207 234 C202 258 195 300 176 352 Z';
  var LINE_ORDER=['life','heart','head','fate','sun','health'];
  var LINE_BASE={
-  life:'M118,216 C106,256 116,300 140,334',
-  heart:'M112,244 C138,230 174,246 200,226',
-  head:'M114,280 C140,272 178,286 202,266',
-  fate:'M151,214 C147,254 158,294 164,332',
-  sun:'M183,230 C187,258 190,288 194,318',
-  health:'M132,246 C140,276 144,304 140,328'
+  life:[[122,230],[100,270],[124,322],[146,346]],
+  heart:[[108,250],[142,232],[176,258],[200,234]],
+  head:[[110,288],[144,274],[178,298],[200,270]],
+  fate:[[152,218],[143,264],[161,302],[166,338]],
+  sun:[[180,236],[187,266],[190,300],[194,320]],
+  health:[[128,250],[135,282],[143,310],[136,332]]
  };
- function jitter(d,R,amt){
-  return d.replace(/-?\d+(\.\d+)?/g,function(m){
-   var v=parseFloat(m),j=(R()-0.5)*amt*2;
-   return (Math.round((v+j)*10)/10).toString();
-  });
+ function rng(seed){
+  var s=(seed>>>0)||1;
+  return function(){s=(s*1664525+1013904223)>>>0;return s/4294967296};
  }
- function linesGroup(t,idPrefix,R,amt,extra){
-  var g=['<g fill="none" stroke="'+t.line+'" stroke-width="2.6" stroke-linecap="round" opacity=".95"'+(extra||'')+'>'];
-  LINE_ORDER.forEach(function(k){
-   g.push('<path id="'+idPrefix+k+'" data-line="'+k+'" d="'+jitter(LINE_BASE[k],R,amt)+'" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/>');
-  });
-  g.push('</g>');
-  g.push('<g fill="none" stroke="'+t.line+'" stroke-width="1.3" stroke-linecap="round" opacity=".45">'+
-   '<path d="M126,300 q20,6 34,0"/><path d="M170,258 q16,10 20,24"/></g>');
-  return g.join('');
+ function lerp(a,b,t){return a+(b-a)*t}
+ function bezPt(p0,c,p1,t){var m=1-t;return {x:m*m*p0[0]+2*m*t*c[0]+t*t*p1[0],y:m*m*p0[1]+2*m*t*c[1]+t*t*p1[1]}}
+ function bezDer(p0,c,p1,t){return {x:2*(1-t)*(c[0]-p0[0])+2*t*(p1[0]-c[0]),y:2*(1-t)*(c[1]-p0[1])+2*t*(p1[1]-c[1])}}
+ function curvePath(pts,jit,R){
+  var p0=pts[0],mid=pts[1],p1=pts[2],p2=pts[3];
+  function j(a){return a+(R()-0.5)*jit*2}
+  return 'M'+j(p0[0])+','+j(p0[1])+' C'+j(mid[0]-6)+','+j(mid[1])+' '+j(p1[0]+6)+','+j(p1[1])+' '+j(p2[0])+','+j(p2[1]);
+ }
+ function fingerShape(p0,p1,bend,w0,w1){
+  var dx=p1[0]-p0[0],dy=p1[1]-p0[1],L=Math.sqrt(dx*dx+dy*dy)||1;
+  var nx=-dy/L,ny=dx/L;
+  var c=[(p0[0]+p1[0])/2+nx*bend,(p0[1]+p1[1])/2+ny*bend];
+  var N=13,i,t,p,d,len,nn,hw,left=[],right=[],k;
+  for(i=0;i<=N;i++){
+   t=i/N;p=bezPt(p0,c,p1,t);d=bezDer(p0,c,p1,t);len=Math.sqrt(d.x*d.x+d.y*d.y)||1;
+   nn={x:-d.y/len,y:d.x/len};
+   hw=(w0+(w1-w0)*Math.pow(t,0.85))/2*(1+0.045*Math.sin(t*Math.PI))*(1+0.05*Math.cos(t*Math.PI*4));
+   left.push([p.x+nn.x*hw,p.y+nn.y*hw]);
+   right.push([p.x-nn.x*hw,p.y-nn.y*hw]);
+  }
+  var dt=bezDer(p0,c,p1,1),dl=Math.sqrt(dt.x*dt.x+dt.y*dt.y)||1,tx=dt.x/dl,ty=dt.y/dl;
+  var out=[],tipR=w1/2;
+  for(i=0;i<left.length;i++)out.push(left[i]);
+  for(k=1;k<8;k++){
+   var a=Math.PI*k/8;
+   out.push([p1[0]+(nx*Math.cos(a)+tx*Math.sin(a))*tipR,p1[1]+(ny*Math.cos(a)+ty*Math.sin(a))*tipR]);
+  }
+  for(i=right.length-1;i>=0;i--)out.push(right[i]);
+  var dstr='M'+out[0][0].toFixed(1)+','+out[0][1].toFixed(1);
+  for(i=1;i<out.length;i++)dstr+='L'+out[i][0].toFixed(1)+','+out[i][1].toFixed(1);
+  dstr+='Z';
+  return {d:dstr,c:c,p0:p0,p1:p1,nx:nx,ny:ny,L:L};
+ }
+ function fingerMarks(f,w1,tone,uid){
+  var out=[],ts=[0.34,0.63,0.84],i,t,p,d,len,nn,hw,a,b,mx,my;
+  for(i=0;i<ts.length;i++){
+   t=ts[i];p=bezPt(f.p0,f.c,f.p1,t);d=bezDer(f.p0,f.c,f.p1,t);len=Math.sqrt(d.x*d.x+d.y*d.y)||1;
+   nn={x:-d.y/len,y:d.x/len};
+   hw=(t<0.5? w1*0.62 : w1*0.54);
+   a=[p.x-nn.x*hw,p.y-nn.y*hw];b=[p.x+nn.x*hw,p.y+nn.y*hw];
+   mx=(a[0]+b[0])/2+d.x/len*w1*0.16;my=(a[1]+b[1])/2+d.y/len*w1*0.16;
+   out.push('<path d="M'+a[0].toFixed(1)+','+a[1].toFixed(1)+' Q'+mx.toFixed(1)+','+my.toFixed(1)+' '+b[0].toFixed(1)+','+b[1].toFixed(1)+'" fill="none" stroke="'+tone.cr+'" stroke-opacity=".28" stroke-width="1.15" stroke-linecap="round"/>');
+   out.push('<ellipse cx="'+p.x.toFixed(1)+'" cy="'+(p.y-w1*0.10).toFixed(1)+'" rx="'+(w1*0.30).toFixed(1)+'" ry="'+(w1*0.14).toFixed(1)+'" fill="#fff" opacity=".07"/>');
+  }
+  return out.join('');
+ }
+ function nail(f,w1,tone,uid){
+  var p=bezPt(f.p0,f.c,f.p1,0.945),d=bezDer(f.p0,f.c,f.p1,0.945);
+  var a=Math.atan2(d.y,d.x)*180/Math.PI+90;
+  var rx=(w1*0.235).toFixed(1),ry=(w1*0.30).toFixed(1);
+  return '<g transform="translate('+p.x.toFixed(1)+','+p.y.toFixed(1)+') rotate('+a.toFixed(1)+')">'+
+   '<ellipse rx="'+rx+'" ry="'+ry+'" fill="'+tone.n+'" stroke="'+tone.ne+'" stroke-opacity=".45" stroke-width=".7"/>'+
+   '<ellipse cx="0" cy="'+(-w1*0.06).toFixed(1)+'" rx="'+(w1*0.22).toFixed(1)+'" ry="'+(w1*0.24).toFixed(1)+'" fill="#fff" opacity=".11"/>'+
+   '<path d="M'+(-w1*0.22).toFixed(1)+','+(w1*0.30).toFixed(1)+' q'+(w1*0.22).toFixed(1)+',-'+(w1*0.08).toFixed(1)+' '+(w1*0.44).toFixed(1)+',0" fill="none" stroke="'+tone.d+'" stroke-opacity=".45" stroke-width=".9"/></g>';
  }
  window.hndMake=function(idx){
-  idx=Math.abs(idx|0)%320;
-  var s=idx*6151+733;
-  function R(){s=(s*9301+49297)%233280;return s/233280}
+  idx=Math.abs(idx|0)%1000;
+  var R=rng(idx*7919+104729);
   var t=TONES[idx%TONES.length];
-  var sx=0.94+R()*0.12, sy=0.96+R()*0.09, rot=-3+R()*6, dx=(R()-0.5)*10;
-  var gid='hg'+idx;
-  var svg=[];
-  svg.push('<svg viewBox="0 0 300 400" xmlns="http://www.w3.org/2000/svg" class="handsv" aria-hidden="true">');
-  svg.push('<defs><linearGradient id="'+gid+'" x1="0.1" y1="0" x2="0.7" y2="1">'+
-   '<stop offset="0" stop-color="'+t.a+'"/><stop offset=".6" stop-color="'+t.b+'"/><stop offset="1" stop-color="'+t.c+'"/></linearGradient>'+
-   '<radialGradient id="'+gid+'h" cx=".38" cy=".22" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>'+
-   '<filter id="'+gid+'s" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6"/></filter></defs>');
-  svg.push('<g transform="translate('+dx.toFixed(1)+',0) rotate('+rot.toFixed(1)+' 150 250) scale('+sx.toFixed(3)+','+sy.toFixed(3)+') translate('+(150*(1-sx)).toFixed(1)+','+(250*(1-sy)).toFixed(1)+')">');
-  // soft shadow
-  svg.push('<path d="'+BASE+'" fill="#000" opacity=".35" filter="url(#'+gid+'s)" transform="translate(0,8)"/>');
-  // hand
-  svg.push('<path d="'+BASE+'" fill="url(#'+gid+')"/>');
-  svg.push('<path d="'+BASE+'" fill="url(#'+gid+'h)"/>');
-  svg.push('<path d="'+BASE+'" fill="none" stroke="'+t.c+'" stroke-opacity=".45" stroke-width="1.2"/>');
-  // knuckle shading
-  svg.push('<g fill="none" stroke="'+t.c+'" stroke-opacity=".22" stroke-width="1.2" stroke-linecap="round">'+
-   '<path d="M112,208 q8,8 16,10"/><path d="M136,206 q7,8 14,9"/><path d="M164,208 q7,8 13,8"/><path d="M186,214 q7,6 12,6"/></g>');
-  // faint lines (always visible) + traced lines on top
-  svg.push('<g fill="none" stroke="'+t.line+'" stroke-width="2.4" stroke-linecap="round" opacity=".32">'+
-   LINE_ORDER.map(function(k){return '<path d="'+jitter(LINE_BASE[k],R,4)+'"/>'}).join('')+'</g>');
-  svg.push(linesGroup(t,'ln-',R,4));
+  var uid='h'+idx;
+  var longF=0.94+R()*0.14, wideP=0.94+R()*0.13, spread=(R()-0.5)*8, rot=-2.2+R()*4.4, dx=(R()-0.5)*8;
+  var cw=102*wideP, top=206, wl=150-cw/2, wr=150+cw/2, ww=cw*0.35;
+  var palm='M'+wl.toFixed(1)+','+top+
+   ' C'+(wl-13).toFixed(1)+',230 '+(wl-14).toFixed(1)+',262 '+(wl-8).toFixed(1)+',292 '+
+   'C'+(wl-2).toFixed(1)+',326 '+(wl+8).toFixed(1)+',354 '+(wl+16).toFixed(1)+',372 '+
+   'C'+(wl+24).toFixed(1)+',382 '+(150-ww/2).toFixed(1)+',384 '+(150-ww/2).toFixed(1)+',384 '+
+   'L'+(150+ww/2).toFixed(1)+',384 '+
+   'C'+(150+ww/2).toFixed(1)+',384 '+(wr-24).toFixed(1)+',382 '+(wr-16).toFixed(1)+',372 '+
+   'C'+(wr-8).toFixed(1)+',354 '+(wr+2).toFixed(1)+',326 '+(wr+8).toFixed(1)+',292 '+
+   'C'+(wr+14).toFixed(1)+',262 '+(wr+13).toFixed(1)+',230 '+wr.toFixed(1)+','+top+' Z';
+  var gid='g'+uid, hid='r'+uid, sid='s'+uid, ln='l'+uid, tex='t'+uid;
+  var spreadX=spread*0.6;
+  var fs=[
+   {p0:[wl+18,224],p1:[wl+6-spreadX,96*longF+8],bend:-7,w0:30,w1:21},
+   {p0:[150-4,222],p1:[150-spreadX*0.5,80*longF+4],bend:1,w0:31,w1:22},
+   {p0:[wr-32,224],p1:[wr-24+spreadX*0.6,94*longF+6],bend:7,w0:30,w1:21},
+   {p0:[wr-13,232],p1:[wr-6+spreadX,132*longF+8],bend:11,w0:26,w1:18}
+  ];
+  var fingers=fs.map(function(f){return fingerShape(f.p0,f.p1,f.bend,f.w0,f.w1)});
+  var thumb=fingerShape([wl+22,300],[wl-40,232],-4,44,25);
+  var svg=[],fg=[];
+  svg.push('<svg viewBox="42 56 216 328" xmlns="http://www.w3.org/2000/svg" class="handsv" aria-hidden="true" style="filter:saturate(1.04) contrast(1.03)">');
+  svg.push('<defs>');
+  svg.push('<linearGradient id="'+gid+'" gradientUnits="userSpaceOnUse" x1="96" y1="70" x2="210" y2="380">'+
+   '<stop offset="0" stop-color="'+t.l+'"/><stop offset=".34" stop-color="'+t.m+'"/><stop offset=".74" stop-color="'+t.d+'"/><stop offset="1" stop-color="'+t.d+'"/></linearGradient>');
+  svg.push('<radialGradient id="'+hid+'" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset=".55" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="'+t.d+'" stop-opacity="0"/></radialGradient>');
+  svg.push('<radialGradient id="'+ln+'" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>');
+  svg.push('<radialGradient id="'+sid+'" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="'+t.e+'" stop-opacity=".26"/><stop offset="1" stop-color="'+t.e+'" stop-opacity="0"/></radialGradient>');
+  svg.push('<filter id="'+tex+'" x="0" y="0" width="100%" height="100%">'+
+   '<feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" stitchTiles="stitch"/>'+
+   '<feColorMatrix type="saturate" values="0"/>'+
+   '<feComponentTransfer><feFuncA type="linear" slope="0.035"/></feComponentTransfer></filter>');
+  svg.push('<filter id="'+uid+'sh" x="-25%" y="-25%" width="150%" height="150%">'+
+   '<feDropShadow dx="0" dy="9" stdDeviation="8" flood-color="#05080f" flood-opacity=".55"/></filter>');
+  svg.push('<filter id="'+uid+'b" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4"/></filter>');
+  svg.push('<filter id="'+uid+'soft" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation=".55"/></filter>');
+  svg.push('</defs>');
+  svg.push('<g transform="translate('+dx.toFixed(1)+',0) rotate('+rot.toFixed(1)+' 150 250)" filter="url(#'+uid+'sh) url(#'+uid+'soft)">');
+  // fingers first (bases hidden by palm)
+  fingers.forEach(function(f,i){
+   var w=fs[i].w1;
+   fg.push('<path d="'+f.d+'" fill="url(#'+gid+')" stroke="'+t.e+'" stroke-opacity=".14" stroke-width=".9"/>');
+   var sp=bezPt(f.p0,f.c,f.p1,0.5);
+   fg.push('<ellipse cx="'+sp.x.toFixed(1)+'" cy="'+sp.y.toFixed(1)+'" rx="'+(w*0.24).toFixed(1)+'" ry="'+(f.L*0.30).toFixed(1)+'" fill="url(#'+ln+')" transform="rotate('+(Math.atan2(f.p1[1]-f.p0[1],f.p1[0]-f.p0[0])*180/Math.PI+90).toFixed(0)+' '+sp.x.toFixed(1)+' '+sp.y.toFixed(1)+')"/>');
+   fg.push(fingerMarks(f,w,t,uid));
+   fg.push(nail(f,w,t,uid));
+  });
+  // thumb first (base hidden by palm)
+  fg.push('<path d="'+thumb.d+'" fill="url(#'+gid+')" stroke="'+t.e+'" stroke-opacity=".14" stroke-width=".9"/>');
+  var tsp=bezPt(thumb.p0,thumb.c,thumb.p1,0.55);
+  fg.push('<ellipse cx="'+tsp.x.toFixed(1)+'" cy="'+tsp.y.toFixed(1)+'" rx="6.5" ry="'+(thumb.L*0.32).toFixed(1)+'" fill="url(#'+ln+')" transform="rotate('+(Math.atan2(thumb.p1[1]-thumb.p0[1],thumb.p1[0]-thumb.p0[0])*180/Math.PI+90).toFixed(0)+' '+tsp.x.toFixed(1)+' '+tsp.y.toFixed(1)+')"/>');
+  fg.push(fingerMarks(thumb,25,t,uid));
+  fg.push(nail(thumb,25,t,uid));
+  svg.push(fg.join(''));
+  // palm over bases
+  svg.push('<path d="'+palm+'" fill="url(#'+gid+')"/>');
+  svg.push('<path d="'+palm+'" fill="url(#'+hid+')"/>');
+  svg.push('<ellipse cx="'+(wl+22).toFixed(1)+'" cy="278" rx="'+(cw*0.23).toFixed(1)+'" ry="'+(cw*0.33).toFixed(1)+'" fill="url(#'+ln+')" transform="rotate(-14 '+(wl+22).toFixed(1)+' 278)"/>');
+  svg.push('<ellipse cx="'+(wr-16).toFixed(1)+'" cy="294" rx="'+(cw*0.16).toFixed(1)+'" ry="'+(cw*0.25).toFixed(1)+'" fill="url(#'+ln+')"/>');
+  svg.push('<path d="'+palm+'" fill="none" stroke="'+t.e+'" stroke-opacity=".10" stroke-width="7" filter="url(#'+uid+'b)"/>');
+  // web shadows between fingers
+  svg.push('<g filter="url(#'+uid+'b)" opacity=".55">'+
+   '<ellipse cx="'+(wl+30).toFixed(1)+'" cy="'+(top+8)+'" rx="9" ry="5" fill="'+t.e+'" opacity=".5"/>'+
+   '<ellipse cx="'+(wl+58).toFixed(1)+'" cy="'+(top+6)+'" rx="8" ry="5" fill="'+t.e+'" opacity=".45"/>'+
+   '<ellipse cx="'+(wr-44).toFixed(1)+'" cy="'+(top+8)+'" rx="8" ry="5" fill="'+t.e+'" opacity=".42"/>'+
+   '<ellipse cx="'+(wr-20).toFixed(1)+'" cy="'+(top+14)+'" rx="7" ry="4" fill="'+t.e+'" opacity=".38"/></g>');
+  // thenar crease
+  svg.push('<path d="M'+(wl+30).toFixed(1)+',240 C'+(wl+14).toFixed(1)+',258 '+(wl+16).toFixed(1)+',288 '+(wl+32).toFixed(1)+',302" fill="none" stroke="'+t.cr+'" stroke-opacity=".26" stroke-width="1.4" stroke-linecap="round"/>');
+  // wrist creases
+  svg.push('<g fill="none" stroke="'+t.cr+'" stroke-opacity=".26" stroke-width="1.2" stroke-linecap="round">'+
+   '<path d="M'+(wl+24).toFixed(1)+',362 q'+((ww+16)/2).toFixed(1)+',8 '+(ww+16).toFixed(1)+',1"/>'+
+   '<path d="M'+(wl+28).toFixed(1)+',372 q'+((ww+10)/2).toFixed(1)+',7 '+(ww+10).toFixed(1)+',0"/></g>');
+  // knuckle hollows
+  [18,46,74,96].forEach(function(off){
+   svg.push('<ellipse cx="'+(wl+off).toFixed(1)+'" cy="'+(top+6)+'" rx="8" ry="4" fill="url(#'+sid+')"/>');
+  });
+  svg.push('<path d="'+palm+'" fill="none" stroke="#fff" stroke-opacity=".13" stroke-width="2.2" filter="url(#'+uid+'b)" transform="translate(-1.5,-2)"/>');
+  // creases
+  var creases={};
+  LINE_ORDER.forEach(function(k){
+   var c=curvePath(LINE_BASE[k],3.2,R);
+   creases[k]=c;
+   var strong=(k==='life'||k==='heart'||k==='head');
+   svg.push('<path d="'+c+'" fill="none" stroke="'+(strong?t.e:t.cr)+'" stroke-opacity="'+(strong?'.46':'.26')+'" stroke-width="'+(strong?'3.1':'1.9')+'" stroke-linecap="round"/>');
+   svg.push('<path d="'+c+'" fill="none" stroke="#fff" stroke-opacity="'+(strong?'.09':'.05')+'" stroke-width="1" stroke-linecap="round" transform="translate(0,-1)"/>');
+  });
+  svg.push('<g fill="none" stroke="'+t.cr+'" stroke-opacity=".22" stroke-width="1.2" stroke-linecap="round">'+
+   '<path d="M'+(wl+34).toFixed(1)+',254 q-12,12 -13,24"/><path d="M'+(wl+62).toFixed(1)+',308 q16,7 26,2"/><path d="M'+(wr-44).toFixed(1)+',292 q11,-15 17,-26"/></g>');
+  svg.push('<g fill="none" stroke="'+t.cr+'" stroke-opacity=".14" stroke-width=".9" stroke-linecap="round">'+
+   '<path d="M'+(wl+40).toFixed(1)+',268 q18,-6 34,2"/><path d="M'+(wl+44).toFixed(1)+',284 q20,-4 36,4"/>'+
+   '<path d="M'+(wl+36).toFixed(1)+',320 q22,-8 40,0"/><path d="M'+(wl+42).toFixed(1)+',336 q20,-6 36,2"/>'+
+   '<path d="M'+(wr-34).toFixed(1)+',252 q10,10 8,22"/><path d="M'+(wr-46).toFixed(1)+',268 q12,8 10,20"/>'+
+   '<path d="M'+(wl+26).toFixed(1)+',216 q6,10 2,18"/><path d="M'+(wl+58).toFixed(1)+',222 q4,10 0,16"/>'+
+   '<path d="M'+(wr-30).toFixed(1)+',224 q4,10 0,16"/><path d="M'+(wl+30).toFixed(1)+',344 q18,-4 32,2"/></g>');
+  svg.push('<g fill="none" stroke="'+t.e+'" stroke-opacity=".16" stroke-width="1.1" stroke-linecap="round">'+
+   '<path d="M'+(wl+18).toFixed(1)+',235 q6,14 2,26"/><path d="M'+(150+2).toFixed(1)+',232 q3,14 0,24"/>'+
+   '<path d="M'+(wr-34).toFixed(1)+',236 q5,12 1,22"/></g>');
+  svg.push('<g fill="none" stroke="'+t.n+'" stroke-width="2.4" stroke-linecap="round" opacity=".96">'+
+   LINE_ORDER.map(function(k){
+    return '<path id="ln-'+k+'" data-line="'+k+'" d="'+creases[k]+'" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/>';
+   }).join('')+'</g>');
   svg.push('</g></svg>');
   return {svg:svg.join(''),lines:LINE_ORDER.map(function(k){return 'ln-'+k}),tone:t};
  };
- window.hndOverlay=function(){
+ window.hndCount=1000;
+ window.hndOverlay=function(idx){
+  var R=rng((Math.abs(idx|0)%1000)*3121+77);
   return '<svg viewBox="0 0 300 400" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">'+
-   '<g transform="translate(0,6)" fill="none" stroke="#f9ead0" stroke-width="2.6" stroke-linecap="round" opacity=".9">'+
+   '<g transform="translate(0,6)" fill="none" stroke="#f9ead0" stroke-width="2.6" stroke-linecap="round" opacity=".92">'+
    LINE_ORDER.map(function(k){
-    return '<path id="ov-'+k+'" data-line="'+k+'" d="'+LINE_BASE[k]+'" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/>';
+    return '<path id="ov-'+k+'" data-line="'+k+'" d="'+curvePath(LINE_BASE[k],5,R)+'" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/>';
    }).join('')+'</g></svg>';
  };
- window.hndCount=320;
 })();
 /* ===== ELIAS SPIRIT — Handlesung narrative engine ===== */
 (function(){
@@ -1203,29 +1374,26 @@ HND.de={
   var n=L.narr,used={},out=[];
   seed=Math.abs(seed||1)+(handIdx||0)*41;
   function P(){var a=[].slice.call(arguments).filter(Boolean);if(a.length)out.push(a.join(' '))}
-  // opening + how the hand looks
+  function D(k){return pickUnique(n.deep,seed+k,used,'dp')}
   P(nm(pickUnique(n.open,seed+11,used,'o'),name),pickUnique(n.look,seed+23,used,'l'));
-  // past
+  P(D(29));
   P(pickUnique(n.past,seed+37,used,'pa'),pickUnique(n.past,seed+41,used,'pa'));
-  // present
+  P(D(43));
   P(pickUnique(n.pres,seed+53,used,'pr'),pickUnique(n.pres,seed+59,used,'pr'));
-  // lines of the hand
   var k1=LINE_KEYS[Math.floor(Math.max(0,rnd(seed+67))*LINE_KEYS.length)];
   var k2=LINE_KEYS[Math.floor(Math.max(0,rnd(seed+71))*LINE_KEYS.length)];
   if(k2===k1)k2=LINE_KEYS[(LINE_KEYS.indexOf(k1)+2)%LINE_KEYS.length];
-  P(pickUnique(n.lines[k1],seed+73,used,'ln1'),pickUnique(n.lines[k1],seed+79,used,'ln1'),
-    pickUnique(n.lines[k2],seed+83,used,'ln2'),pickUnique(n.lines[k2],seed+89,used,'ln2'));
-  // way of living + love
+  P(pickUnique(n.lines[k1],seed+73,used,'ln1'),pickUnique(n.lines[k1],seed+79,used,'ln1'));
+  P(D(81));
+  P(pickUnique(n.lines[k2],seed+83,used,'ln2'),pickUnique(n.lines[k2],seed+89,used,'ln2'));
   P(pickUnique(n.life,seed+97,used,'li'),pickUnique(n.love,seed+101,used,'lo'));
-  // work + money
+  P(D(103));
   P(pickUnique(n.work,seed+103,used,'wo'),pickUnique(n.money,seed+107,used,'mo'));
-  // health + family
   P(pickUnique(n.health,seed+109,used,'he'),pickUnique(n.family,seed+113,used,'fa'));
-  // what is coming
+  P(D(115));
   P(pickUnique(n.fut,seed+127,used,'fu'),pickUnique(n.fut,seed+131,used,'fu'));
-  // spirit + warning
+  P(D(133));
   P(pickUnique(n.spirit,seed+137,used,'sp'),pickUnique(n.warn,seed+139,used,'wa'));
-  // advice + closing
   P(pickUnique(n.advice,seed+149,used,'ad'),pickUnique(n.close,seed+151,used,'cl'));
   return out;
  };
@@ -1331,7 +1499,7 @@ HND.de={
  }
  function handIndexFor(name,seed){
   var x=Math.sin(seed*3.77+name.length*1.31)*10000;
-  return Math.abs(Math.floor(x))%320;
+  return Math.abs(Math.floor(x))%1000;
  }
 
  function startReading(){
@@ -1371,7 +1539,7 @@ HND.de={
   if(mode==='upload'){
    $('#pfImg').src=uploadData;
    $('#pfImg').style.display='block';
-   $('#pfSvg').innerHTML=window.hndOverlay();
+   $('#pfSvg').innerHTML=window.hndOverlay(hi);
   }else{
    $('#pfImg').style.display='none';
    $('#pfSvg').innerHTML=hand.svg;
