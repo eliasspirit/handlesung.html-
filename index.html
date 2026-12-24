@@ -1336,6 +1336,36 @@ HND.de={
   return {svg:svg.join(''),lines:LINE_ORDER.map(function(k){return 'ln-'+k}),tone:t};
  };
  window.hndCount=1000;
+ /* ===== real photographed palm (CC0, Wikimedia Commons) ===== */
+ var HPALM=[
+  {src:'img/hands/palm1.png',box:[38,120,224,252],lines:{
+   life:'M110,268 C96,292 102,318 118,340',
+   heart:'M100,272 C118,254 138,248 162,250 C180,252 190,248 198,245',
+   head:'M100,292 C126,282 142,276 162,277 C182,278 192,273 200,270',
+   fate:'M152,250 C146,276 156,302 162,330',
+   sun:'M182,262 C186,286 188,306 190,320',
+   health:'M130,268 C136,292 142,312 137,336'}},
+  {src:'img/hands/palm2.png',box:[38,110,224,274],lines:{
+   life:'M112,262 C98,288 104,316 120,338',
+   heart:'M102,266 C120,248 140,243 164,245 C182,247 192,243 200,240',
+   head:'M102,286 C128,276 144,271 164,272 C184,273 194,268 202,265',
+   fate:'M154,246 C148,272 158,298 164,326',
+   sun:'M184,258 C188,282 190,302 192,316',
+   health:'M132,264 C138,288 144,308 139,332'}}
+ ];
+ window.hndMake=function(idx){
+  var i=Math.abs(idx|0)||0,p=HPALM[i%HPALM.length],mir=(Math.floor(i/HPALM.length)%2)===1;
+  var s='<svg viewBox="42 110 216 290" xmlns="http://www.w3.org/2000/svg" class="handsv" aria-hidden="true" preserveAspectRatio="xMidYMid meet">';
+  s+='<defs><filter id="hpsoft" x="-8%" y="-8%" width="116%" height="116%"><feGaussianBlur stdDeviation=".45"/></filter></defs>';
+  s+='<g'+(mir?' transform="translate(300,0) scale(-1,1)"':'')+'>';
+  s+='<image href="'+p.src+'" x="'+p.box[0]+'" y="'+p.box[1]+'" width="'+p.box[2]+'" height="'+p.box[3]+'" preserveAspectRatio="none" style="filter:contrast(1.12) saturate(1.16) brightness(.99)"/>';
+  s+='<g fill="none" stroke="#e3bf7d" stroke-width="2.1" stroke-linecap="round" opacity=".88" filter="url(#hpsoft)">';
+  LINE_ORDER.forEach(function(k){
+   s+='<path id="ln-'+k+'" data-line="'+k+'" d="'+p.lines[k]+'" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/>';
+  });
+  s+='</g></g></svg>';
+  return {svg:s,lines:LINE_ORDER.map(function(k){return 'ln-'+k}),tone:{}};
+ };
  window.hndOverlay=function(idx){
   var R=rng((Math.abs(idx|0)%1000)*3121+77);
   return '<svg viewBox="0 0 300 400" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">'+
